@@ -1,0 +1,92 @@
+# ProCap
+
+BrickBytes ProCap: one app where real estate associates learn, earn certificates, rank up, play, network and build teams, and where developer companies recruit, train and advertise.
+
+What it does and why: `docs/intent/procap.md` and `docs/spec/`. How the code is organised: `ARCHITECTURE.md`. Conventions for people and AI agents: `CLAUDE.md`.
+
+## What you need
+
+| Tool | Version used | For |
+|---|---|---|
+| Flutter | 3.47 (Dart 3.13) | `app/` |
+| Xcode and CocoaPods | Xcode 26 | iOS builds |
+| Android Studio (SDK and licenses) | SDK 36 | Android builds |
+| Node.js | 24 | `web/` |
+| Supabase CLI | 2.117 or later | `supabase/` |
+| Docker Desktop | any recent | local Supabase |
+
+## Run it
+
+**Database** (from the repo root):
+
+```bash
+supabase start      # local Postgres, Auth, Storage and Realtime on ports 573xx
+supabase test db    # database tests
+```
+
+`supabase start` prints the local URLs and keys. They are the same for every developer and work only on your machine.
+
+**Mobile app** (`app/`):
+
+```bash
+flutter pub get
+flutter analyze && flutter test
+```
+
+**Checking queries against the database.** Widget tests use fakes, so they cannot tell when the database would reject a query. `test/api/` runs the app's real repositories against the local Supabase (it creates test people and deletes them afterwards). Run it after changing a query or a table the app reads:
+
+```bash
+eval "$(cd .. && supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')" && export API_URL ANON_KEY SERVICE_ROLE_KEY
+flutter test -t api --run-skipped
+```
+
+Sign in locally with a test number from `supabase/config.toml`, for example `99999 00001` with code `123456`. No SMS is sent.
+
+### Test on a real phone
+
+The phone must reach Supabase on your laptop, so it needs your laptop's Wi-Fi address instead of `127.0.0.1`:
+
+1. Find the address: `ipconfig getifaddr en0` (for example `192.168.1.20`).
+2. Copy `app/env/local.json` to `app/env/device.json` and replace `127.0.0.1` with that address. `device.json` is not committed.
+3. Connect the phone by USB (with USB debugging on, for Android), on the same Wi-Fi as the laptop, then:
+
+```bash
+flutter run --dart-define-from-file=env/device.json
+flutter test integration_test --dart-define-from-file=env/device.json   # full flows on the phone
+```
+
+Emulators and simulators work too, but they slow most laptops down a lot.
+
+**Web** (`web/`): the public pages read Supabase with its public key on the server. Put the local values in `web/.env.local` (git-ignored); the service key (server only, never sent to browsers) signs public profile photos, counts staff sign-in tries, and lets the Playwright tests create and delete test people:
+
+```bash
+eval "$(cd .. && supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+printf 'SUPABASE_URL=%s\nSUPABASE_ANON_KEY=%s\nSUPABASE_SERVICE_ROLE_KEY=%s\n' "$API_URL" "$ANON_KEY" "$SERVICE_ROLE_KEY" > .env.local
+```
+
+```bash
+npm install
+npm run dev         # http://localhost:3000
+npm run typecheck && npm run lint
+npx playwright install chromium   # once
+npm run test:e2e    # Playwright, builds and serves on port 3317 (needs psql on PATH: the staff tests reset sign-in limits)
+```
+
+Settings that must be mirrored on the hosted Supabase project before launch are listed in `docs/production-settings.md`.
+
+**Web demo of the app** (for showing people, not for users): the Flutter app built for the browser, on Vercel, against a
+separate `procap-demo` Supabase project filled with made-up people from `supabase/demo/demo_data.sql` (never load that
+file into production or the local test database); `supabase/demo/demo_activity.sql` then adds a new post, like,
+comment or chat message every 3 minutes so the demo keeps moving. Phones, voice notes and the share sheet are mobile
+features and are limited in the browser.
+
+```bash
+flutter build web --release --dart-define=DEMO_BUILD=true \
+  --dart-define=SUPABASE_URL=<demo url> --dart-define=SUPABASE_PUBLISHABLE_KEY=<demo key>
+npx vercel deploy build/web --prod
+```
+
+## Troubleshooting
+
+- **iOS build fails with "resource fork, Finder information, or similar detritus not allowed".** The repo is inside a folder synced by iCloud (for example Desktop or Documents), and iCloud adds file attributes that block code signing. Move the repo to a folder iCloud doesn't sync, such as `~/Developer/procap`.
+- **A port is already in use.** ProCap uses ports 573xx for Supabase and 3317 for Playwright, so it can run next to other local projects. Change them in `supabase/config.toml` or `web/playwright.config.ts` if they clash.

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+.reticle/
+.unslop-anything/
+test-results/
+playwright-report/
+.claude/settings.local.json

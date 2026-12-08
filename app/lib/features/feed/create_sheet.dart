@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../core/photo_picker.dart';
+import '../../l10n/app_localizations.dart';
+import '../bytes/bytes_row.dart';
+import 'feed_repository.dart';
+
+/// What the + in the menu offers, gallery first, like Instagram's create menu: a post from gallery photos or the
+/// camera, a text post, or a byte.
+Future<void> showCreateSheet(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final choice = await showModalBottomSheet<_Create>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (choice, icon, label) in [
+            (_Create.gallery, Icons.photo_library_outlined, l10n.choosePhoto),
+            (_Create.camera, Icons.photo_camera_outlined, l10n.takePhoto),
+            (_Create.text, Icons.edit_outlined, l10n.writePost),
+            (_Create.byte, Icons.timelapse_outlined, l10n.dropByte),
+          ])
+            ListTile(leading: Icon(icon), title: Text(label), onTap: () => Navigator.pop(context, choice)),
+        ],
+      ),
+    ),
+  );
+  if (choice == null || !context.mounted) return;
+  switch (choice) {
+    case _Create.text:
+      await context.push('/home/new-post');
+    case _Create.byte:
+      await dropByte(context, ref);
+    case _Create.gallery || _Create.camera:
+      final messenger = ScaffoldMessenger.of(context);
+      try {
+        final source = choice == _Create.gallery ? ImageSource.gallery : ImageSource.camera;
+        final photos = await pickPhotos(context, maxDimension: fullPhotoSize, limit: maxPhotosPerPost, source: source);
+        if (photos.isNotEmpty && context.mounted) await context.push('/home/new-post', extra: photos);
+      } on UnsupportedPhotoException {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.photoNotSupported)));
+      }
+  }
+}
+
+enum _Create { gallery, camera, text, byte }

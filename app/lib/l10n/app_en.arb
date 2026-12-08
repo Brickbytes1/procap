@@ -1,0 +1,892 @@
+{
+  "@@locale": "en",
+  "appName": "ProCap",
+  "tabHome": "Home",
+  "tabLearn": "Learn",
+  "tabPlay": "Play",
+  "tabChat": "Chat",
+  "tabProfile": "Profile",
+  "comingSoon": "Coming soon",
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Settings heading for choosing light or dark colours."
+  },
+  "themeSystem": "Phone setting",
+  "@themeSystem": {
+    "description": "Follow the phone's light or dark setting."
+  },
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "loginTitle": "Enter your mobile number",
+  "loginSubtitle": "We will send a 6-digit code by SMS.",
+  "phoneLabel": "Mobile number",
+  "getCode": "Get code",
+  "codeTitle": "Enter the code",
+  "codeSentTo": "Sent by SMS to {phone}",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "+91 98765 43210"
+      }
+    }
+  },
+  "codeLabel": "6-digit code",
+  "continueButton": "Continue",
+  "changeNumber": "Change number",
+  "resendCode": "Send the code again",
+  "resendIn": "Send again in {seconds} seconds",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeSentAgain": "New code sent",
+  "errorWrongCode": "That code is not right. Check the SMS and try again.",
+  "errorTooManyTries": "Too many tries. Please wait a few minutes and try again.",
+  "errorAccountClosed": "This account was closed because it broke the ProCap rules three times.",
+  "errorNoInternet": "No internet. Check your connection and try again.",
+  "errorGeneric": "That didn't go through. Try again in a minute.",
+  "signOut": "Sign out",
+  "starting": "Getting your profile ready",
+  "profileUnavailable": "We could not load your profile.",
+  "tryAgain": "Try again",
+  "onboardingTitle": "Tell us about you",
+  "onboardingSubtitle": "Other associates and companies will see this.",
+  "addPhoto": "Add photo",
+  "changePhoto": "Change photo",
+  "takePhoto": "Take a photo",
+  "choosePhoto": "Upload from gallery",
+  "fullNameLabel": "Your name",
+  "cityLabel": "Your city",
+  "companyLabel": "Company you work with (optional)",
+  "confirmAdult": "I am 18 years or older",
+  "photoNotSupported": "This photo type is not supported. Please choose another photo.",
+  "cityJaipur": "Jaipur",
+  "cityJodhpur": "Jodhpur",
+  "cityUdaipur": "Udaipur",
+  "cityKota": "Kota",
+  "cityAjmer": "Ajmer",
+  "cityBhiwadi": "Bhiwadi",
+  "cityOther": "Another city",
+  "privacyTitle": "Your privacy",
+  "privacyIntro": "You decide how ProCap uses your information. You can change this any time in Profile.",
+  "consentCoreTitle": "I agree to ProCap keeping my profile and activity to run the app",
+  "consentCoreDetail": "Needed to use ProCap: your profile, teams, points and rank. Your phone number is only for signing in and is never shown to anyone unless you choose.",
+  "privacyChoicesHeading": "You choose",
+  "consentPersonalisedFeedTitle": "Show me posts I will like",
+  "consentPersonalisedFeedDetail": "Uses what you watch, like and search. If off, you see the newest posts.",
+  "consentAdTargetingTitle": "Show ads that match my interests",
+  "consentAdTargetingDetail": "Uses your interests, city and rank. If off, you still see ads, but not chosen for you.",
+  "consentLocationTitle": "Show my area to my connections",
+  "consentLocationDetail": "Only your area, never your exact place, and only when you open the app.",
+  "consentChatAnalysisTitle": "Let ProCap understand chat topics",
+  "consentChatAnalysisDetail": "A computer looks for topics. No person reads your chats, and companies never see them.",
+  "consentRecruiterVisibilityTitle": "Let companies find me for work",
+  "consentRecruiterVisibilityDetail": "Companies see your profile, rank and certificates, never your phone number.",
+  "privacyChoices": "Privacy choices",
+  "privacyCoreNote": "To stop ProCap keeping your profile, delete your account.",
+  "choiceNotSaved": "Your choice was not saved. Please try again.",
+  "editProfile": "Edit profile",
+  "save": "Save",
+  "settingsHeading": "Settings",
+  "skillsLabel": "Skills",
+  "addSkillLabel": "Add a skill",
+  "addSkill": "Add",
+  "removeSkill": "Remove {skill}",
+  "@removeSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "skillsLimit": "You can add up to 10 skills.",
+  "educationLabel": "Education (optional)",
+  "experienceLabel": "Years in real estate (optional)",
+  "experienceYears": "{years, plural, =0{New to real estate} =1{1 year in real estate} other{{years} years in real estate}}",
+  "@experienceYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "educationValue": "Studied: {education}",
+  "@educationValue": {
+    "placeholders": {
+      "education": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSaved": "Profile saved",
+  "profileNotFound": "This profile is not available.",
+  "deviceInUseTitle": "This phone already has a ProCap account",
+  "deviceInUseBody": "Each phone can have only one ProCap account. Sign in with the number first used on this phone, or use another phone.",
+  "getVerified": "Get verified",
+  "verifyIntro": "Add your RERA registration so companies and associates can trust your profile. The verified tick appears once our team has checked it.",
+  "reraNumberLabel": "RERA registration number",
+  "reraNumberHint": "For example RAJ/A/2019/1234",
+  "certificatePhoto": "Photo of your RERA certificate",
+  "addCertificatePhoto": "Add certificate photo",
+  "sendForReview": "Send for review",
+  "verificationNone": "Add your RERA number to get the verified tick",
+  "verificationPending": "Waiting for review. We check within 2 working days.",
+  "verificationApproved": "Verified",
+  "reraVerified": "RERA verified",
+  "verificationRejected": "Not approved: {reason}",
+  "@verificationRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationTryAgain": "Fix it and send again.",
+  "verificationSent": "Sent for review",
+  "loading": "Loading",
+  "writePost": "Write a post",
+  "@writePost": {
+    "description": "Main button on the Home feed and title of the screen for writing a post."
+  },
+  "newPostHint": "What do you want to share?",
+  "postButton": "Post",
+  "posted": "Posted",
+  "feedEmpty": "No posts yet. Be the first to post!",
+  "like": "Like",
+  "comment": "Comment",
+  "comments": "Comments",
+  "likeCount": "{count, plural, =1{1 like} other{{count} likes}}",
+  "@likeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commentCount": "{count, plural, =1{1 comment} other{{count} comments}}",
+  "@commentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsEmpty": "No comments yet. Be the first to comment!",
+  "writeComment": "Write a comment",
+  "sendButton": "Send",
+  "reply": "Reply",
+  "replyingTo": "Replying to {name}",
+  "@replyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReply": "Cancel reply",
+  "viewReplies": "{count, plural, =1{View 1 reply} other{View {count} replies}}",
+  "@viewReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewMoreReplies": "View more replies",
+  "tagEmpty": "No posts with this tag yet.",
+
+  "followingLabel": "Following",
+
+
+
+  "yourStory": "Your story",
+
+  "addToStory": "Add to your story",
+  "profileAddStory": "Add a story",
+  "thoughtsSummary": "{count, plural, =1{1 thought} other{{count}{more} thoughts}} · latest {date}",
+  "@thoughtsSummary": {"placeholders": {"count": {"type": "int"}, "more": {"type": "String"}, "date": {"type": "String"}}},
+  "thoughtsPosition": "{index} of {total}",
+  "@thoughtsPosition": {"placeholders": {"index": {"type": "int"}, "total": {"type": "String"}}},
+  "thoughtsAsList": "List",
+  "thoughtsAsCards": "Cards",
+  "thoughtsCreate": "Create new",
+  "thoughtsSwipeHint": "Swipe down for older thoughts",
+  "thoughtsSwipeBoth": "Down for older, up for newer",
+  "thoughtsOldest": "This is your oldest thought",
+  "thoughtOlder": "Older thought",
+  "thoughtNewer": "Newer thought",
+  "thoughtLabel": "Thought",
+  "sharePostText": "{body}\n\n{author} on ProCap: {link}",
+  "sharePost": "Share",
+  "@sharePostText": {"placeholders": {"body": {"type": "String"}, "author": {"type": "String"}, "link": {"type": "String"}}},
+  "storyPosted": "Added to your story",
+  "storyAgeMinutes": "{minutes}m",
+  "@storyAgeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "storyAgeHours": "{hours}h",
+  "@storyAgeHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "storyOf": "{name}'s story",
+  "@storyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyViewedBy": "{count, plural, =0{No views yet} =1{Viewed by 1} other{Viewed by {count}}}",
+  "@storyViewedBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storyNoViewsYet": "No one has viewed this story yet.",
+  "storyDraw": "Draw",
+  "storyText": "Text",
+  "storyUndo": "Undo",
+  "storyResizeText": "Resize text",
+  "storySticker": "Sticker",
+  "storyRemove": "Remove",
+  "emoji": "Emoji",
+  "storyStickersTab": "Stickers",
+  "stickerOpenHouse": "Open house",
+  "stickerSold": "Sold",
+  "stickerNewListing": "New listing",
+  "stickerPriceDrop": "Price drop",
+  "stickerForRent": "For rent",
+  "stickerSiteVisit": "Site visit",
+  "stickerCallMe": "Call me",
+  "stickerReadyToMove": "Ready to move",
+  "storyShare": "Share to story",
+  "storyDone": "Done",
+  "storyTextHint": "Type something",
+  "storyStyleClassic": "Classic",
+  "storyStyleStrong": "Strong",
+  "storyStyleNeon": "Neon",
+  "storyStyleTypewriter": "Typewriter",
+  "storyMarkerThin": "Thin marker",
+  "storyMarkerMedium": "Medium marker",
+  "storyMarkerThick": "Thick marker",
+  "colourWhite": "White",
+  "colourBlack": "Black",
+  "colourLightBlue": "Light blue",
+  "colourBlue": "Blue",
+  "colourYellow": "Yellow",
+  "colourRed": "Red",
+  "colourGreen": "Green",
+  "colourPink": "Pink",
+  "colourPurple": "Purple",
+
+  "addPhotos": "Add photos",
+  "removePhoto": "Remove photo",
+  "photoLimitReached": "{count} photos added (the most)",
+  "@photoLimitReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoOfCount": "Photo {current} of {total}",
+  "@photoOfCount": {
+    "description": "Which photo is shown, in the full-screen photo view and for screen readers on the feed.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "postedJustNow": "Just now",
+  "postedMinutesAgo": "{minutes} min ago",
+  "@postedMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "postedHoursAgo": "{hours, plural, =1{1 hour ago} other{{hours} hours ago}}",
+  "@postedHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "postedDaysAgo": "{days, plural, =1{1 day ago} other{{days} days ago}}",
+  "@postedDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorPostingTooFast": "You are posting too fast. Wait a little and try again.",
+  "moreOptions": "More",
+  "reportPost": "Report post",
+  "reportComment": "Report comment",
+  "reportWhy": "Why are you reporting this?",
+  "reportReasonSpam": "Spam",
+  "reportReasonScam": "Fake or fraud",
+  "reportReasonAbuse": "Abuse or hate",
+  "reportReasonAdult": "Nudity or sexual",
+  "reportReasonOther": "Something else",
+  "reportSent": "Thanks. Our team will check it within 24 hours.",
+  "chatsEmpty": "No chats yet. Open someone's profile and tap Message.",
+  "messageButton": "Message",
+  "chatHint": "Type a message",
+  "chatEmpty": "No messages yet. Say hello!",
+  "chatPreviewMine": "You: {message}",
+  "@chatPreviewMine": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "messageSending": "Sending",
+  "messageSentLabel": "Sent",
+  "messageNotSent": "Not sent. Tap to try again.",
+  "chatPartnerGone": "This account was deleted.",
+  "connectButton": "Connect",
+  "requestedButton": "Requested",
+  "acceptButton": "Accept",
+  "connectedButton": "Connected",
+  "declineButton": "Delete",
+  "followButton": "Follow",
+  "followingButton": "Following",
+  "companiesInYourCity": "Companies in your city",
+  "noCityCompanies": "No companies from your city yet.",
+  "companyFollowers": "{count, plural, =1{1 follower} other{{count} followers}}",
+  "@companyFollowers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyProjects": "Projects",
+  "companyNoProjects": "No projects yet.",
+  "companyNotFound": "This company is no longer on ProCap.",
+  "exploreCities": "Explore cities",
+  "companiesTab": "Companies",
+  "projectsTab": "Projects",
+  "noCityProjects": "No projects in this city yet.",
+  "portfolio": "Portfolio",
+  "addToPortfolio": "Add to portfolio",
+  "removeFromPortfolio": "Remove",
+  "portfolioRemoved": "Removed from portfolio",
+  "portfolioProject": "Project",
+  "portfolioAchievement": "Achievement",
+  "portfolioTitleLabel": "Name",
+  "portfolioYearLabel": "Year (optional)",
+  "portfolioDetailLabel": "A line about it (optional)",
+  "portfolioInvalid": "Add a name, and a year like 2024 if you give one.",
+  "showMore": "Show more",
+  "friendsMap": "Friends map",
+  "friendsMapHint": "See which area your connections are in, and let them see yours. Only an area about a kilometre wide is shared, never your exact place.",
+  "allowLocation": "Allow location",
+  "noFriendsOnMap": "None of your connections share their area yet.",
+  "hideMyArea": "Hide my area from…",
+  "hiddenOnMap": "Hidden from them",
+  "companyOffers": "Offers and targets",
+  "offerIncentive": "Incentive",
+  "offerTarget": "Target",
+  "offerTill": "Till {date}",
+  "@offerTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "imInButton": "I'm in",
+  "youAreInButton": "You're in",
+  "requestsFromCompanies": "Requests from companies",
+  "companyRequestsEmpty": "No requests from companies.",
+  "requestDeleted": "Request deleted",
+  "notifyContactRequest": "{name} from a company sent you an offer. Tap to see it",
+  "@notifyContactRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeConnection": "Remove connection",
+  "requestCancelled": "Request cancelled",
+  "undo": "Undo",
+  "myNetwork": "My network",
+  "connectionRequests": "Requests",
+  "peopleYouMayKnow": "People you may know",
+  "myConnections": "My connections",
+  "noConnections": "No connections yet. Connect with people you may know.",
+  "noSuggestions": "No suggestions right now.",
+  "errorStrangerChatLimit": "You can start 5 chats with people you are not connected to. Connect with this person to chat.",
+  "reportMessage": "Report message",
+  "messageDelivered": "Delivered",
+  "messageRead": "Read",
+  "newGroup": "New group",
+  "groupName": "Group name",
+  "createGroup": "Create group",
+  "chooseMembers": "Choose people",
+  "groupMembers": "Members",
+  "groupAdmin": "Admin",
+  "addPeople": "Add people",
+  "removeFromGroup": "Remove",
+  "leaveGroup": "Leave group",
+  "addButton": "Add",
+  "errorNotConnected": "You can only add people you are connected with.",
+  "notifications": "Notifications",
+  "notificationsEmpty": "No notifications yet.",
+  "someone": "Someone",
+  "notifyPostLiked": "{name} liked your post",
+  "@notifyPostLiked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyPostCommented": "{name} commented on your post",
+  "@notifyPostCommented": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyCommentReplied": "{name} replied to your comment",
+  "@notifyCommentReplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyConnectionRequested": "{name} wants to connect with you",
+  "@notifyConnectionRequested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyConnectionAccepted": "{name} accepted your request",
+  "@notifyConnectionAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyGeneral": "You have a new update",
+  "notifyContentRemoved": "We removed something you shared because it broke the ProCap rules",
+  "notifyModerationWarning": "Warning: something you shared broke the ProCap rules. Three warnings close your account",
+  "notifyVerificationApproved": "You are RERA verified. Your tick now shows everywhere",
+  "notifyVerificationRejected": "Your RERA check was not approved. Tap to see why and send again",
+  "notifySettingLikes": "Likes on my posts",
+  "notifySettingComments": "Comments on my posts",
+  "notifySettingReplies": "Replies to my comments",
+  "notifySettingRequests": "Connection requests",
+  "notifySettingAccepted": "Accepted requests",
+  "sendPhoto": "Photo",
+  "voiceButton": "Voice",
+  "holdToRecord": "Hold the Voice button while you speak, then let go to send.",
+  "releaseToSend": "Let go to send",
+  "microphoneNeeded": "Allow the microphone in your phone's settings to send voice messages.",
+  "chatPhoto": "Photo",
+  "chatVoiceMessage": "Voice message",
+  "play": "Play",
+  "pause": "Pause",
+  "groups": "Groups",
+  "myGroups": "My groups",
+  "noGroupsYet": "You are not in any group yet. Join one below or create your own.",
+  "groupsInCity": "Groups in {city}",
+  "@groupsInCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCount": "{count, plural, =1{1 member} other{{count} members}}",
+  "@memberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upvoteCount": "{count, plural, =1{1 upvote} other{{count} upvotes}}",
+  "@upvoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "replyCount": "{count, plural, =1{1 reply} other{{count} replies}}",
+  "@replyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newThread": "New thread",
+  "addSubGroup": "Add sub-group",
+  "joinGroup": "Join group",
+  "joinToRead": "Join the group to read and start threads.",
+  "noThreadsYet": "No threads yet. Start the first one!",
+  "noRepliesYet": "No replies yet.",
+  "replyPostedBelow": "Reply posted. Scroll down to see it.",
+  "writeReply": "Write a reply",
+  "groupDescription": "About the group (optional)",
+  "threadTitle": "Your question or topic",
+  "threadDetails": "Details (optional)",
+  "errorRemovedFromGroup": "An admin removed you from this group.",
+  "shareButton": "Share",
+  "shareMyProfile": "Share my profile",
+  "shareCardProfile": "Real estate professional on ProCap",
+  "shareCardCertificate": "Earned a certificate in",
+  "shareCardBadge": "Unlocked the badge",
+  "shareCardScore": "New score",
+  "shareCardFooter": "Scan to see my profile. Get your own on ProCap.",
+  "shareCardMessage": "See my ProCap profile:",
+  "showOnWebTitle": "Show my profile on the web",
+  "showOnWebDetail": "Anyone with your link sees your name, photo, city, company, skills and verified tick. Never your phone number.",
+  "deleteAccount": "Delete my account",
+  "deleteAccountWhat": "Your profile, posts, comments, messages and connections disappear from ProCap at once.",
+  "deleteAccountUndo": "Changed your mind? Sign in again within 30 days and restore everything. After 30 days it is gone for good.",
+  "accountDeletedTitle": "You deleted your account",
+  "accountDeletedDetail": "It will be removed for good on {day}. Restore it to carry on where you left off.",
+  "@accountDeletedDetail": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreAccount": "Restore my account",
+  "downloadMyData": "Download my data",
+  "dataExportMessage": "My ProCap data",
+  "tabFeed": "Feed",
+  "tabExplore": "Explore",
+  "tabTours": "Tours",
+  "tabGames": "Games",
+  "leaderboard": "Leaderboard",
+  "leaderboardPeopleYouFollow": "people you follow",
+  "leaderboardEmpty": "Play a level and follow people to see how you rank.",
+  "leaderboardYourPlace": "You are #{rank} with {stars} stars",
+  "@leaderboardYourPlace": {"placeholders": {"rank": {"type": "int"}, "stars": {"type": "int"}}},
+  "gameStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@gameStars": {"placeholders": {"count": {"type": "int"}}},
+  "you": "You",
+  "gamesSubtitle": "Play, learn and compete with your network.",
+  "featuredGame": "Featured",
+  "allGames": "All games",
+  "gameCount": "{count, plural, =1{1 game} other{{count} games}}",
+  "@gameCount": {"placeholders": {"count": {"type": "int"}}},
+  "gameReadyToday": "Today's level is ready",
+  "playGame": "Play",
+  "moreGamesSoon": "More games coming soon",
+  "realtyRush": "Realty Rush",
+  "towerSort": "Tower Sort",
+  "smashCity": "Smash City",
+  "realtyRushPitch": "Put the property photo back together before time runs out.",
+  "gameStreak": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+  "@gameStreak": {"placeholders": {"count": {"type": "int"}}},
+  "gamePlayedToday": "Played today. Come back tomorrow",
+  "create": "Create",
+  "messages": "Messages",
+  "nightMode": "Night mode",
+  "dayMode": "Day mode",
+  "lensMap": "Map",
+  "lensCommunities": "Communities",
+  "lensQa": "Q&A",
+  "bytes": "Bytes",
+  "dropByte": "Drop a byte",
+  "dropByteHint": "seen once, then gone",
+  "byteOpened": "Opened",
+  "bytesEmpty": "Bytes from people you follow show here",
+  "byteGone": "This byte is gone. A byte opens only once.",
+  "byteDropped": "Byte dropped. It disappears in 24 hours.",
+  "gridEmpty": "No photos yet. Tap + to post the first one.",
+  "toursSoon": "Video tours of properties are coming soon.",
+  "nearbyListings": "Listings",
+  "nearbyVisits": "Visits",
+  "nearbyRentals": "Rentals",
+  "nearbyEmpty": "No postings near you yet.",
+  "nearbyNeedsLocation": "Allow location to see postings near you.",
+  "askQuestion": "Ask the community a question",
+  "ask": "Ask",
+  "sortTop": "Top",
+  "sortNew": "New",
+  "sortUnsolved": "Unsolved",
+  "all": "All",
+  "topicReraLegal": "RERA & legal",
+  "topicHomeLoans": "Home loans",
+  "topicTaxesFees": "Taxes & fees",
+  "topicRentals": "Rentals",
+  "topicLand": "Land",
+  "topicSociety": "Society",
+  "solved": "Solved",
+  "qaEmpty": "No questions yet. Ask the first one!",
+  "questionTitleLabel": "Your question",
+  "questionTitleError": "Write at least 10 letters",
+  "questionDetailsLabel": "More details (optional)",
+  "topicLabel": "Topic",
+  "question": "Question",
+  "writeAnswer": "Write an answer",
+  "postAnswer": "Answer",
+  "markSolved": "Mark as solved",
+  "upvote": "Upvote",
+  "saved": "Saved",
+  "nearbyCount": "{count, plural, =1{1 posting within {km} km} other{{count} postings within {km} km}}",
+  "@nearbyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{km} km away",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  },
+  "answerCount": "{count, plural, =0{No answers} =1{1 answer} other{{count} answers}}",
+  "@answerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "headlineLabel": "Headline (optional)",
+  "headlineHint": "For example: Residential broker · Malviya Nagar",
+  "bioLabel": "About you (optional)",
+  "savePost": "Save",
+  "unsavePost": "Remove from saved",
+  "settingsAccount": "Account",
+  "settingsPrivacy": "Privacy",
+  "profilePosts": "Posts",
+  "profileThoughts": "Thoughts",
+  "profileAchievements": "Achievements",
+  "profilePostsEmpty": "Your photo posts show here. Tap + to post one.",
+  "profileThoughtsEmpty": "Your posts without photos show here.",
+  "savedEmpty": "Nothing saved yet. Tap the bookmark on a post to keep it here.",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "unreadChats": "{count, plural, =1{1 unread chat} other{{count} unread chats}}",
+  "@unreadChats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allCaughtUp": "All caught up",
+  "searchChats": "Search people and chats",
+  "unread": "Unread",
+  "noMatchingChats": "No chats match.",
+  "yourBytes": "Your bytes",
+  "yourBytesLabel": "{count, plural, =1{Your bytes, 1 live} other{Your bytes, {count} live}}",
+  "@yourBytesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "byteHoursLeft": "{hours, plural, =0{Under 1 hour left} =1{1 hour left} other{{hours} hours left}}",
+  "@byteHoursLeft": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "myBytesEmpty": "You haven't dropped any bytes yet. Others see each byte for 24 hours; you keep it here.",
+  "bytesLiveNow": "Live now",
+  "bytesEarlier": "Earlier",
+  "bytesEarlierNote": "Only you can see these.",
+  "bytesDropped": "{count, plural, =1{1 byte dropped. It disappears in 24 hours.} other{{count} bytes dropped. They disappear in 24 hours.}}",
+  "@bytesDropped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "search": "Search",
+  "bytesNew": "{count} new",
+  "@bytesNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearsShort": "{years} yr",
+  "@yearsShort": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "experienceFigure": "Experience",
+  "answersLabel": "Answers",
+  "connectionsLabel": "Connections",
+  "noMatchingPeople": "Nobody matches.",
+  "chatSharedPost": "Shared a post",
+  "sharedPostUnavailable": "This post isn't available",
+  "shareNoteHint": "Write a message…",
+  "sharedPostBy": "{name}'s post",
+  "@sharedPostBy": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "sendTo": "Send to",
+  "shareToOtherApps": "Share to other apps",
+  "shareNoPeople": "Chat with or follow people to send them posts.",
+  "followersLabel": "Followers",
+  "noFollowers": "No followers yet.",
+  "noFollowing": "Not following anyone yet.",
+  "exploreSubtitle": "Photos from everyone on ProCap.",
+  "communitiesSubtitle": "Groups for your area, your work and your questions.",
+  "createCommunity": "Create a community",
+  "createCommunitySubtitle": "Bring people together around an area, a topic or your work.",
+  "searchCommunities": "Search communities",
+  "searchEverythingHint": "Search people, companies, posts…",
+  "clearSearch": "Clear",
+  "searchIntro": "Find people, companies, communities, hashtags, questions and posts.",
+  "searchTypeMore": "Type at least 3 letters.",
+  "searchNothingFound": "Nothing found for “{query}”.",
+  "searchPeople": "People",
+  "searchCompanies": "Companies",
+  "searchHashtags": "Hashtags",
+  "searchQuestions": "Questions",
+  "searchPosts": "Posts",
+  "@searchNothingFound": {"placeholders": {"query": {"type": "String"}}},
+  "yourCommunities": "Your communities",
+  "communitiesJoined": "{count} joined",
+  "@communitiesJoined": {"placeholders": {"count": {"type": "int"}}},
+  "joinCommunityHint": "Join a community to see it here.",
+  "noCommunitiesMatch": "No communities match.",
+  "communitiesInCity": "Communities in {city}",
+  "@communitiesInCity": {"placeholders": {"city": {"type": "String"}}},
+  "joinCommunity": "Join",
+  "joinedCommunity": "Joined",
+  "leftCommunity": "You left {name}",
+  "@leftCommunity": {"placeholders": {"name": {"type": "String"}}},
+  "startDiscussion": "Start a discussion",
+  "discussions": "Discussions",
+  "discussionsOrder": "most upvoted first",
+  "noDiscussionsYet": "No discussions yet. Start the first one.",
+  "joinToReadCommunity": "Join to read the discussions and start your own.",
+  "communityPreview": "Preview",
+  "communityName": "Name",
+  "communityNameHint": "For example, Vaishali Nagar resale",
+  "communityNamePlaceholder": "Your community name",
+  "communityDescription": "Description",
+  "communityDescriptionHint": "What is this community for, and who should join?",
+  "createCommunityButton": "Create community",
+  "openCommunity": "Open {name}",
+  "@openCommunity": {"placeholders": {"name": {"type": "String"}}},
+  "editPost": "Edit post",
+  "editedLabel": "Edited",
+  "postCannotBeEdited": "This post can't be edited any more.",
+  "levelsTitle": "Levels",
+  "levelName": "{level, select, 1{Naya Saathi} 2{Bronze} 3{Silver} 4{Gold} 5{Platinum} 6{Diamond} other{Level {level}}}",
+  "@levelName": {"placeholders": {"level": {"type": "String"}}},
+  "levelNumber": "Level {level}",
+  "@levelNumber": {"placeholders": {"level": {"type": "int"}}},
+  "pointsCount": "{count, plural, =1{1 point} other{{count} points}}",
+  "@pointsCount": {"placeholders": {"count": {"type": "int"}}},
+  "pointsToNext": "{count} points to {name}",
+  "@pointsToNext": {"placeholders": {"count": {"type": "int"}, "name": {"type": "String"}}},
+  "topLevelReached": "You have reached the top level",
+  "streakDays": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+  "@streakDays": {"placeholders": {"count": {"type": "int"}}},
+  "streakBonusIn": "{count, plural, =1{1 more day to the +50 bonus} other{{count} more days to the +50 bonus}}",
+  "@streakBonusIn": {"placeholders": {"count": {"type": "int"}}},
+  "streakBonusEarned": "+50 weekly bonus earned today",
+  "longestStreak": "Longest: {count} days",
+  "@longestStreak": {"placeholders": {"count": {"type": "int"}}},
+  "noStreak": "Post or play today to start a streak",
+  "allLevels": "All levels",
+  "levelStartsAt": "From {count} points",
+  "@levelStartsAt": {"placeholders": {"count": {"type": "int"}}},
+  "yourLevelNow": "You are here",
+  "howToEarn": "How to earn points",
+  "earnByPosting": "Post something: +5, up to 3 a day",
+  "earnByLikes": "A post liked by 5 people: +2",
+  "earnByGames": "Clear a game level: +10",
+  "earnByStreak": "Post or play every day: +5, and +50 on every 7th day",
+  "pointsHistory": "Your points",
+  "noPointsYet": "No points yet. Post or play a game to earn your first.",
+  "pointSource": "{source, select, post{Posted} postRemoved{Post removed} postLiked{Post liked by 5 people} gameLevel{Game level cleared} streakDay{Daily streak} streakWeek{7-day streak bonus} teamMember{Invited friend stayed active} other{Points}}",
+  "@pointSource": {"placeholders": {"source": {"type": "String"}}},
+  "badgesTitle": "Badges",
+  "badgeName": "{badge, select, foundingMember{Founding Member} firstPost{First post} likedPost{Crowd favourite} streak7{One-week streak} streak30{One-month streak} games10{Game player} other{Badge}}",
+  "@badgeName": {"placeholders": {"badge": {"type": "String"}}},
+  "badgeHowTo": "{badge, select, foundingMember{One of the first 1,000 people on ProCap} firstPost{Share your first post} likedPost{Get 5 people to like a post} streak7{Post or play 7 days in a row} streak30{Post or play 30 days in a row} games10{Clear 10 game levels} other{}}",
+  "@badgeHowTo": {"placeholders": {"badge": {"type": "String"}}},
+  "foundingMemberNumber": "No. {number}",
+  "@foundingMemberNumber": {"placeholders": {"number": {"type": "int"}}},
+  "badgeLocked": "Not earned yet",
+  "levelUpHeadline": "You reached {name}!",
+  "@levelUpHeadline": {"placeholders": {"name": {"type": "String"}}},
+  "newBadgeHeadline": "New badge!",
+  "celebrationDone": "Done",
+  "levelReached": "Reached",
+  "levelUnlocks": "{level, select, 1{Feed, chat and games} 2{Stories and community groups} 3{Create a team, hashtag challenges} 4{Boost your posts, group contests} 5{Sell your own courses} 6{A star on the city leaderboard} other{}}",
+  "@levelUnlocks": {"placeholders": {"level": {"type": "String"}}},
+  "nowOpen": "Now open: {features}",
+  "@nowOpen": {"placeholders": {"features": {"type": "String"}}},
+  "levelLockTitle": "Reach {name} to unlock this",
+  "@levelLockTitle": {"placeholders": {"name": {"type": "String"}}},
+  "levelLockBody": "Stories and community groups open at Bronze. Post and play to earn points.",
+  "seeHowToEarn": "How to earn points",
+  "errorLevelTooLow": "Reach Bronze to do this. Post and play to earn points.",
+  "earnByTeam": "Someone you invited is still active after a week: +50",
+  "cityLeaderboard": "City leaderboard",
+  "leaderboardThisWeek": "This week",
+  "leaderboardAllTime": "All time",
+  "cityLeaderboardEmpty": "No one in your city has points yet. Be the first.",
+  "leaderboardNotListed": "You're not in the top 50 yet. Keep posting and playing.",
+  "leaderboardUpdated": "Updated every hour",
+  "youLabel": "You",
+  "leaderboardPlace": "Place {place}",
+  "@leaderboardPlace": {"placeholders": {"place": {"type": "int"}}}
+}

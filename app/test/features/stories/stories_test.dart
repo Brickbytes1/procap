@@ -1,0 +1,199 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:procap/features/stories/story_shapes.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
+import 'package:procap/features/stories/stories_repository.dart';
+import 'package:procap/features/stories/stories_row.dart';
+import 'package:procap/features/stories/story_editor_screen.dart';
+import 'package:procap/features/stories/story_viewer_screen.dart';
+import 'package:procap/l10n/app_localizations_en.dart';
+
+import '../../support/fake_auth_service.dart';
+import '../../support/fake_image_picker.dart';
+import '../../support/fake_stories_repository.dart';
+import '../../support/fake_levels_repository.dart';
+import '../../support/pump_app.dart';
+
+void main() {
+  final realPicker = ImagePickerPlatform.instance;
+  setUp(() => ImagePickerPlatform.instance = FakeImagePicker(photo: samplePhoto));
+  tearDown(() => ImagePickerPlatform.instance = realPicker);
+
+  Finder card(String label) => find.bySemanticsLabel(label);
+
+  /// Taps the right side of the viewer: the next story.
+  Future<void> tapNext(WidgetTester tester) async {
+    final size = tester.getSize(find.byType(StoryViewerScreen));
+    await tester.tapAt(Offset(size.width * 0.8, size.height / 2));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the row shows your pin first, then people with unseen stories, then those already seen', (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(
+      tester,
+      stories: FakeStoriesRepository(row: [
+        sampleStoryAuthor('seen', 'Kabir Rao', seen: true, minutesAgo: [30]),
+        sampleStoryAuthor('new', 'Meera Iyer', minutesAgo: [240]),
+      ]),
+    );
+    await openFeed(tester);
+
+    final x = [for (final label in ['Add to your story', "Meera Iyer's story", "Kabir Rao's story"]) tester.getCenter(card(label).first).dx];
+    expect(x, orderedEquals([...x]..sort()), reason: 'your pin, then unseen, then seen');
+    // Each shows just a first name under its shape, as on Instagram.
+    expect(find.text('Your story'), findsOneWidget);
+    expect(find.text('Meera'), findsOneWidget);
+    expect(find.text('Kabir'), findsOneWidget);
+    final shapes = [
+      for (final paint in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
+        if ((paint.painter ?? paint.foregroundPainter) case final ShapeOutline outline) outline.shape,
+    ];
+    expect(shapes, [hollowPinPath, housePath, housePath], reason: 'your story is a hollow pin, people you follow are houses');
+  });
+
+  testWidgets('watching plays each story, marks it seen, moves on to the next person and closes after the last', (tester) async {
+    usePhoneScreen(tester);
+    final stories = FakeStoriesRepository(row: [
+      sampleStoryAuthor('meera', 'Meera Iyer', minutesAgo: [90, 60]),
+      sampleStoryAuthor('rohit', 'Rohit Shah', minutesAgo: [300]),
+    ]);
+    await pumpProCapApp(tester, stories: stories, levels: FakeLevelsRepository(level: bronzeLevel));
+    await openFeed(tester);
+
+    await tester.tap(card("Meera Iyer's story"));
+    await tester.pumpAndSettle();
+    expect(find.byType(StoryViewerScreen), findsOneWidget);
+    expect(find.textContaining('Meera Iyer', findRichText: true), findsOneWidget);
+    expect(stories.seenIds, ['meera-0']);
+
+    await tapNext(tester);
+    expect(stories.seenIds, ['meera-0', 'meera-1']);
+    await tapNext(tester);
+    expect(find.textContaining('Rohit Shah', findRichText: true), findsOneWidget, reason: 'on to the next person');
+    await tapNext(tester);
+
+    expect(find.byType(StoryViewerScreen), findsNothing, reason: 'closes after the last story');
+    expect(stories.seenIds, ['meera-0', 'meera-1', 'rohit-0']);
+    final meeraCard = find.byWidgetPredicate((widget) => widget is Semantics && widget.properties.label == "Meera Iyer's story");
+    final meera = tester.widget<Opacity>(find.descendant(of: meeraCard, matching: find.byType(Opacity)).first);
+    expect(meera.opacity, lessThan(1), reason: 'a seen story fades');
+  });
+
+  testWidgets('your own stories are never marked as seen by you', (tester) async {
+    usePhoneScreen(tester);
+    final stories = FakeStoriesRepository(row: [sampleStoryAuthor(FakeAuthService.userId, 'Asha Sharma', seen: true)]);
+    await pumpProCapApp(tester, stories: stories, levels: FakeLevelsRepository(level: bronzeLevel));
+    await openFeed(tester);
+
+    await tester.tap(card('Your story'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Your story', findRichText: true), findsOneWidget);
+    expect(stories.seenIds, isEmpty);
+  });
+
+  testWidgets('adding a story from the gallery puts it on your card', (tester) async {
+    usePhoneScreen(tester);
+    final stories = FakeStoriesRepository();
+    await pumpProCapApp(tester, stories: stories, levels: FakeLevelsRepository(level: bronzeLevel));
+    await openFeed(tester);
+
+    await tester.tap(card('Add to your story').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppLocalizationsEn().choosePhoto));
+    await tester.pump();
+    // The editor opens on the photo (reading its size and drawing the result are real work outside the test clock).
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pumpAndSettle();
+    expect(find.byType(StoryEditorScreen), findsOneWidget);
+    await tester.tap(find.text('Share to story'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+    await tester.pumpAndSettle();
+
+    expect(stories.posted, hasLength(1));
+    expect(find.text('Added to your story'), findsOneWidget);
+    expect(card('Your story'), findsOneWidget, reason: 'your card now plays your story');
+  });
+
+  testWidgets('your own story shows who viewed it, latest first', (tester) async {
+    usePhoneScreen(tester);
+    final stories = FakeStoriesRepository(row: [sampleStoryAuthor(FakeAuthService.userId, 'Asha Sharma', seen: true, viewCount: 2)]);
+    stories.viewers['${FakeAuthService.userId}-0'] = [
+      StoryViewer(id: 'v1', name: 'Rohit Shah', viewedAt: DateTime.now().subtract(const Duration(minutes: 5))),
+      StoryViewer(id: 'v2', name: 'Meera Iyer', viewedAt: DateTime.now().subtract(const Duration(hours: 2))),
+    ];
+    await pumpProCapApp(tester, stories: stories, levels: FakeLevelsRepository(level: bronzeLevel));
+    await openFeed(tester);
+    await tester.tap(card('Your story'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Viewed by 2'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rohit Shah'), findsOneWidget);
+    expect(find.text('Meera Iyer'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Rohit Shah')).dy, lessThan(tester.getTopLeft(find.text('Meera Iyer')).dy));
+    expect(find.text('5m'), findsOneWidget);
+  });
+
+  testWidgets("a story with no views yet says so, and other people's stories show no viewers", (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(
+      tester,
+      stories: FakeStoriesRepository(row: [
+        sampleStoryAuthor(FakeAuthService.userId, 'Asha Sharma', seen: true),
+        sampleStoryAuthor('meera', 'Meera Iyer'),
+      ]),
+    );
+    await openFeed(tester);
+    await tester.tap(card('Your story'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('No views yet'));
+    await tester.pumpAndSettle();
+    expect(find.text('No one has viewed this story yet.'), findsOneWidget);
+
+    await tester.tapAt(const Offset(20, 100));
+    await tester.pumpAndSettle();
+    final size = tester.getSize(find.byType(StoryViewerScreen));
+    await tester.tapAt(Offset(size.width * 0.8, size.height / 2));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Meera Iyer', findRichText: true), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_outlined), findsNothing);
+  });
+
+  test('story ages are short, as on the cards', () {
+    final l10n = AppLocalizationsEn();
+    final now = DateTime(2026, 12, 5, 12);
+    expect(storyAge(now.subtract(const Duration(minutes: 45)), now, l10n), '45m');
+    expect(storyAge(now.subtract(const Duration(hours: 5, minutes: 10)), now, l10n), '5h');
+  });
+
+  test('the row puts you first, then unseen stories, then seen ones, newest first', () {
+    final authors = sortStoryAuthors([
+      sampleStoryAuthor('old-seen', 'A', seen: true, minutesAgo: [300]),
+      sampleStoryAuthor('me', 'Me', minutesAgo: [500]),
+      sampleStoryAuthor('new', 'B', minutesAgo: [5]),
+      sampleStoryAuthor('older', 'C', minutesAgo: [200]),
+    ], 'me');
+    expect([for (final author in authors) author.authorId], ['me', 'new', 'older', 'old-seen']);
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('the Stories row and viewer meet the guidelines in ${brightness.name} mode', (tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      usePhoneScreen(tester);
+      await pumpProCapApp(tester, stories: FakeStoriesRepository(row: [sampleStoryAuthor('meera', 'Meera Iyer')]));
+      await openFeed(tester);
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+      await tester.tap(card("Meera Iyer's story"));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    });
+  }
+}

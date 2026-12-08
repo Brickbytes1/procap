@@ -1,0 +1,261 @@
+import { execFileSync } from "node:child_process";
+import { expect, test, type Page } from "@playwright/test";
+import { admin, insertRows, makePerson, openPage, supabaseUrl, updateRows, uploadTestImage } from "./test-people";
+
+// Supabase test OTP numbers (supabase/config.toml): the code is always 123456 and no SMS is sent.
+const staffPhone = "919999900001";
+const notStaffPhone = "919999900002";
+// Has no account until the last test: the earlier tests use it as a number nobody signed up with.
+const companyOwnerPhone = "919999900003";
+
+// The tests sign in with the same test numbers, so they run one after the other.
+test.describe.configure({ mode: "serial" });
+
+// Sign-in tries are limited per address and phone (allow_staff_sign_in); every local run uses the same ones, so each
+// test starts from zero. The local database's address is in supabase/config.toml.
+test.beforeEach(() => {
+  execFileSync("psql", ["postgresql://postgres:postgres@127.0.0.1:57322/postgres", "-qc", "delete from private.staff_sign_in_attempts"]);
+});
+
+async function signIn(page: Page, phone: string, area: "/admin" | "/company" = "/admin") {
+  const problems = await openPage(page, area);
+  await expect(page).toHaveURL(new RegExp(`${area}/login$`));
+  await page.getByLabel("Phone number").fill(phone.slice(2));
+  await page.getByRole("button", { name: "Send code" }).click();
+  await page.getByLabel("Code from SMS").fill("123456");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  return problems;
+}
+
+test("an admin signs in, decides reports, approves a RERA check, adds a moderator and a company, and reads growth", async ({ page }) => {
+  const staff = await makePerson("Admin Asha", {}, { phone: staffPhone });
+  await insertRows("staff_members", { user_id: staff.id, role: "admin" });
+  const author = await makePerson("Spammer Sam");
+  const reporter = await makePerson("Reporter Ravi");
+  const photoId = "0123456789abcdef0123456789abcdef";
+  await uploadTestImage("post-photos", `${author.id}/${photoId}`, "image/jpeg");
+  const [post] = await insertRows<{ id: string }>("posts", {
+    author_id: author.id,
+    body: "Buy followers cheap",
+    photos: [{ id: photoId, width: 1, height: 1 }],
+  });
+  await insertRows("reports", { reporter_id: reporter.id, subject_type: "post", subject_id: post.id, reason: "spam" });
+  // After the report, the author cleans the post up; the moderator must still see what was reported.
+  await updateRows("posts", `id=eq.${post.id}`, { body: "Nice plots on Ajmer Road" });
+  // A photo sent in a chat and reported by the person who got it.
+  const [chat] = await insertRows<{ id: string }>("conversations", { created_by: author.id });
+  await insertRows("conversation_members", [
+    { conversation_id: chat.id, user_id: author.id },
+    { conversation_id: chat.id, user_id: reporter.id },
+  ]);
+  const messageId = crypto.randomUUID();
+  const chatPhotoPath = `${chat.id}/${messageId}.jpg`;
+  await uploadTestImage("chat-media", chatPhotoPath, "image/jpeg");
+  await insertRows("messages", {
+    id: messageId,
+    conversation_id: chat.id,
+    sender_id: author.id,
+    kind: "photo",
+    media_path: chatPhotoPath,
+    media_width: 1,
+    media_height: 1,
+  });
+  await insertRows("reports", { reporter_id: reporter.id, subject_type: "message", subject_id: messageId, reason: "adult" });
+  const agent = await makePerson("Agent Neha");
+  const certificatePath = `${agent.id}/rera.png`;
+  await uploadTestImage("rera-certificates", certificatePath);
+  await insertRows("verification_requests", { user_id: agent.id, rera_number: "RAJ/A/2019/1234", certificate_path: certificatePath });
+  const newModerator = await makePerson("Moderator Mohan");
+
+  const problems = await signIn(page, staffPhone);
+
+  // Reports: the admin's first page.
+  await expect(page).toHaveURL(/\/admin\/reports$/);
+  await expect(page.getByText("Nice plots on Ajmer Road")).toBeVisible();
+  await expect(page.getByText("1 edit", { exact: true })).toBeVisible();
+  await expect(page.getByText("Edited after it was reported")).toBeVisible();
+  await expect(page.getByRole("button", { name: "What it said before" })).toBeVisible();
+  await expect(page.getByText("Buy followers cheap")).toBeVisible();
+  // The moderator sees what they judge: the post's photo, and the chat photo through a short-lived link.
+  await expect(page.locator(`img[src$="/storage/v1/object/public/post-photos/${author.id}/${photoId}"]`)).toHaveCount(1);
+  await expect(page.locator(`img[src*="/storage/v1/object/sign/chat-media/${chat.id}/${messageId}.jpg"]`)).toHaveCount(1);
+  await page.getByRole("button", { name: "Remove" }).first().click();
+  await expect(page.getByText("Nice plots on Ajmer Road")).toHaveCount(0);
+  await page.getByRole("button", { name: "Dismiss" }).click();
+  await expect(page.getByText("No open reports.")).toBeVisible();
+  const [removed] = await fetch(`${supabaseUrl}/rest/v1/posts?id=eq.${post.id}&select=hidden_reason`, { headers: admin }).then(
+    (response) => response.json() as Promise<{ hidden_reason: string }[]>,
+  );
+  expect(removed.hidden_reason).toBe("removed");
+
+  // RERA checks: the certificate opens through a short-lived link, and approving gives the tick.
+  await page.getByRole("link", { name: "RERA checks" }).click();
+  await expect(page.getByText("RAJ/A/2019/1234")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open certificate/ })).toHaveAttribute("href", /\/storage\/v1\/object\/sign\/rera-certificates\//);
+  await page.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByText("Write why, so the person can fix it.")).toBeVisible();
+  await page.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("No RERA checks waiting.")).toBeVisible();
+  const [verified] = await fetch(`${supabaseUrl}/rest/v1/profiles?id=eq.${agent.id}&select=verified`, { headers: admin }).then(
+    (response) => response.json() as Promise<{ verified: boolean }[]>,
+  );
+  expect(verified.verified).toBe(true);
+
+  // Staff: add by profile code.
+  await page.getByRole("link", { name: "Staff" }).click();
+  await page.getByLabel(/Their profile code/).fill("zzzz2222");
+  await page.getByRole("button", { name: "Add staff: Moderator" }).click();
+  await expect(page.getByText("No person has that code.")).toBeVisible();
+  await page.getByLabel(/Their profile code/).fill(newModerator.shareCode);
+  await page.getByRole("button", { name: "Add staff: Moderator" }).click();
+  await expect(page.getByText("Moderator Mohan")).toBeVisible();
+
+  // Companies: an admin adds one with its first owner.
+  const owner = await makePerson("Owner Omkar");
+  await page.getByRole("link", { name: "Companies" }).click();
+  const companyName = `Omkar Homes ${owner.shareCode}`;
+  await page.getByLabel("Company name").fill(companyName);
+  await page.getByLabel(/Owner's profile code/).fill(owner.shareCode);
+  await page.getByRole("button", { name: "Add company" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: companyName })).toContainText("Jaipur · 0 followers");
+  await fetch(`${supabaseUrl}/rest/v1/companies?name=eq.${encodeURIComponent(companyName)}`, { method: "DELETE", headers: admin });
+
+  // Growth: the hourly roll-up, three weeks back (the job rewrites only the last two).
+  const week = new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await insertRows("viral_weekly", { week, city: "ajmer", shares: 5, sharers: 2, invited_joins: 2 });
+  await page.getByRole("link", { name: "Growth" }).click();
+  const ajmer = page.getByRole("row").filter({ hasText: "Ajmer" });
+  await expect(ajmer).toContainText("0.40");
+  await expect(ajmer).toContainText("1.00");
+  await fetch(`${supabaseUrl}/rest/v1/viral_weekly?week=eq.${week}&city=eq.ajmer`, { method: "DELETE", headers: admin });
+
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  expect(problems).toEqual([]);
+});
+
+test("a signed-in person who is not staff sees nothing from the queues", async ({ page }) => {
+  await makePerson("Regular Rita", {}, { phone: notStaffPhone });
+
+  await signIn(page, notStaffPhone);
+
+  await expect(page.getByText("This account is not on the staff list.")).toBeVisible();
+  await page.goto("/admin/reports");
+  await expect(page.getByText("This account is not on the staff list.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Reports" })).toHaveCount(0);
+});
+
+test("a stranger is sent to sign in, and a number with no account looks like any other", async ({ page }) => {
+  await openPage(page, "/admin/staff");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await page.getByLabel("Phone number").fill("9999900003");
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByLabel("Code from SMS")).toBeVisible();
+});
+
+test("after ten tries for one number, the page asks to wait", async ({ page }) => {
+  await openPage(page, "/admin/login");
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    await page.getByLabel("Phone number").fill("9999900003");
+    await page.getByRole("button", { name: "Send code" }).click();
+    await expect(page.getByLabel("Code from SMS")).toBeVisible();
+    await page.reload();
+  }
+  await page.getByLabel("Phone number").fill("9999900003");
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByText("Too many tries. Wait a minute and try again.")).toBeVisible();
+});
+
+test("a company owner signs in, keeps the page up to date, adds an editor, posts an offer, finds and contacts associates, and reads city insights", async ({ page }) => {
+  const owner = await makePerson("Owner Priya", {}, { phone: companyOwnerPhone });
+  const editor = await makePerson("Editor Kabir");
+  const [company] = await insertRows<{ id: string }>("companies", { name: "Priya Developers", city: "jaipur" });
+  await insertRows("company_members", { company_id: company.id, user_id: owner.id, role: "owner" });
+
+  const problems = await signIn(page, companyOwnerPhone, "/company");
+
+  // Her only company opens at once.
+  await expect(page).toHaveURL(new RegExp(`/company/${company.id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Priya Developers" })).toBeVisible();
+  await page.getByLabel("About the company").fill("Villas on Tonk Road since 2010");
+  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByLabel("Project name").fill("Priya Greens");
+  await page.getByRole("button", { name: "Add project" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Priya Greens" })).toBeVisible();
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "logo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64"),
+  });
+  await page.getByRole("button", { name: "Upload logo" }).click();
+  const logo = page.locator(`img[src*="/storage/v1/object/public/company-logos/${company.id}/"]`);
+  await expect(logo).toHaveCount(1);
+  // A new logo replaces the old one, and the old file is deleted.
+  const firstLogo = await logo.getAttribute("src");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "logo2.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64"),
+  });
+  await page.getByRole("button", { name: "Upload logo" }).click();
+  await expect(logo).not.toHaveAttribute("src", firstLogo ?? "");
+  const files = await fetch(`${supabaseUrl}/storage/v1/object/list/company-logos`, {
+    method: "POST",
+    headers: admin,
+    body: JSON.stringify({ prefix: company.id }),
+  }).then((response) => response.json() as Promise<{ name: string }[]>);
+  expect(files).toHaveLength(1);
+  await page.getByLabel(/Their profile code/).fill(editor.shareCode);
+  await page.getByRole("button", { name: "Add: Editor" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Editor Kabir" })).toContainText("Editor");
+
+  // Find associates: only people who let companies find them.
+  const meera = await makePerson("Meera Findable", { experience_years: 7, skills: ["Plots"] });
+  await insertRows("consents", { user_id: meera.id, kind: "recruiter_visibility", granted: true, notice_version: "2026-11-13" });
+  await makePerson("Hidden Harsh", { experience_years: 9 });
+  await page.getByRole("link", { name: "Find associates" }).click();
+  await page.getByLabel("Years of experience, at least").fill("6");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Meera Findable" })).toContainText("7 years");
+  await expect(page.getByText("Hidden Harsh")).toHaveCount(0);
+  // Send her a request with an offer; it waits for her answer, and counts toward the month's 30.
+  await page.getByLabel("Your offer to them").fill("Join our sales team: 2% on every plot");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText("Request sent.")).toBeVisible();
+  await page.goto(`/company/${company.id}`);
+  await page.getByRole("link", { name: "Requests sent" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Meera Findable" })).toContainText("No answer yet");
+  await expect(page.getByText("1 requests sent this month, out of 30")).toBeVisible();
+  await page.goto(`/company/${company.id}`);
+
+  // An incentive running from today for ten days.
+  const today = new Date().toISOString().slice(0, 10);
+  const inTenDays = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await page.getByLabel("Title", { exact: true }).fill("Diwali bonus");
+  await page.getByLabel("Starts").fill(today);
+  await page.getByLabel("Starts").press("Enter");
+  await page.getByLabel("Ends").fill(inTenDays);
+  await page.getByLabel("Ends").press("Enter");
+  await page.getByRole("button", { name: "Post" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Incentive: Diwali bonus" })).toContainText("0 / 0 views · opted in");
+
+  // City insights: totals only, small numbers hidden (a row three weeks back, which the daily job leaves alone).
+  const monday = new Date(Date.now() - 21 * 24 * 60 * 60 * 1000);
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const week = monday.toISOString().slice(0, 10);
+  await insertRows("city_insights_weekly", { week, city: "udaipur", associates: 7, joined: 2, verified: 5 });
+  await page.getByRole("link", { name: "City insights" }).click();
+  const udaipur = page.getByRole("row").filter({ hasText: "Udaipur" });
+  await expect(udaipur).toContainText("7");
+  await expect(udaipur).toContainText("Under 5");
+  await fetch(`${supabaseUrl}/rest/v1/city_insights_weekly?week=eq.${week}&city=eq.udaipur`, { method: "DELETE", headers: admin });
+
+  const [saved] = await fetch(`${supabaseUrl}/rest/v1/companies?id=eq.${company.id}&select=about,logo_path`, { headers: admin }).then(
+    (response) => response.json() as Promise<{ about: string; logo_path: string }[]>,
+  );
+  expect(saved.about).toBe("Villas on Tonk Road since 2010");
+  // Clean up: the logo file, then the company (its staff and projects go with it).
+  await fetch(`${supabaseUrl}/storage/v1/object/company-logos`, { method: "DELETE", headers: admin, body: JSON.stringify({ prefixes: [saved.logo_path] }) });
+  await fetch(`${supabaseUrl}/rest/v1/companies?id=eq.${company.id}`, { method: "DELETE", headers: admin });
+  expect(problems).toEqual([]);
+});
