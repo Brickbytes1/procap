@@ -50,7 +50,6 @@ class PostCard extends StatelessWidget {
       child: Material(
         color: colors.tile,
         borderRadius: BorderRadius.circular(22),
-        clipBehavior: Clip.antiAlias,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Spacing.x4, Spacing.x4, Spacing.x2, Spacing.x3),
           child: Column(

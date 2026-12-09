@@ -21,6 +21,7 @@ import '../features/chat/group_info_screen.dart';
 import '../features/chat/new_group_screen.dart';
 import '../features/feed/comments_screen.dart';
 import '../features/games/games_screen.dart';
+import '../features/tours/tours_screen.dart';
 import '../features/groups/group_forms.dart';
 import '../features/groups/group_members_screen.dart';
 import '../features/groups/group_screen.dart';
@@ -52,7 +53,6 @@ import '../features/profile/profile_view.dart';
 import '../features/verification/verification_screen.dart';
 import '../features/onboarding/setup_status.dart';
 import 'app_tab.dart';
-import 'coming_soon_screen.dart';
 import 'home_shell.dart';
 import 'language.dart';
 import 'theme/app_theme.dart';
@@ -246,6 +246,6 @@ class _EditOwnProfileRoute extends ConsumerWidget {
 Widget _screenFor(AppTab tab) => switch (tab) {
       AppTab.home => const FeedScreen(),
       AppTab.explore => const ExploreScreen(),
-      AppTab.tours => ComingSoonScreen(tab: tab),
+      AppTab.tours => const ToursScreen(),
       AppTab.games => const GamesScreen(),
     };

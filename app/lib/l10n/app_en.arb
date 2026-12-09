@@ -6,7 +6,6 @@
   "tabPlay": "Play",
   "tabChat": "Chat",
   "tabProfile": "Profile",
-  "comingSoon": "Coming soon",
   "appearance": "Appearance",
   "@appearance": {
     "description": "Settings heading for choosing light or dark colours."
@@ -632,7 +631,10 @@
   "byteGone": "This byte is gone. A byte opens only once.",
   "byteDropped": "Byte dropped. It disappears in 24 hours.",
   "gridEmpty": "No photos yet. Tap + to post the first one.",
-  "toursSoon": "Video tours of properties are coming soon.",
+  "toursEmpty": "No property tours yet.",
+  "tourVideoError": "This video could not play. Check your internet.",
+  "tourPlay": "Play video",
+  "tourPause": "Pause video",
   "nearbyListings": "Listings",
   "nearbyVisits": "Visits",
   "nearbyRentals": "Rentals",

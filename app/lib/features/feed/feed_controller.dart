@@ -47,7 +47,7 @@ class FeedController extends AsyncNotifier<FeedState> {
     if (current == null || !current.hasMore || _loadingMore || state.isLoading) return;
     final generation = _generation;
     _loadingMore = true;
-    state = AsyncData(FeedState(posts: current.posts, hasMore: true));
+    if (current.loadMoreError != null) state = AsyncData(FeedState(posts: current.posts, hasMore: true));
     try {
       final next = await ref.read(feedRepositoryProvider).fetchPage(after: current.posts.last, tag: tag);
       final latest = _stillContinues(current, generation);

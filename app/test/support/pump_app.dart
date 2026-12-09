@@ -30,6 +30,8 @@ import 'package:procap/features/network/connections_repository.dart';
 import 'package:procap/features/notifications/notifications_repository.dart';
 import 'package:procap/features/profile/profile_repository.dart';
 import 'package:procap/features/questions/questions_repository.dart';
+import 'package:procap/features/tours/tour_video.dart';
+import 'package:procap/features/tours/tours_repository.dart';
 import 'package:procap/features/verification/verification_repository.dart';
 import 'package:procap/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,6 +61,7 @@ import 'fake_search_repository.dart';
 import 'fake_notifications_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_report_repository.dart';
+import 'fake_tours_repository.dart';
 import 'fake_voice_recorder.dart';
 import 'fake_verification_repository.dart';
 
@@ -123,7 +126,8 @@ const finishedSetupSettings = <String, Object>{'language': 'en'};
 /// Pass [savedSettings], [auth], [devices], [consents] or [profiles] to start at an earlier step,
 /// [verifications] to preset a RERA verification request, [feeds] to preset the Home feed (empty by default),
 /// [comments] to preset comments, [events] to see logged events, [reports] to see reports, [chats] to preset chats, [connections] to preset connections, [notifications] to preset notifications, [voiceRecorder] to play recording voice notes, [groups] to preset groups, [fileSharer] to see shared files, [invites] to see invites recorded, [companies] to preset companies, [portfolio] to preset portfolios, [games] to preset the leaderboard and see reported levels, and [friendsMap] and [deviceArea] for the friends
-/// map (and the Feed's Map pill), [bytes] for the Bytes row, [stories] for the Stories row, [questions] for Q&A, [nearby] for nearby postings, [levels] for points and levels and [search] for the top bar's search.
+/// map (and the Feed's Map pill), [bytes] for the Bytes row, [stories] for the Stories row, [questions] for Q&A, [nearby] for nearby postings, [levels] for points and levels, [search] for the top bar's search and [tours] for the
+/// Tours tab (each video shows as a box labelled with its link).
 Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileRepository profiles})> pumpProCapApp(
   WidgetTester tester, {
   Map<String, Object> savedSettings = finishedSetupSettings,
@@ -154,6 +158,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
   FakeNearbyRepository? nearby,
   FakeLevelsRepository? levels,
   FakeSearchRepository? search,
+  FakeToursRepository? tours,
 }) async {
   // Report post visibility every frame instead of on a timer the test would have to wait for.
   VisibilityDetectorController.instance.updateInterval = Duration.zero;
@@ -193,7 +198,9 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
         nearbyRepositoryProvider.overrideWithValue(nearby ?? FakeNearbyRepository()),
         levelsRepositoryProvider.overrideWithValue(levels ?? FakeLevelsRepository()),
         searchRepositoryProvider.overrideWithValue(search ?? FakeSearchRepository()),
+        toursRepositoryProvider.overrideWithValue(tours ?? FakeToursRepository()),
         // Native views cannot run in widget tests.
+        tourVideoProvider.overrideWithValue((url) => Semantics(container: true, label: 'video $url', child: const SizedBox.expand())),
         mapViewProvider.overrideWithValue(({required initialCamera, required onMapCreated, required onStyleLoaded}) => const SizedBox.expand()),
       ],
       child: const ProCapApp(),

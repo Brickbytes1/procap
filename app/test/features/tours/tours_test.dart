@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fake_tours_repository.dart';
+import '../../support/pump_app.dart';
+
+void main() {
+  Future<void> openTours(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Tours'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> swipeUp(WidgetTester tester) async {
+    await tester.fling(find.byType(PageView), const Offset(0, -400), 1000);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Tours shows the newest tour first: its video, author, place and caption', (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(tester, tours: FakeToursRepository(tours: [
+      sampleTour('t1', author: 'Meera Iyer', locality: 'Vaishali Nagar', caption: '3 BHK walkthrough, ready to move'),
+      sampleTour('t2', author: 'Kabir Rao', minutesAgo: 60),
+    ]));
+    await openTours(tester);
+
+    expect(find.bySemanticsLabel('video https://videos.test/t1.mp4'), findsOneWidget);
+    expect(find.text('Meera Iyer'), findsOneWidget);
+    expect(find.text('Vaishali Nagar'), findsOneWidget);
+    expect(find.text('3 BHK walkthrough, ready to move'), findsOneWidget);
+    expect(find.text('Kabir Rao'), findsNothing, reason: 'one tour per screen, like a reel');
+  });
+
+  testWidgets('swiping up shows the next tour, and the next page loads before the last one', (tester) async {
+    usePhoneScreen(tester);
+    final tours = FakeToursRepository(tours: [
+      for (var i = 1; i <= 7; i++) sampleTour('t$i', author: 'Associate $i', minutesAgo: i * 10),
+    ]);
+    await pumpProCapApp(tester, tours: tours);
+    await openTours(tester);
+    expect(tours.pagesAsked, [null], reason: 'only the first page at first');
+
+    await swipeUp(tester);
+    expect(find.text('Associate 2'), findsOneWidget);
+    expect(find.text('Associate 1'), findsNothing);
+
+    await swipeUp(tester);
+    await swipeUp(tester);
+    expect(find.text('Associate 4'), findsOneWidget);
+    expect(tours.pagesAsked, [null, 't5'], reason: 'two tours from the end of the first page, the next page loads');
+
+    for (var i = 0; i < 3; i++) {
+      await swipeUp(tester);
+    }
+    expect(find.text('Associate 7'), findsOneWidget, reason: 'the second page follows on without a gap');
+  });
+
+  testWidgets('tours that cannot load say so, and Try again loads them', (tester) async {
+    usePhoneScreen(tester);
+    final tours = FakeToursRepository(tours: [sampleTour('t1', author: 'Meera Iyer')])..failing = true;
+    await pumpProCapApp(tester, tours: tours);
+    await openTours(tester);
+    expect(find.text('Meera Iyer'), findsNothing);
+
+    tours.failing = false;
+    await tester.tap(find.widgetWithText(FilledButton, 'Try again'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Meera Iyer'), findsOneWidget);
+  });
+
+  testWidgets('a tour without a place or caption shows just its author', (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(tester, tours: FakeToursRepository(tours: [sampleTour('t1', author: 'Meera Iyer', locality: null)]));
+    await openTours(tester);
+
+    expect(find.text('Meera Iyer'), findsOneWidget);
+    expect(find.byIcon(Icons.place_outlined), findsNothing);
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('a tour meets touch-target, label and contrast guidelines in ${brightness.name} mode', (tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      await pumpProCapApp(tester, tours: FakeToursRepository(tours: [sampleTour('t1', caption: 'Corner villa with a lawn')]));
+      await openTours(tester);
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    });
+  }
+}

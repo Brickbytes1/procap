@@ -85,8 +85,8 @@ const procapLockedNight = Color(0xFF475066);
 /// Chat bubbles' larger corner; the corner on the sender's side stays small, like a speech tail.
 const procapBubbleRadius = 19.0;
 
-/// The floating bottom menu: translucent midnight, the same in day and night.
-const procapDock = Color(0x9E0A1A40);
+/// The floating bottom menu: nearly opaque midnight, the same in day and night.
+const procapDock = Color(0xEB0A1A40);
 
 /// Small captions and figures (handles, times, counts) in the design's monospace.
 const procapMono = 'IBMPlexMono';

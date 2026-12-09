@@ -28,9 +28,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tabProfile => 'प्रोफ़ाइल';
 
   @override
-  String get comingSoon => 'जल्द आ रहा है';
-
-  @override
   String get appearance => 'दिखावट';
 
   @override
@@ -1343,7 +1340,16 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी कोई फ़ोटो नहीं। पहली फ़ोटो डालने के लिए + दबाएँ।';
 
   @override
-  String get toursSoon => 'प्रॉपर्टी के वीडियो टूर जल्द आ रहे हैं।';
+  String get toursEmpty => 'अभी कोई प्रॉपर्टी टूर नहीं है।';
+
+  @override
+  String get tourVideoError => 'यह वीडियो नहीं चल पाया। इंटरनेट देखें।';
+
+  @override
+  String get tourPlay => 'वीडियो चलाएँ';
+
+  @override
+  String get tourPause => 'वीडियो रोकें';
 
   @override
   String get nearbyListings => 'लिस्टिंग';

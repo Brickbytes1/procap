@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabProfile => 'Profile';
 
   @override
-  String get comingSoon => 'Coming soon';
-
-  @override
   String get appearance => 'Appearance';
 
   @override
@@ -1344,7 +1341,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gridEmpty => 'No photos yet. Tap + to post the first one.';
 
   @override
-  String get toursSoon => 'Video tours of properties are coming soon.';
+  String get toursEmpty => 'No property tours yet.';
+
+  @override
+  String get tourVideoError =>
+      'This video could not play. Check your internet.';
+
+  @override
+  String get tourPlay => 'Play video';
+
+  @override
+  String get tourPause => 'Pause video';
 
   @override
   String get nearbyListings => 'Listings';

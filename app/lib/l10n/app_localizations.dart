@@ -134,12 +134,6 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get tabProfile;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
-
   /// Settings heading for choosing light or dark colours.
   ///
   /// In en, this message translates to:
@@ -2342,11 +2336,29 @@ abstract class AppLocalizations {
   /// **'No photos yet. Tap + to post the first one.'**
   String get gridEmpty;
 
-  /// No description provided for @toursSoon.
+  /// No description provided for @toursEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Video tours of properties are coming soon.'**
-  String get toursSoon;
+  /// **'No property tours yet.'**
+  String get toursEmpty;
+
+  /// No description provided for @tourVideoError.
+  ///
+  /// In en, this message translates to:
+  /// **'This video could not play. Check your internet.'**
+  String get tourVideoError;
+
+  /// No description provided for @tourPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get tourPlay;
+
+  /// No description provided for @tourPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause video'**
+  String get tourPause;
 
   /// No description provided for @nearbyListings.
   ///
