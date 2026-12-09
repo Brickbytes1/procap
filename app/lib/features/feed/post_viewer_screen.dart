@@ -93,13 +93,7 @@ class _PostPage extends ConsumerWidget {
                     ),
                   ),
                 ),
-                child: Image.network(
-                  photo.fullUrl,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stack) => const Center(
-                    child: Icon(Icons.broken_image_outlined, size: 48),
-                  ),
-                ),
+                child: FullScreenPhoto(photo: photo),
               ),
           ],
         ),

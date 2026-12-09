@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/decode_width.dart';
 import 'profile_providers.dart';
 
 /// A round profile photo: a newly picked [localPhoto], else the saved [photoPath], else a person icon.
@@ -18,7 +19,7 @@ class ProfileAvatar extends ConsumerWidget {
     final local = localPhoto;
     final path = photoPath;
     final url = path == null ? null : ref.watch(photoUrlProvider(path)).value;
-    final width = (radius * 2 * MediaQuery.devicePixelRatioOf(context)).round();
+    final width = decodeWidth(context, radius * 2);
     final ImageProvider? image =
         local != null ? MemoryImage(local) : (url != null ? ResizeImage(NetworkImage(url), width: width) : null);
     return DecoratedBox(
@@ -79,7 +80,7 @@ class PersonSquare extends ConsumerWidget {
               fit: BoxFit.cover,
               alignment: const Alignment(0, -0.5),
               // Decoded at the size shown (avatars are uploaded at 512 px); kept on screen when the signed link renews.
-              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+              cacheWidth: decodeWidth(context, size),
               gaplessPlayback: true,
               opacity: opacity < 1 ? AlwaysStoppedAnimation(opacity) : null,
             ),

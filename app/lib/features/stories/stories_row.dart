@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/decode_width.dart';
 import '../../core/friendly_error_message.dart';
 import '../../core/photo_picker.dart';
 import '../../core/theme/app_theme.dart';
@@ -225,7 +226,7 @@ class _Face extends ConsumerWidget {
         url,
         fit: BoxFit.cover,
         alignment: const Alignment(0, -0.4),
-        cacheWidth: (_shapeWidth * MediaQuery.devicePixelRatioOf(context)).round(),
+        cacheWidth: decodeWidth(context, _shapeHeight), // cover in a tall shape: a square photo is drawn this wide
         gaplessPlayback: true,
         opacity: faded ? const AlwaysStoppedAnimation(_seenAlpha) : null,
         errorBuilder: (_, _, _) => const SizedBox.shrink(),

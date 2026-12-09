@@ -71,7 +71,10 @@ class FeedList extends ConsumerWidget {
               TextButton(onPressed: () => ref.invalidate(provider), child: Text(l10n.tryAgain)),
             ],
           ),
-        _ => ListView(children: [...header, const PostCardSkeleton(), const PostCardSkeleton(), const PostCardSkeleton()]),
+        _ => ListView(
+            padding: const EdgeInsets.only(bottom: 120),
+            children: [...header, const PostCardSkeleton(), const PostCardSkeleton(), const PostCardSkeleton()],
+          ),
       },
     );
   }

@@ -430,25 +430,41 @@ class _PostActions extends ConsumerWidget {
 class PostCardSkeleton extends StatelessWidget {
   const PostCardSkeleton({super.key});
 
+  // Same card, padding and photo shape as [PostCard] (most posts have one photo), so nothing jumps when posts arrive.
   @override
-  Widget build(BuildContext context) => const Skeleton(
-        child: Padding(
-          padding: EdgeInsets.all(Spacing.x4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x3),
+        child: Material(
+          color: ProcapColors.of(context).tile,
+          borderRadius: BorderRadius.circular(22),
+          child: const Padding(
+            padding: EdgeInsets.fromLTRB(Spacing.x4, Spacing.x4, Spacing.x4, Spacing.x3),
+            child: Skeleton(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SkeletonBox(height: 40, circle: true),
-                  SizedBox(width: Spacing.x3),
-                  SkeletonBox(width: 140, height: 16),
+                  Row(
+                    children: [
+                      SkeletonBox(width: 42, height: 42),
+                      SizedBox(width: Spacing.x3 - 2),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SkeletonBox(width: 140, height: 16),
+                          SizedBox(height: Spacing.x1),
+                          SkeletonBox(width: 180, height: 12),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: Spacing.x3),
+                  SkeletonBox(height: 16),
+                  SizedBox(height: Spacing.x3),
+                  AspectRatio(aspectRatio: 4 / 3, child: SkeletonBox(height: double.infinity)),
+                  SizedBox(height: 48),
                 ],
               ),
-              SizedBox(height: Spacing.x3),
-              SkeletonBox(height: 16),
-              SizedBox(height: Spacing.x2),
-              SkeletonBox(width: 220, height: 16),
-            ],
+            ),
           ),
         ),
       );
