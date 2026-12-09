@@ -1,0 +1,105 @@
+-- Table grants for the app's roles, written out (2026-12-08).
+--
+-- Older Supabase projects, and the local stack, grant anon and authenticated access to every new table in public by
+-- default; row-level security then decides which rows each person sees. New hosted projects no longer do, so on the
+-- online project the app was refused ("permission denied for table consents") before row-level security was even
+-- reached. These are exactly the table and sequence grants the local database has after all earlier migrations
+-- (column grants and function grants already matched), so both behave the same. Row-level security still applies
+-- to every table.
+
+grant DELETE on table public.my_consents to authenticated;
+grant INSERT on table public.my_consents to authenticated;
+grant SELECT on sequence public.account_strikes_id_seq to anon;
+grant SELECT on sequence public.account_strikes_id_seq to authenticated;
+grant SELECT on sequence public.audit_log_id_seq to anon;
+grant SELECT on sequence public.audit_log_id_seq to authenticated;
+grant SELECT on sequence public.consents_id_seq to anon;
+grant SELECT on sequence public.consents_id_seq to authenticated;
+grant SELECT on sequence public.events_id_seq to anon;
+grant SELECT on sequence public.events_id_seq to authenticated;
+grant SELECT on sequence public.notifications_id_seq to anon;
+grant SELECT on sequence public.notifications_id_seq to authenticated;
+grant SELECT on sequence public.storage_cleanup_queue_id_seq to anon;
+grant SELECT on sequence public.storage_cleanup_queue_id_seq to authenticated;
+grant SELECT on sequence public.verification_requests_id_seq to anon;
+grant SELECT on sequence public.verification_requests_id_seq to authenticated;
+grant SELECT on table public.community_group_members to anon;
+grant SELECT on table public.community_group_members to authenticated;
+grant SELECT on table public.community_groups to anon;
+grant SELECT on table public.community_groups to authenticated;
+grant SELECT on table public.connections to anon;
+grant SELECT on table public.consents to anon;
+grant SELECT on table public.consents to authenticated;
+grant SELECT on table public.conversation_members to anon;
+grant SELECT on table public.conversation_members to authenticated;
+grant SELECT on table public.conversations to anon;
+grant SELECT on table public.conversations to authenticated;
+grant SELECT on table public.follows to anon;
+grant SELECT on table public.follows to authenticated;
+grant SELECT on table public.game_progress to anon;
+grant SELECT on table public.game_progress to authenticated;
+grant SELECT on table public.group_thread_replies to anon;
+grant SELECT on table public.group_thread_replies to authenticated;
+grant SELECT on table public.group_thread_upvotes to anon;
+grant SELECT on table public.group_thread_upvotes to authenticated;
+grant SELECT on table public.group_threads to anon;
+grant SELECT on table public.group_threads to authenticated;
+grant SELECT on table public.invites to anon;
+grant SELECT on table public.invites to authenticated;
+grant SELECT on table public.levels to anon;
+grant SELECT on table public.levels to authenticated;
+grant SELECT on table public.notification_settings to anon;
+grant SELECT on table public.notification_settings to authenticated;
+grant SELECT on table public.notifications to anon;
+grant SELECT on table public.notifications to authenticated;
+grant SELECT on table public.point_events to anon;
+grant SELECT on table public.point_events to authenticated;
+grant SELECT on table public.post_comments to anon;
+grant SELECT on table public.post_comments to authenticated;
+grant SELECT on table public.post_edits to anon;
+grant SELECT on table public.post_edits to authenticated;
+grant SELECT on table public.post_hashtags to anon;
+grant SELECT on table public.post_hashtags to authenticated;
+grant SELECT on table public.post_likes to anon;
+grant SELECT on table public.post_likes to authenticated;
+grant SELECT on table public.posts to anon;
+grant SELECT on table public.posts to authenticated;
+grant SELECT on table public.profiles to anon;
+grant SELECT on table public.staff_members to anon;
+grant SELECT on table public.staff_members to authenticated;
+grant SELECT on table public.streaks to anon;
+grant SELECT on table public.streaks to authenticated;
+grant SELECT on table public.trending_hashtags to anon;
+grant SELECT on table public.trending_hashtags to authenticated;
+grant SELECT on table public.user_badges to anon;
+grant SELECT on table public.user_badges to authenticated;
+grant SELECT on table public.verification_requests to anon;
+grant UPDATE on sequence public.account_strikes_id_seq to anon;
+grant UPDATE on sequence public.account_strikes_id_seq to authenticated;
+grant UPDATE on sequence public.audit_log_id_seq to anon;
+grant UPDATE on sequence public.audit_log_id_seq to authenticated;
+grant UPDATE on sequence public.consents_id_seq to anon;
+grant UPDATE on sequence public.consents_id_seq to authenticated;
+grant UPDATE on sequence public.events_id_seq to anon;
+grant UPDATE on sequence public.events_id_seq to authenticated;
+grant UPDATE on sequence public.notifications_id_seq to anon;
+grant UPDATE on sequence public.notifications_id_seq to authenticated;
+grant UPDATE on sequence public.storage_cleanup_queue_id_seq to anon;
+grant UPDATE on sequence public.storage_cleanup_queue_id_seq to authenticated;
+grant UPDATE on sequence public.verification_requests_id_seq to anon;
+grant UPDATE on sequence public.verification_requests_id_seq to authenticated;
+grant UPDATE on table public.my_consents to authenticated;
+grant USAGE on sequence public.account_strikes_id_seq to anon;
+grant USAGE on sequence public.account_strikes_id_seq to authenticated;
+grant USAGE on sequence public.audit_log_id_seq to anon;
+grant USAGE on sequence public.audit_log_id_seq to authenticated;
+grant USAGE on sequence public.consents_id_seq to anon;
+grant USAGE on sequence public.consents_id_seq to authenticated;
+grant USAGE on sequence public.events_id_seq to anon;
+grant USAGE on sequence public.events_id_seq to authenticated;
+grant USAGE on sequence public.notifications_id_seq to anon;
+grant USAGE on sequence public.notifications_id_seq to authenticated;
+grant USAGE on sequence public.storage_cleanup_queue_id_seq to anon;
+grant USAGE on sequence public.storage_cleanup_queue_id_seq to authenticated;
+grant USAGE on sequence public.verification_requests_id_seq to anon;
+grant USAGE on sequence public.verification_requests_id_seq to authenticated;

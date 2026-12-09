@@ -49,3 +49,4 @@ app.*.map.json
 
 # Per-developer settings for testing on a real phone (laptop Wi-Fi address)
 /env/device.json
+/env/online.json

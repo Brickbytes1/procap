@@ -83,7 +83,7 @@ class GroupScreen extends ConsumerWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CommunityCover(groupId: group.id, radius: 0),
+                  CommunityCover(groupId: group.id, photoUrl: group.coverUrl, radius: 0),
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0x73000000)], stops: [0.4, 1]),

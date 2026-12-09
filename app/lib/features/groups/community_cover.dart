@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 
-/// A community's cover: indigo survey contours drawn from its id, so each community keeps its own picture without
-/// anyone uploading one.
+/// A community's cover: its photo when it has one, otherwise indigo survey contours drawn from its id, so each
+/// community keeps its own picture without anyone uploading one. The contours also show while the photo loads or if
+/// it fails.
 class CommunityCover extends StatelessWidget {
-  const CommunityCover({super.key, required this.groupId, this.radius = 14});
+  const CommunityCover({super.key, required this.groupId, this.photoUrl, this.radius = 14});
 
   final String groupId;
+  final String? photoUrl;
   final double radius;
 
   static const _palettes = [
@@ -31,7 +33,14 @@ class CommunityCover extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
           ),
-          child: CustomPaint(painter: _Contours(seed: seed, light: colors.first.computeLuminance() > 0.4), child: const SizedBox.expand()),
+          child: CustomPaint(
+            painter: _Contours(seed: seed, light: colors.first.computeLuminance() > 0.4),
+            child: switch (photoUrl) {
+              final url? => Image.network(url, fit: BoxFit.cover, width: double.infinity, height: double.infinity,
+                  errorBuilder: (_, _, _) => const SizedBox.expand()),
+              null => const SizedBox.expand(),
+            },
+          ),
         ),
       ),
     );

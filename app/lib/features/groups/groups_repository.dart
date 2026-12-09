@@ -16,6 +16,9 @@ class GroupsRepository {
 
   final SupabaseClient _client;
 
+  CommunityGroup _group(Map<String, dynamic> row) =>
+      CommunityGroup.fromRow(row, coverUrl: _client.storage.from('community-covers').getPublicUrl);
+
   /// The groups the reader is in, newest joined first. ponytail: capped at 50 instead of paged; page it if people
   /// join more groups than that.
   Future<List<CommunityGroup>> myGroups(String myId) async {
@@ -26,7 +29,7 @@ class GroupsRepository {
         .neq('role', 'removed')
         .order('joined_at', ascending: false)
         .limit(50);
-    return [for (final row in rows) CommunityGroup.fromRow(row['group'] as Map<String, dynamic>)];
+    return [for (final row in rows) _group(row['group'] as Map<String, dynamic>)];
   }
 
   /// The biggest groups in [city] (not sub-groups), [groupsPageSize] at a time, after [after].
@@ -38,11 +41,11 @@ class GroupsRepository {
           );
     }
     final rows = await query.order('member_count', ascending: false).order('id', ascending: true).limit(groupsPageSize);
-    return rows.map(CommunityGroup.fromRow).toList();
+    return rows.map(_group).toList();
   }
 
   Future<CommunityGroup> group(String groupId) async =>
-      CommunityGroup.fromRow(await _client.from('community_groups').select(CommunityGroup.columns).eq('id', groupId).single());
+      _group(await _client.from('community_groups').select(CommunityGroup.columns).eq('id', groupId).single());
 
   /// The reader's role in the group, or null if they are not in it.
   Future<GroupRole?> myRole(String groupId, String myId) async {
@@ -59,7 +62,7 @@ class GroupsRepository {
         .order('member_count', ascending: false)
         .order('id', ascending: true)
         .limit(50);
-    return rows.map(CommunityGroup.fromRow).toList();
+    return rows.map(_group).toList();
   }
 
   /// Members and admins, earliest first (up to 100), for the members list.

@@ -14,6 +14,8 @@ class NearbyPost {
     required this.kind,
     this.pricePaise,
     this.locality,
+    this.lat,
+    this.lng,
   });
 
   final Post post;
@@ -23,6 +25,10 @@ class NearbyPost {
   /// Money is whole paise (database rule).
   final int? pricePaise;
   final String? locality;
+
+  /// Where the posting is, for its pin on the map.
+  final double? lat;
+  final double? lng;
 }
 
 /// How many nearby postings load at a time (the same as nearby_posts()).
@@ -64,7 +70,7 @@ class NearbyRepository {
     final photoUrl = _client.storage.from('post-photos').getPublicUrl;
     final rows = await _client
         .from('posts')
-        .select('${Post.columns}, listing_kind, price_paise, locality')
+        .select('${Post.columns}, listing_kind, price_paise, locality, lat, lng')
         .inFilter('id', distances.keys.toList());
     final byId = {for (final row in rows) row['id'] as String: row};
     return [
@@ -76,6 +82,8 @@ class NearbyRepository {
             kind: ListingKind.values.byName(row['listing_kind'] as String),
             pricePaise: row['price_paise'] as int?,
             locality: row['locality'] as String?,
+            lat: (row['lat'] as num?)?.toDouble(),
+            lng: (row['lng'] as num?)?.toDouble(),
           ),
     ];
   }

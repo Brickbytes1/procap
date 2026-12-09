@@ -56,19 +56,27 @@ final deviceAreaProvider = Provider<DeviceArea>((ref) => const DeviceArea());
 class DeviceArea {
   const DeviceArea();
 
+  /// The browser demo (built with DEMO_BUILD=true) is shown wherever the viewer is, but its people and listings are
+  /// in Jaipur, so its maps stand in Malviya Nagar instead of asking for the viewer's position.
+  static const _demo = bool.fromEnvironment('DEMO_BUILD');
+  static const _demoArea = (lat: 26.85, lng: 75.81);
+
   Future<bool> hasPermission() async {
+    if (_demo) return true;
     final permission = await Geolocator.checkPermission();
     return permission == LocationPermission.whileInUse || permission == LocationPermission.always;
   }
 
   /// Shows the phone's own permission question (only from the friends map, where the reason is on screen).
   Future<bool> askPermission() async {
+    if (_demo) return true;
     final permission = await Geolocator.requestPermission();
     return permission == LocationPermission.whileInUse || permission == LocationPermission.always;
   }
 
   /// Where the phone is, or null without permission.
   Future<({double lat, double lng})?> read() async {
+    if (_demo) return _demoArea;
     if (!await hasPermission()) return null;
     final position = await Geolocator.getCurrentPosition(
       locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)),

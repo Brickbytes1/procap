@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
 
 import '../../core/friendly_error_message.dart';
 import '../../core/paged_list.dart';
@@ -10,6 +11,7 @@ import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
 import '../feed/post_card.dart';
 import '../friends_map/friends_map_repository.dart';
+import 'nearby_map.dart';
 import 'nearby_repository.dart';
 
 /// Where the reader is (rounded to about a kilometre on the phone), or null without location permission.
@@ -162,6 +164,8 @@ class _NearbyViewState extends ConsumerState<NearbyView> {
                 padding: const EdgeInsets.only(right: Spacing.x2),
                 child: Center(
                   child: ChoiceChip(
+                    // A kind's chip carries its pin colour: the map's key.
+                    avatar: kind == null ? null : CircleAvatar(radius: 6, backgroundColor: listingKindColours[kind]),
                     label: Text(_kindLabel(l10n, kind)),
                     selected: _kind == kind,
                     onSelected: (_) => setState(() => _kind = kind),
@@ -170,6 +174,10 @@ class _NearbyViewState extends ConsumerState<NearbyView> {
               ),
           ],
         ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x2),
+        child: NearbyMap(centre: LatLng(query.lat, query.lng), items: nearby.value?.items ?? const [], radiusKm: _radiusKm),
       ),
     ];
     return RefreshIndicator(

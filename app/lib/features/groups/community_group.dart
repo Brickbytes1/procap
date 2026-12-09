@@ -6,6 +6,7 @@ class CommunityGroup {
     required this.memberCount,
     this.parentId,
     this.description,
+    this.coverUrl,
   });
 
   final String id;
@@ -14,14 +15,19 @@ class CommunityGroup {
   final String? parentId;
   final String? description;
 
-  static const columns = 'id, parent_id, name, description, member_count';
+  /// The cover photo's address, or null to draw the contour picture.
+  final String? coverUrl;
 
-  factory CommunityGroup.fromRow(Map<String, dynamic> row) => CommunityGroup(
+  static const columns = 'id, parent_id, name, description, member_count, cover_path';
+
+  /// [coverUrl] turns a stored cover path into the photo's public address.
+  factory CommunityGroup.fromRow(Map<String, dynamic> row, {required String Function(String path) coverUrl}) => CommunityGroup(
         id: row['id'] as String,
         parentId: row['parent_id'] as String?,
         name: row['name'] as String,
         description: row['description'] as String?,
         memberCount: row['member_count'] as int,
+        coverUrl: switch (row['cover_path']) { final String path => coverUrl(path), _ => null },
       );
 }
 

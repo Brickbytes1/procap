@@ -167,7 +167,7 @@ class _JoinedRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox.square(dimension: 108, child: CommunityCover(groupId: group.id, radius: 21)),
+                  SizedBox.square(dimension: 108, child: CommunityCover(groupId: group.id, photoUrl: group.coverUrl, radius: 21)),
                   const SizedBox(height: Spacing.x1 + 2),
                   Text(
                     group.name,
@@ -209,7 +209,7 @@ class CommunityCard extends StatelessWidget {
             padding: const EdgeInsets.all(Spacing.x3),
             child: Row(
               children: [
-                SizedBox.square(dimension: 56, child: CommunityCover(groupId: group.id)),
+                SizedBox.square(dimension: 56, child: CommunityCover(groupId: group.id, photoUrl: group.coverUrl)),
                 const SizedBox(width: Spacing.x3),
                 Expanded(
                   child: Column(
