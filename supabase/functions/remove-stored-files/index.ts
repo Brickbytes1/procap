@@ -1,21 +1,10 @@
 // Deletes the stored files of people removed for good (queued by private.purge_deleted_accounts), a batch at a time,
 // through the storage API, then clears them from the queue. Called daily by pg_cron with the service role key; any
-// other role (even the public key, which the platform also accepts) is turned away. The platform has already
-// checked the token's signature; its key may be in either the old or the new format, so the role is what is checked.
+// other role (even the public key, which the platform also accepts) is turned away.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { callerRole } from "../_shared/caller_role.ts";
 
 const batchSize = 500;
-
-/** The role in the caller's token, whose signature the platform verified before this function runs. */
-function callerRole(request: Request): string | undefined {
-  const payload = request.headers.get("Authorization")?.replace(/^Bearer /, "").split(".")[1];
-  if (!payload) return undefined;
-  try {
-    return JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).role;
-  } catch {
-    return undefined;
-  }
-}
 
 Deno.serve(async (request) => {
   if (callerRole(request) !== "service_role") return new Response("Forbidden", { status: 403 });

@@ -3,6 +3,7 @@
 // after about two minutes; pg_cron calls it again every 5 minutes while a month is unfinished. Called with the
 // service role key only: the platform has already checked the token's signature, and any other role is turned away.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { callerRole } from "../_shared/caller_role.ts";
 
 type Piece = { month: string; piece: number; path: string; last_id: number; row_count: number; lines: string };
 
@@ -11,17 +12,6 @@ const timeBudgetMs = 120_000;
 async function gzip(text: string): Promise<Uint8Array> {
   const compressed = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
   return new Uint8Array(await new Response(compressed).arrayBuffer());
-}
-
-/** The role in the caller's token, whose signature the platform verified before this function runs. */
-function callerRole(request: Request): string | undefined {
-  const payload = request.headers.get("Authorization")?.replace(/^Bearer /, "").split(".")[1];
-  if (!payload) return undefined;
-  try {
-    return JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).role;
-  } catch {
-    return undefined;
-  }
 }
 
 Deno.serve(async (request) => {
