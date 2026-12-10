@@ -22,3 +22,4 @@ ProCap work report
 2026-12-10: Step 3: A/B experiments (first: more exploration, 25% vs 15%) and nightly feed numbers (engagement, Not interested, minutes, next-day and 7-day returns) on a new admin Experiments page; tested (17 database checks, web e2e), live on the demo.
 2026-12-10: Web admin (with the new Experiments page) deployed to https://procap-web.vercel.app/admin.
 2026-12-10: Demo now has made-up feed activity (9 days back, plus each new day) so the admin Experiments page shows numbers.
+- Step 4 done: new-user feed from age range and gender (18+, behind the personalised-feed switch), and raw events older than 90 days archived to private storage with people's ids replaced by a code that is destroyed once the month is saved.

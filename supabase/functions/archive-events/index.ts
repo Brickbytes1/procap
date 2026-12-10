@@ -1,7 +1,7 @@
 // Moves raw events older than 90 days to the private event-archive bucket, a compressed piece at a time (see
 // migration events_archive): asks the database for the next piece, gzips it, uploads it, reports it saved, and stops
 // after about two minutes; pg_cron calls it again every 5 minutes while a month is unfinished. Called with the
-// service role key only; any other caller (even with the public key, which the platform also accepts) is turned away.
+// service role key only: the platform has already checked the token's signature, and any other role is turned away.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 type Piece = { month: string; piece: number; path: string; last_id: number; row_count: number; lines: string };
@@ -13,9 +13,20 @@ async function gzip(text: string): Promise<Uint8Array> {
   return new Uint8Array(await new Response(compressed).arrayBuffer());
 }
 
+/** The role in the caller's token, whose signature the platform verified before this function runs. */
+function callerRole(request: Request): string | undefined {
+  const payload = request.headers.get("Authorization")?.replace(/^Bearer /, "").split(".")[1];
+  if (!payload) return undefined;
+  try {
+    return JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).role;
+  } catch {
+    return undefined;
+  }
+}
+
 Deno.serve(async (request) => {
+  if (callerRole(request) !== "service_role") return new Response("Forbidden", { status: 403 });
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  if (request.headers.get("Authorization") !== `Bearer ${serviceKey}`) return new Response("Forbidden", { status: 403 });
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
   const started = Date.now();
   let archived = 0;
