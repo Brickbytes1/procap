@@ -16,3 +16,5 @@ ProCap work report
 2026-12-10: Business-first algorithm live for Home feed and Tours (listings, verified, city, learned interests first).
 2026-12-10: People you may know now scored by mutual friends, company, city, follows and interests (tested, not live yet).
 2026-12-10: Interest-first algorithm live for Home feed and Tours (tags, fading interests, watch time, shares, Not interested, exploration); people you may know live.
+2026-12-10: People like you also liked (step 2) live: similar people lift each other's recent picks in Home feed and Tours.
+2026-12-10: Wrote the list of algorithms, insights, analytics and user data we can build, for the boss.
