@@ -1,10 +1,10 @@
--- Similar content: which posts and tours wait for a vector (Hindi script, photo-only and old ones never do), vectors are
--- stored once, a person's vector is the weighted average of what they engaged with and only with consent, old vectors
+-- Similar content: which posts and tours wait for a vector (Hindi script too; photo-only and old ones never do),
+-- vectors are stored once and at length 1, a person's vector is the weighted average of what they engaged with and only with consent, old vectors
 -- are forgotten, the vectors arm lifts posts and tours close to the person by up to 2 while the control arm and an
 -- ended experiment change nothing, and nobody but the server reaches any of it.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, phone, aud, role)
 select ('ec000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, '9462000000' || lpad(n::text, 2, '0'),
@@ -49,8 +49,9 @@ insert into public.tours (id, author_id, caption, locality, video_path, created_
 -- Waiting for vectors.
 select set_eq($$select subject_id from public.content_to_embed(10)$$,
   $$values ('ed000000-0000-0000-0000-000000000001'::uuid), ('ed000000-0000-0000-0000-000000000002'),
-           ('ee000000-0000-0000-0000-000000000001'), ('ee000000-0000-0000-0000-000000000002')$$,
-  'new posts and tours with English text wait for a vector; Hindi script, photo-only and old ones never do');
+           ('ed000000-0000-0000-0000-000000000003'), ('ee000000-0000-0000-0000-000000000001'),
+           ('ee000000-0000-0000-0000-000000000002')$$,
+  'new posts and tours with text wait for a vector, in Hindi script too; photo-only and old ones never do');
 select is((select content from public.content_to_embed(10) where subject_id = 'ee000000-0000-0000-0000-000000000001'),
   'Villa walk-through. Jagatpura', 'a tour''s text is its caption and locality');
 
@@ -59,14 +60,20 @@ select lives_ok(format($$select public.save_content_embeddings(%L)$$, jsonb_buil
   jsonb_build_object('subject_type', 'post', 'subject_id', 'ed000000-0000-0000-0000-000000000002', 'embedding', pg_temp.direction(2)::text),
   jsonb_build_object('subject_type', 'tour', 'subject_id', 'ee000000-0000-0000-0000-000000000001', 'embedding', pg_temp.direction(1)::text),
   jsonb_build_object('subject_type', 'tour', 'subject_id', 'ee000000-0000-0000-0000-000000000002', 'embedding', pg_temp.direction(2)::text),
+  jsonb_build_object('subject_type', 'post', 'subject_id', 'ed000000-0000-0000-0000-000000000003', 'embedding',
+    (select array_agg(case when i = 4 then 2 else 0 end order by i)::extensions.vector(384) from generate_series(1, 384) i)::text),
   jsonb_build_object('subject_type', 'post', 'subject_id', 'ed000000-0000-0000-0000-000000000099', 'embedding', pg_temp.direction(3)::text)
 )), 'vectors are stored, and one for a post deleted meanwhile is skipped');
+select is((select embedding from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000003'),
+  pg_temp.direction(4), 'a vector is stored at length 1, whatever length the model returned');
 select is((select count(*)::integer from public.content_to_embed(10)), 0, 'nothing waits once its vector is stored');
 select lives_ok(format($$select public.save_content_embeddings(%L)$$, jsonb_build_array(
   jsonb_build_object('subject_type', 'post', 'subject_id', 'ed000000-0000-0000-0000-000000000001', 'embedding', pg_temp.direction(5)::text)
 )), 'a retried batch is harmless');
 select is((select embedding from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000001'),
   pg_temp.direction(1), 'and keeps the vector already stored');
+-- The Hindi post's vector points nowhere near the person below; without it, it counts as the middle in the ranking.
+delete from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000003';
 
 -- Person vectors. Every consenting person liked post 1 and viewed post 2; person 11 did too but did not consent.
 insert into public.events (user_id, name, subject_type, subject_id, occurred_at)

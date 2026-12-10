@@ -1,6 +1,6 @@
 # 7. Similar content with vectors
 
-Date: 10 Dec 2026 · Status: accepted (decided with the owner)
+Date: 10 Dec 2026 · Status: accepted (decided with the owner); the model changed in ADR 0008
 
 ## Context
 
