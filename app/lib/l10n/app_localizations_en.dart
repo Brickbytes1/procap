@@ -2086,4 +2086,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifySettingFollowAccepted => 'Follow requests accepted';
+
+  @override
+  String get profileTeam => 'Team';
+
+  @override
+  String get teamYou => 'You';
+
+  @override
+  String get teamYourLeader => 'Your leader';
+
+  @override
+  String get teamLeave => 'Leave';
+
+  @override
+  String get teamLeft => 'You left the team';
+
+  @override
+  String get teamRemove => 'Remove';
+
+  @override
+  String get teamRemoved => 'Removed from your team';
+
+  @override
+  String get teamEmpty =>
+      'No team yet. Open someone\'s profile and tap Add to team.';
+
+  @override
+  String get teamWhoSees => 'Who sees my team';
+
+  @override
+  String get teamOnlyMe => 'Only me';
+
+  @override
+  String get teamFollowers => 'Followers';
+
+  @override
+  String get teamEveryone => 'Everyone';
+
+  @override
+  String get teamInvitesHeading => 'Team invites';
+
+  @override
+  String teamInviteFrom(String name) {
+    return '$name wants you in their team';
+  }
+
+  @override
+  String get teamInviteDeclined => 'Invite declined';
+
+  @override
+  String get teamAdd => 'Add to team';
+
+  @override
+  String get teamInviteSent => 'Invite sent';
+
+  @override
+  String get teamInviteTakenBack => 'Invite taken back';
+
+  @override
+  String get teamJoin => 'Join their team';
+
+  @override
+  String get teamInYourTeam => 'In your team';
+
+  @override
+  String get errorSilverNeeded =>
+      'Reach Silver to build a team. Post and play to earn points.';
+
+  @override
+  String get errorTeamLoop => 'You can\'t join a team that is under you.';
+
+  @override
+  String notifyTeamInvite(String name) {
+    return '$name wants to add you to their team';
+  }
+
+  @override
+  String notifyTeamJoined(String name) {
+    return '$name joined your team';
+  }
+
+  @override
+  String get notifySettingTeamInvites => 'Team invites';
+
+  @override
+  String get notifySettingTeamJoined => 'New team members';
 }

@@ -10,11 +10,13 @@ import '../auth/auth_service.dart';
 import '../chat/chat_repository.dart';
 import '../network/connect_button.dart';
 import '../network/network_providers.dart';
+import '../network/team_section.dart';
 import '../portfolio/portfolio_section.dart';
 import 'profile_providers.dart';
 import 'profile_view.dart';
 
-/// Someone else's profile: what they chose to show, nothing private, and no editing. Connect and Message at the
+/// Someone else's profile: what they chose to show (their team too, if they let the reader see it), nothing private,
+/// and no editing. Connect and Message at the
 /// bottom, like Facebook's Add friend and Message.
 class PersonScreen extends ConsumerWidget {
   const PersonScreen({super.key, required this.userId});
@@ -52,6 +54,9 @@ class PersonScreen extends ConsumerWidget {
               if (!isMe) ...[const SizedBox(height: Spacing.x4), Align(alignment: Alignment.centerLeft, child: FollowButton(personId: userId))],
               const SizedBox(height: Spacing.x6),
               if (locked) _PrivateNote() else PortfolioSection(userId: userId, isMine: isMe),
+              const SizedBox(height: Spacing.x6),
+              // Separate from a private account's lock: each person chooses who sees their team.
+              TeamSection(profile: profile, isMine: isMe),
             ],
           ),
         AsyncData() => Center(child: Text(l10n.profileNotFound)),

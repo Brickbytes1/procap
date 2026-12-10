@@ -117,7 +117,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Chats and your profile open from the top bar and cover the tabs, like WhatsApp's chat list and Instagram's
       // profile. Their paths stay '/chat' and '/profile/...', so links and notifications keep working.
       GoRoute(path: '/chat', builder: (context, state) => const ChatsScreen()),
-      GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen(), routes: _profileRoutes),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => ProfileScreen(openTeam: state.uri.queryParameters['tab'] == 'team'),
+        routes: _profileRoutes,
+      ),
       // Each tab keeps its own navigation stack, like Instagram and WhatsApp.
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(shell: shell),

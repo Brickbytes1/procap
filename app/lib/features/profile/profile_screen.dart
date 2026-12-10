@@ -14,6 +14,8 @@ import '../feed/post_card.dart';
 import '../levels/level_strip.dart';
 import '../levels/levels_repository.dart';
 import '../network/network_providers.dart';
+import '../network/team_controls.dart';
+import '../network/team_section.dart';
 import '../portfolio/portfolio_section.dart';
 import '../sharing/share_card.dart';
 import '../sharing/share_card_screen.dart';
@@ -24,18 +26,23 @@ import 'profile_view.dart';
 import 'thought_deck.dart';
 
 /// Your own profile, opened from the top bar, as the design: the credential card with your counts, Edit profile and
-/// Settings, then folder tabs for your posts with photos, your thoughts (text posts) and your achievements
-/// (portfolio). Share and Saved sit in the bar; the round photo on the card adds to your story.
+/// Settings, then folder tabs for your posts with photos, your thoughts (text posts), your achievements (portfolio)
+/// and your team. Share and Saved sit in the bar; the round photo on the card adds to your story. [openTeam] opens
+/// the Team tab, from a team invite notification.
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.openTeam = false});
+
+  final bool openTeam;
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  /// Posts, Thoughts or Achievements.
-  int _tab = 0;
+  /// Posts, Thoughts, Achievements or Team.
+  late int _tab = widget.openTeam ? _teamTab : 0;
+
+  static const _teamTab = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +106,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ref.invalidate(myProfileFiguresProvider);
         ref.invalidate(myLevelProvider);
         ref.invalidate(followCountsProvider(me.id));
+        if (_tab == _teamTab) refreshTeams(ref);
         return ref.refresh(myProfileProvider.future);
       },
       child: CustomScrollView(
@@ -132,7 +140,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 const SizedBox(height: Spacing.x4),
                 _FolderTabs(
-                  labels: [l10n.profilePosts, l10n.profileThoughts, l10n.profileAchievements],
+                  labels: [l10n.profilePosts, l10n.profileThoughts, l10n.profileAchievements, l10n.profileTeam],
                   selected: _tab,
                   onSelect: (index) => setState(() => _tab = index),
                 ),
@@ -151,6 +159,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ...switch (_tab) {
                   0 => photoGridSlivers(context, ref, photos, emptyText: l10n.profilePostsEmpty),
                   1 => _thoughtSlivers(context, thoughts),
+                  _teamTab => [
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: Spacing.x4),
+                        sliver: SliverToBoxAdapter(child: TeamSection(profile: me, isMine: true)),
+                      ),
+                    ],
                   _ => [
                       SliverPadding(
                         padding: const EdgeInsets.symmetric(horizontal: Spacing.x4),

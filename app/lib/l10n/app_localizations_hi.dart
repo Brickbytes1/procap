@@ -2058,4 +2058,90 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifySettingFollowAccepted => 'फ़ॉलो रिक्वेस्ट मंज़ूर';
+
+  @override
+  String get profileTeam => 'टीम';
+
+  @override
+  String get teamYou => 'आप';
+
+  @override
+  String get teamYourLeader => 'आपके लीडर';
+
+  @override
+  String get teamLeave => 'छोड़ें';
+
+  @override
+  String get teamLeft => 'आपने टीम छोड़ दी';
+
+  @override
+  String get teamRemove => 'हटाएँ';
+
+  @override
+  String get teamRemoved => 'आपकी टीम से हटाया';
+
+  @override
+  String get teamEmpty =>
+      'अभी कोई टीम नहीं। किसी की प्रोफ़ाइल खोलें और टीम में जोड़ें दबाएँ।';
+
+  @override
+  String get teamWhoSees => 'मेरी टीम कौन देखे';
+
+  @override
+  String get teamOnlyMe => 'सिर्फ़ मैं';
+
+  @override
+  String get teamFollowers => 'फ़ॉलोअर्स';
+
+  @override
+  String get teamEveryone => 'सभी';
+
+  @override
+  String get teamInvitesHeading => 'टीम के न्योते';
+
+  @override
+  String teamInviteFrom(String name) {
+    return '$name आपको अपनी टीम में चाहते हैं';
+  }
+
+  @override
+  String get teamInviteDeclined => 'न्योता मना किया';
+
+  @override
+  String get teamAdd => 'टीम में जोड़ें';
+
+  @override
+  String get teamInviteSent => 'न्योता भेजा';
+
+  @override
+  String get teamInviteTakenBack => 'न्योता वापस लिया';
+
+  @override
+  String get teamJoin => 'उनकी टीम में जुड़ें';
+
+  @override
+  String get teamInYourTeam => 'आपकी टीम में';
+
+  @override
+  String get errorSilverNeeded =>
+      'टीम बनाने के लिए सिल्वर तक पहुँचें। पॉइंट कमाने के लिए पोस्ट करें और खेलें।';
+
+  @override
+  String get errorTeamLoop => 'आप उस टीम में नहीं जुड़ सकते जो आपके नीचे है।';
+
+  @override
+  String notifyTeamInvite(String name) {
+    return '$name आपको अपनी टीम में जोड़ना चाहते हैं';
+  }
+
+  @override
+  String notifyTeamJoined(String name) {
+    return '$name आपकी टीम में जुड़े';
+  }
+
+  @override
+  String get notifySettingTeamInvites => 'टीम के न्योते';
+
+  @override
+  String get notifySettingTeamJoined => 'टीम में नए लोग';
 }

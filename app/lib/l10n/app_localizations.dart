@@ -3444,6 +3444,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow requests accepted'**
   String get notifySettingFollowAccepted;
+
+  /// No description provided for @profileTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get profileTeam;
+
+  /// No description provided for @teamYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get teamYou;
+
+  /// No description provided for @teamYourLeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leader'**
+  String get teamYourLeader;
+
+  /// No description provided for @teamLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get teamLeave;
+
+  /// No description provided for @teamLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the team'**
+  String get teamLeft;
+
+  /// No description provided for @teamRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get teamRemove;
+
+  /// No description provided for @teamRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your team'**
+  String get teamRemoved;
+
+  /// No description provided for @teamEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No team yet. Open someone\'s profile and tap Add to team.'**
+  String get teamEmpty;
+
+  /// No description provided for @teamWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my team'**
+  String get teamWhoSees;
+
+  /// No description provided for @teamOnlyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only me'**
+  String get teamOnlyMe;
+
+  /// No description provided for @teamFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get teamFollowers;
+
+  /// No description provided for @teamEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get teamEveryone;
+
+  /// No description provided for @teamInvitesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Team invites'**
+  String get teamInvitesHeading;
+
+  /// No description provided for @teamInviteFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants you in their team'**
+  String teamInviteFrom(String name);
+
+  /// No description provided for @teamInviteDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite declined'**
+  String get teamInviteDeclined;
+
+  /// No description provided for @teamAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to team'**
+  String get teamAdd;
+
+  /// No description provided for @teamInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite sent'**
+  String get teamInviteSent;
+
+  /// No description provided for @teamInviteTakenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite taken back'**
+  String get teamInviteTakenBack;
+
+  /// No description provided for @teamJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join their team'**
+  String get teamJoin;
+
+  /// No description provided for @teamInYourTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'In your team'**
+  String get teamInYourTeam;
+
+  /// No description provided for @errorSilverNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach Silver to build a team. Post and play to earn points.'**
+  String get errorSilverNeeded;
+
+  /// No description provided for @errorTeamLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t join a team that is under you.'**
+  String get errorTeamLoop;
+
+  /// No description provided for @notifyTeamInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to add you to their team'**
+  String notifyTeamInvite(String name);
+
+  /// No description provided for @notifyTeamJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined your team'**
+  String notifyTeamJoined(String name);
+
+  /// No description provided for @notifySettingTeamInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Team invites'**
+  String get notifySettingTeamInvites;
+
+  /// No description provided for @notifySettingTeamJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'New team members'**
+  String get notifySettingTeamJoined;
 }
 
 class _AppLocalizationsDelegate

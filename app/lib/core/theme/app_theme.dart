@@ -10,6 +10,10 @@ abstract final class Spacing {
   static const double x8 = 32;
 }
 
+/// Text buttons that sit inside a row or a comment (Reply, Remove): as wide as their words, not the screen as the
+/// theme's text buttons are, and still a 48 dp touch target.
+final inlineTextButtonStyle = TextButton.styleFrom(minimumSize: const Size(48, 48));
+
 /// Corner radii. The design is soft: cards and tiles are rounder than inputs.
 abstract final class Radii {
   static const double inner = 6;

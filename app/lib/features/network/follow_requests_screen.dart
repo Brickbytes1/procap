@@ -35,22 +35,16 @@ class _FollowRequestsScreenState extends ConsumerState<FollowRequestsScreen> {
   }
 
   void _delete(String personId) {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     final repository = ref.read(connectionsRepositoryProvider);
-    setState(() => _deleted.add(personId));
-    messenger
-        .showSnackBar(undoSnackBar(context, l10n.requestDeleted, () => setState(() => _deleted.remove(personId))))
-        .closed
-        .then((reason) async {
-      if (reason == SnackBarClosedReason.action) return;
-      try {
-        await repository.declineFollowRequest(personId);
-      } catch (error) {
+    sendAfterUndo(
+      context,
+      AppLocalizations.of(context).requestDeleted,
+      onHide: () => setState(() => _deleted.add(personId)),
+      onRestore: () {
         if (mounted) setState(() => _deleted.remove(personId));
-        messenger.showSnackBar(SnackBar(content: Text(friendlyErrorMessage(error, l10n))));
-      }
-    });
+      },
+      send: () => repository.declineFollowRequest(personId),
+    );
   }
 
   @override

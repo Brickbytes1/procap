@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/paged_list.dart';
 import 'connections_repository.dart';
+import 'team_repository.dart';
 
 final connectionStatusProvider = FutureProvider.autoDispose.family<ConnectionStatus, String>(
   (ref, personId) => ref.watch(connectionsRepositoryProvider).status(personId),
@@ -67,3 +68,42 @@ class FollowRequestsController extends PagedListController<NetworkPerson> {
   @override
   Future<List<NetworkPerson>> fetchPage(NetworkPerson? after) => ref.read(connectionsRepositoryProvider).followRequests(after: after);
 }
+
+/// The people above someone in their team tree, from the top down.
+final teamLeadersProvider = FutureProvider.autoDispose.family<List<TeamPerson>, String>(
+  (ref, personId) => ref.watch(teamRepositoryProvider).leaders(personId),
+);
+
+/// The people directly under someone in their team tree, newest first.
+final teamMembersProvider =
+    AsyncNotifierProvider.autoDispose.family<TeamMembersController, PagedList<TeamPerson>, String>(TeamMembersController.new);
+
+class TeamMembersController extends PagedListController<TeamPerson> {
+  TeamMembersController(this.personId);
+
+  final String personId;
+
+  @override
+  int get pageSize => teamPageSize;
+
+  @override
+  Future<List<TeamPerson>> fetchPage(TeamPerson? after) => ref.read(teamRepositoryProvider).members(personId, after: after);
+}
+
+/// Leaders inviting me into their team, newest first.
+final teamInvitesProvider =
+    AsyncNotifierProvider.autoDispose<TeamInvitesController, PagedList<TeamPerson>>(TeamInvitesController.new);
+
+class TeamInvitesController extends PagedListController<TeamPerson> {
+  @override
+  int get pageSize => teamPageSize;
+
+  @override
+  Future<List<TeamPerson>> fetchPage(TeamPerson? after) => ref.read(teamRepositoryProvider).invites(after: after);
+}
+
+final teamLinkProvider = FutureProvider.autoDispose.family<TeamLink, String>(
+  (ref, personId) => ref.watch(teamRepositoryProvider).linkWith(personId),
+);
+
+final teamVisibilityProvider = FutureProvider.autoDispose<TeamVisibility>((ref) => ref.watch(teamRepositoryProvider).myVisibility());
