@@ -27,7 +27,7 @@ async function signIn(page: Page, phone: string, area: "/admin" | "/company" = "
   return problems;
 }
 
-test("an admin signs in, decides reports, approves a RERA check, adds a moderator and a company, and reads growth", async ({ page }) => {
+test("an admin signs in, decides reports, approves a RERA check, adds a moderator and a company, and reads growth and experiments", async ({ page }) => {
   const staff = await makePerson("Admin Asha", {}, { phone: staffPhone });
   await insertRows("staff_members", { user_id: staff.id, role: "admin" });
   const author = await makePerson("Spammer Sam");
@@ -128,6 +128,18 @@ test("an admin signs in, decides reports, approves a RERA check, adds a moderato
   await expect(ajmer).toContainText("0.40");
   await expect(ajmer).toContainText("1.00");
   await fetch(`${supabaseUrl}/rest/v1/viral_weekly?week=eq.${week}&city=eq.ajmer`, { method: "DELETE", headers: admin });
+
+  // Experiments: one night's roll-up for everyone, ten days back, so both "back" rates count it.
+  const day = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await insertRows("feed_metrics_daily", {
+    day, experiment: "all", arm: "all", people: 10, views: 50, engagements: 5, hides: 1, minutes: 20,
+    back_next_day: 4, back_within_7_days: 6,
+  });
+  await page.getByRole("link", { name: "Experiments" }).click();
+  const everyone = page.getByRole("row").filter({ hasText: "Everyone" });
+  for (const value of ["5.0", "10.0%", "2.0%", "40.0%", "60.0%"]) await expect(everyone).toContainText(value);
+  await expect(page.getByRole("heading", { name: "explore_rate" })).toBeVisible();
+  await fetch(`${supabaseUrl}/rest/v1/feed_metrics_daily?day=eq.${day}`, { method: "DELETE", headers: admin });
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);
