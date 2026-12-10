@@ -13,3 +13,4 @@ ProCap work report
 - Fixed the black screen in Tours: each tour shows a cover picture at once, and videos are 6 times smaller.
 - Tours shows a loading skeleton instead of a black page.
 - Started the business-first feed algorithm for the Home feed and Tours (listings, verified associates and your localities first).
+2026-12-10: Business-first algorithm live for Home feed and Tours (listings, verified, city, learned interests first).
