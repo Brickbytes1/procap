@@ -27,7 +27,7 @@ async function signIn(page: Page, phone: string, area: "/admin" | "/company" = "
   return problems;
 }
 
-test("an admin signs in, decides reports, approves a RERA check, adds a moderator and a company, and reads growth and experiments", async ({ page }) => {
+test("an admin signs in, decides reports, approves a RERA check, adds a moderator and a company, and reads growth, experiments and heatmaps", async ({ page }) => {
   const staff = await makePerson("Admin Asha", {}, { phone: staffPhone });
   await insertRows("staff_members", { user_id: staff.id, role: "admin" });
   const author = await makePerson("Spammer Sam");
@@ -140,6 +140,18 @@ test("an admin signs in, decides reports, approves a RERA check, adds a moderato
   for (const value of ["5.0", "10.0%", "2.0%", "40.0%", "60.0%"]) await expect(everyone).toContainText(value);
   await expect(page.getByRole("heading", { name: "explore_rate" })).toBeVisible();
   await fetch(`${supabaseUrl}/rest/v1/feed_metrics_daily?day=eq.${day}`, { method: "DELETE", headers: admin });
+
+  // Heatmaps: the hourly roll-up's counts for two screens; the most tapped one opens first, the other by its link.
+  const today = new Date().toISOString().slice(0, 10);
+  await insertRows("tap_heatmap", [
+    { screen: "/e2e/home", day: today, cell_x: 10, cell_y: 39, taps: 900 },
+    { screen: "/e2e/chat", day: today, cell_x: 0, cell_y: 0, taps: 800 },
+  ]);
+  await page.getByRole("link", { name: "Heatmaps" }).click();
+  await expect(page.getByRole("img", { name: "Where people tap on /e2e/home" })).toBeVisible();
+  await page.getByRole("link", { name: "/e2e/chat" }).click();
+  await expect(page.getByRole("img", { name: "Where people tap on /e2e/chat" })).toBeVisible();
+  await fetch(`${supabaseUrl}/rest/v1/tap_heatmap?screen=like.%2Fe2e%2F*`, { method: "DELETE", headers: admin });
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);

@@ -127,7 +127,7 @@ const finishedSetupSettings = <String, Object>{'language': 'en'};
 /// language chosen, signed in, core consent given, profile created.
 /// Pass [savedSettings], [auth], [devices], [consents] or [profiles] to start at an earlier step,
 /// [verifications] to preset a RERA verification request, [feeds] to preset the Home feed (empty by default),
-/// [comments] to preset comments, [events] to see logged events, [reports] to see reports, [chats] to preset chats, [connections] to preset connections, [notifications] to preset notifications, [voiceRecorder] to play recording voice notes, [groups] to preset groups, [fileSharer] to see shared files, [invites] to see invites recorded, [companies] to preset companies, [portfolio] to preset portfolios, [games] to preset the leaderboard and see reported levels, and [friendsMap] and [deviceArea] for the friends
+/// [comments] to preset comments, [events] to see logged events, [taps] to see recorded taps (none are recorded without it), [reports] to see reports, [chats] to preset chats, [connections] to preset connections, [notifications] to preset notifications, [voiceRecorder] to play recording voice notes, [groups] to preset groups, [fileSharer] to see shared files, [invites] to see invites recorded, [companies] to preset companies, [portfolio] to preset portfolios, [games] to preset the leaderboard and see reported levels, and [friendsMap] and [deviceArea] for the friends
 /// map (and the Feed's Map pill), [bytes] for the Bytes row, [stories] for the Stories row, [questions] for Q&A, [nearby] for nearby postings, [levels] for points and levels, [search] for the top bar's search and [tours] for the
 /// Tours tab (each video shows as a box labelled with its link).
 Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileRepository profiles})> pumpProCapApp(
@@ -141,6 +141,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
   FakeFeedRepository? feeds,
   FakeCommentsRepository? comments,
   EventLogger? events,
+  EventLogger? taps,
   FakeReportRepository? reports,
   FakeGamesRepository? games,
   FakeChatRepository? chats,
@@ -182,6 +183,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
         feedRepositoryProvider.overrideWithValue(feeds ?? FakeFeedRepository()),
         commentsRepositoryProvider.overrideWithValue(comments ?? FakeCommentsRepository()),
         eventLoggerProvider.overrideWithValue(events ?? recordingEventLogger([])),
+        tapLoggerProvider.overrideWithValue(taps),
         reportRepositoryProvider.overrideWithValue(reports ?? FakeReportRepository()),
         chatRepositoryProvider.overrideWithValue(chats ?? FakeChatRepository()),
         connectionsRepositoryProvider.overrideWithValue(connections ?? FakeConnectionsRepository()),

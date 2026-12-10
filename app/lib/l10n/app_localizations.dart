@@ -472,7 +472,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentPersonalisedFeedDetail.
   ///
   /// In en, this message translates to:
-  /// **'Uses what you watch, like and search. If off, you see the newest posts.'**
+  /// **'Uses what you watch, like and search, and sometimes where you tap, to improve the app. If off, you see the newest posts.'**
   String get consentPersonalisedFeedDetail;
 
   /// No description provided for @consentAdTargetingTitle.

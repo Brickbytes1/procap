@@ -5,10 +5,10 @@ import { signedInClient } from "../../../lib/supabase/server";
 export type StaffRole = "moderator" | "verifier" | "admin";
 
 /** Which pages each role opens. The database enforces the same rule on every action; this only shapes the menu. */
-export const pagesFor: Record<StaffRole, readonly ("reports" | "verifications" | "staff" | "growth" | "experiments" | "companies")[]> = {
+export const pagesFor: Record<StaffRole, readonly ("reports" | "verifications" | "staff" | "growth" | "experiments" | "heatmaps" | "companies")[]> = {
   moderator: ["reports"],
   verifier: ["verifications"],
-  admin: ["reports", "verifications", "staff", "companies", "growth", "experiments"],
+  admin: ["reports", "verifications", "staff", "companies", "growth", "experiments", "heatmaps"],
 };
 
 /** The signed-in staff member's client and role. Sends anyone not signed in to the sign-in page; role is null for a

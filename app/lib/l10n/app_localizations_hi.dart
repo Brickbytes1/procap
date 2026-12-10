@@ -210,7 +210,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get consentPersonalisedFeedDetail =>
-      'आप क्या देखते, लाइक करते और खोजते हैं, उसका इस्तेमाल होता है। बंद करने पर सबसे नई पोस्ट दिखेंगी।';
+      'आप क्या देखते, लाइक करते और खोजते हैं, और कभी-कभी कहाँ टैप करते हैं, उसका इस्तेमाल ऐप बेहतर बनाने में होता है। बंद करने पर सबसे नई पोस्ट दिखेंगी।';
 
   @override
   String get consentAdTargetingTitle => 'मेरी रुचि के विज्ञापन दिखाएँ';

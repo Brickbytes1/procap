@@ -83,7 +83,7 @@
   "consentCoreDetail": "Needed to use ProCap: your profile, teams, points and rank. Your phone number is only for signing in and is never shown to anyone unless you choose.",
   "privacyChoicesHeading": "You choose",
   "consentPersonalisedFeedTitle": "Show me posts I will like",
-  "consentPersonalisedFeedDetail": "Uses what you watch, like and search. If off, you see the newest posts.",
+  "consentPersonalisedFeedDetail": "Uses what you watch, like and search, and sometimes where you tap, to improve the app. If off, you see the newest posts.",
   "consentAdTargetingTitle": "Show ads that match my interests",
   "consentAdTargetingDetail": "Uses your interests, city and rank. If off, you still see ads, but not chosen for you.",
   "consentLocationTitle": "Show my area to my connections",

@@ -211,7 +211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentPersonalisedFeedDetail =>
-      'Uses what you watch, like and search. If off, you see the newest posts.';
+      'Uses what you watch, like and search, and sometimes where you tap, to improve the app. If off, you see the newest posts.';
 
   @override
   String get consentAdTargetingTitle => 'Show ads that match my interests';

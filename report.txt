@@ -23,3 +23,4 @@ ProCap work report
 2026-12-10: Web admin (with the new Experiments page) deployed to https://procap-web.vercel.app/admin.
 2026-12-10: Demo now has made-up feed activity (9 days back, plus each new day) so the admin Experiments page shows numbers.
 - Step 4 done: new-user feed from age range and gender (18+, behind the personalised-feed switch), and raw events older than 90 days archived to private storage with people's ids replaced by a code that is destroyed once the month is saved.
+- Step 5 done: tap heatmaps. In about 1 in 10 sessions of people who allow the personalised feed (under the new notice that mentions taps), the app records where people tap (screen and position only); counted hourly, kept 30 days, shown to admins on the web panel's Heatmaps page.
