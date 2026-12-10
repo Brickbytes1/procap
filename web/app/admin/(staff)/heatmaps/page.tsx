@@ -2,8 +2,7 @@ import { AspectRatio } from "@astryxdesign/core/AspectRatio";
 import { Center } from "@astryxdesign/core/Center";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
-import { Link } from "@astryxdesign/core/Link";
-import { Table } from "@astryxdesign/core/Table";
+import { List, ListItem } from "@astryxdesign/core/List";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { messages } from "../../../../messages/en";
@@ -39,23 +38,17 @@ export default async function HeatmapsPage({ searchParams }: PageProps<"/admin/h
     <VStack gap={6}>
       {header}
       <HStack gap={8} vAlign="start" wrap="wrap">
-        <Table
-          data={screens}
-          idKey="screen"
-          columns={[
-            {
-              key: "screen",
-              header: m.heatmapColumns.screen,
-              renderCell: (row: ScreenRow) =>
-                row.screen === screen ? (
-                  <Text weight="bold">{row.screen}</Text>
-                ) : (
-                  <Link href={`/admin/heatmaps?${new URLSearchParams({ screen: row.screen })}`}>{row.screen}</Link>
-                ),
-            },
-            { key: "taps", header: m.heatmapColumns.taps },
-          ]}
-        />
+        <List hasDividers>
+          {screens.map((row) => (
+            <ListItem
+              key={row.screen}
+              label={row.screen}
+              href={`/admin/heatmaps?${new URLSearchParams({ screen: row.screen })}`}
+              isSelected={row.screen === screen}
+              endContent={<Text color="secondary">{`${row.taps} ${m.heatmapTaps}`}</Text>}
+            />
+          ))}
+        </List>
         <VStack gap={2}>
           <Heading level={2}>{screen}</Heading>
           <Center axis="horizontal" width={240}>
@@ -84,7 +77,7 @@ function Heatmap({ screen, cells }: { screen: string; cells: CellRow[] }) {
           height={1}
           fill={`var(--color-data-blue-${Math.ceil((5 * cell.taps) / most)})`}
         >
-          <title>{`${cell.taps} ${m.heatmapColumns.taps.toLowerCase()}`}</title>
+          <title>{`${cell.taps} ${m.heatmapTaps}`}</title>
         </rect>
       ))}
     </svg>

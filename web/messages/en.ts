@@ -67,7 +67,7 @@ export const messages = {
     heatmapsHint:
       "Where people tap on each screen, from about 1 in 10 visits of people who allowed the personalised feed. Last 30 days; updated every hour. Darker means more taps.",
     heatmapsEmpty: "No taps in the last 30 days.",
-    heatmapColumns: { screen: "Screen", taps: "Taps" },
+    heatmapTaps: "taps",
     heatmapOf: "Where people tap on",
     otherCity: "Other",
     reportsEmpty: "No open reports.",
