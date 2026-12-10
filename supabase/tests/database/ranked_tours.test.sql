@@ -41,7 +41,7 @@ select results_eq($$select caption from first_page order by n$$,
   'verified associates and my city first, newer before older, five to a page');
 select results_eq(
   $$select t.caption from public.ranked_tours(now(), (select score from first_page where n = 5), (select tour_id from first_page where n = 5)) f
-    join public.tours t on t.id = f.tour_id$$,
+    join public.tours t on t.id = f.tour_id order by f.score desc, f.tour_id desc$$,
   $$values ('Skipped')$$,
   'the next page continues after the cursor, and the tour I scrolled past comes last');
 select is((select count(*)::integer from public.ranked_tours(now()) where tour_id = 'f3000000-0000-0000-0000-000000000006'), 0,
@@ -52,7 +52,7 @@ insert into public.consents (user_id, kind, granted, notice_version) values
   ('f2000000-0000-0000-0000-000000000001', 'personalised_feed', false, '2026-11-14');
 set local role authenticated;
 select results_eq(
-  $$select t.caption from public.ranked_tours(now()) f join public.tours t on t.id = f.tour_id$$,
+  $$select t.caption from public.ranked_tours(now()) f join public.tours t on t.id = f.tour_id order by f.score desc, f.tour_id desc$$,
   $$values ('Kota'), ('Jaipur'), ('Verified Jaipur'), ('Unseen'), ('Skipped')$$,
   'with personalisation off, tours are plain newest first (same-age ties by id)');
 select is((select count(*)::integer from public.ranked_tours(now())), 5, 'still five to a page');

@@ -101,7 +101,8 @@ insert into public.consents (user_id, kind, granted, notice_version) values
   ('f0000000-0000-0000-0000-000000000001', 'personalised_feed', false, '2026-11-14');
 set local role authenticated;
 select results_eq(
-  $$select p.body from public.ranked_feed(now()) f join public.posts p on p.id = f.post_id limit 3$$,
+  $$select p.body from public.ranked_feed(now()) f join public.posts p on p.id = f.post_id
+    order by f.score desc, f.post_id desc limit 3$$,
   $$values ('Verified plain'), ('Listing'), ('Plain')$$,
   'with personalisation off, the feed is plain newest first with no boosts (same-age ties by id)'
 );
