@@ -5,8 +5,10 @@
     python supabase/demo/demo_online.py extras <project ref> <your user id> <the same photo folder>
     python supabase/demo/demo_online.py stories <project ref> <your user id> <start time, e.g. 2026-12-10T07:00+05:30>
     python supabase/demo/demo_online.py more <project ref> <your user id> <the same photo folder>
+    python supabase/demo/demo_online.py tours <project ref> <your user id>
 
-`more` also adds the Tours tab's videos (demo_videos.txt), shrunk to 540p with avconvert, which comes with macOS.
+`more` also adds the Tours tab's videos (demo_videos.txt), shrunk for phones with their covers by shrink_video.swift
+(macOS); `tours` redoes just those.
 
 Run from the repo folder after `npx supabase login` and `npx supabase link --project-ref <ref>`. SQL goes through
 `supabase db query --remote`; files go through the Storage API with the project's secret key, which this script reads
@@ -143,24 +145,26 @@ def more(ref: str, me: str, photos: Path) -> None:
 
 
 def tours(ref: str) -> None:
-    """Property tours: the free videos in demo_videos.txt, shrunk to 540p (a 4K clip would stall a low-cost phone)."""
+    """Property tours: the free videos in demo_videos.txt, shrunk for 4G (shrink_video.swift), each with its cover."""
     upload = uploader(ref)
     statements = ["delete from public.tours where author_id::text like 'd0000000-%';"]
     lines = [line for line in (HERE / "demo_videos.txt").read_text().splitlines() if line and not line.startswith("#")]
     with tempfile.TemporaryDirectory() as work:
         for index, line in enumerate(lines):
             url, author, locality, caption = line.split("\t")
-            source, small = Path(work) / f"{index}.mp4", Path(work) / f"{index}-540p.mp4"
+            source, small, cover = (Path(work) / f"{index}{suffix}" for suffix in (".mp4", "-small.mp4", ".jpg"))
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             source.write_bytes(urllib.request.urlopen(request).read())
-            subprocess.run(["avconvert", "--source", str(source), "--preset", "Preset960x540", "--output", str(small),
-                            "--replace"], check=True, capture_output=True)
+            subprocess.run(["swift", str(HERE / "shrink_video.swift"), str(source), str(small), str(cover)],
+                           check=True, capture_output=True)
             who = person(int(author))
-            path = f"{who}/{secrets.token_hex(16)}.mp4"
-            upload("tours", path, small.read_bytes(), "video/mp4")
+            name = f"{who}/{secrets.token_hex(16)}"
+            upload("tours", f"{name}.mp4", small.read_bytes(), "video/mp4")
+            upload("tours", f"{name}.jpg", cover.read_bytes())
             text = caption.replace("'", "''")
-            statements.append(f"insert into public.tours (author_id, caption, locality, video_path, created_at) values "
-                              f"('{who}', '{text}', '{locality}', '{path}', now() - interval '{index * 5} hours');")
+            statements.append(
+                f"insert into public.tours (author_id, caption, locality, video_path, poster_path, created_at) values "
+                f"('{who}', '{text}', '{locality}', '{name}.mp4', '{name}.jpg', now() - interval '{index * 5} hours');")
     sql("begin;\n" + "\n".join(statements) + "\ncommit;")
     print(f"{len(lines)} tours added.")
 
@@ -222,6 +226,8 @@ if __name__ == "__main__":
     elif command == "extras":
         extras(project, user, Path(sys.argv[4]))
         covers(project, Path(sys.argv[4]))
+    elif command == "tours":
+        tours(project)
     elif command == "more":
         more(project, user, Path(sys.argv[4]))
         tours(project)

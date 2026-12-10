@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -17,10 +19,20 @@ void main() {
 
   testWidgets('Tours shows the newest tour first: its video, author, place and caption', (tester) async {
     usePhoneScreen(tester);
-    await pumpProCapApp(tester, tours: FakeToursRepository(tours: [
-      sampleTour('t1', author: 'Meera Iyer', locality: 'Vaishali Nagar', caption: '3 BHK walkthrough, ready to move'),
-      sampleTour('t2', author: 'Kabir Rao', minutesAgo: 60),
-    ]));
+    await pumpProCapApp(
+      tester,
+      tours: FakeToursRepository(
+        tours: [
+          sampleTour(
+            't1',
+            author: 'Meera Iyer',
+            locality: 'Vaishali Nagar',
+            caption: '3 BHK walkthrough, ready to move',
+          ),
+          sampleTour('t2', author: 'Kabir Rao', minutesAgo: 60),
+        ],
+      ),
+    );
     await openTours(tester);
 
     expect(find.bySemanticsLabel('video https://videos.test/t1.mp4'), findsOneWidget);
@@ -30,11 +42,51 @@ void main() {
     expect(find.text('Kabir Rao'), findsNothing, reason: 'one tour per screen, like a reel');
   });
 
+  testWidgets('a tour shows its cover under the video, so it is never black while the video loads', (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(
+      tester,
+      tours: FakeToursRepository(tours: [sampleTour('t1', posterUrl: 'https://videos.test/t1.jpg')]),
+    );
+    await openTours(tester);
+
+    final cover = find.byWidgetPredicate(
+      (widget) =>
+          widget is Image &&
+          widget.image is NetworkImage &&
+          (widget.image as NetworkImage).url == 'https://videos.test/t1.jpg',
+    );
+    expect(cover, findsOneWidget);
+    final video = find.bySemanticsLabel('video https://videos.test/t1.mp4');
+    final stack = find.ancestor(of: video, matching: find.byType(Stack)).first;
+    final layers = tester.widget<Stack>(stack).children;
+    expect(
+      layers.indexWhere((layer) => layer is Image),
+      lessThan(layers.indexWhere((layer) => layer is! Image)),
+      reason: 'the cover is drawn first, so the video covers it once it plays',
+    );
+  });
+
+  testWidgets('while tours load, the shape of a tour shows instead of a black screen', (tester) async {
+    usePhoneScreen(tester);
+    final tours = FakeToursRepository(tours: [sampleTour('t1')])..hold = Completer<void>();
+    await pumpProCapApp(tester, tours: tours);
+    await tester.tap(find.byTooltip('Tours'));
+    await tester.pump();
+
+    expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+
+    tours.hold!.complete();
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Loading'), findsNothing);
+    expect(find.text('Meera Iyer'), findsOneWidget);
+  });
+
   testWidgets('swiping up shows the next tour, and the next page loads before the last one', (tester) async {
     usePhoneScreen(tester);
-    final tours = FakeToursRepository(tours: [
-      for (var i = 1; i <= 7; i++) sampleTour('t$i', author: 'Associate $i', minutesAgo: i * 10),
-    ]);
+    final tours = FakeToursRepository(
+      tours: [for (var i = 1; i <= 7; i++) sampleTour('t$i', author: 'Associate $i', minutesAgo: i * 10)],
+    );
     await pumpProCapApp(tester, tours: tours);
     await openTours(tester);
     expect(tours.pagesAsked, [null], reason: 'only the first page at first');
@@ -70,7 +122,10 @@ void main() {
 
   testWidgets('a tour without a place or caption shows just its author', (tester) async {
     usePhoneScreen(tester);
-    await pumpProCapApp(tester, tours: FakeToursRepository(tours: [sampleTour('t1', author: 'Meera Iyer', locality: null)]));
+    await pumpProCapApp(
+      tester,
+      tours: FakeToursRepository(tours: [sampleTour('t1', author: 'Meera Iyer', locality: null)]),
+    );
     await openTours(tester);
 
     expect(find.text('Meera Iyer'), findsOneWidget);
@@ -81,7 +136,10 @@ void main() {
     testWidgets('a tour meets touch-target, label and contrast guidelines in ${brightness.name} mode', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-      await pumpProCapApp(tester, tours: FakeToursRepository(tours: [sampleTour('t1', caption: 'Corner villa with a lawn')]));
+      await pumpProCapApp(
+        tester,
+        tours: FakeToursRepository(tours: [sampleTour('t1', caption: 'Corner villa with a lawn')]),
+      );
       await openTours(tester);
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

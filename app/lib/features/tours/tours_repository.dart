@@ -17,6 +17,7 @@ class Tour {
     this.caption,
     this.locality,
     required this.videoUrl,
+    this.posterUrl,
     required this.createdAt,
   });
 
@@ -27,6 +28,9 @@ class Tour {
   final String? caption;
   final String? locality;
   final String videoUrl;
+
+  /// The video's first frame, shown while the video loads; null for a tour without one.
+  final String? posterUrl;
   final DateTime createdAt;
 }
 
@@ -40,10 +44,12 @@ class ToursRepository {
 
   /// The next [toursPageSize] tours after [after] (or the first page), newest first.
   Future<List<Tour>> fetchPage({Tour? after}) async {
-    final videoUrl = _client.storage.from('tours').getPublicUrl;
+    final publicUrl = _client.storage.from('tours').getPublicUrl;
     final rows = await _client
         .from('tours')
-        .select('id, caption, locality, video_path, created_at, author:profiles!tours_author_id_fkey!inner(id, full_name, avatar_path)')
+        .select(
+          'id, caption, locality, video_path, poster_path, created_at, author:profiles!tours_author_id_fkey!inner(id, full_name, avatar_path)',
+        )
         .pageByTime(afterTime: after?.createdAt, afterId: after?.id, limit: toursPageSize);
     return [
       for (final row in rows)
@@ -55,7 +61,11 @@ class ToursRepository {
             authorPhotoPath: author['avatar_path'] as String?,
             caption: row['caption'] as String?,
             locality: row['locality'] as String?,
-            videoUrl: videoUrl(row['video_path'] as String),
+            videoUrl: publicUrl(row['video_path'] as String),
+            posterUrl: switch (row['poster_path']) {
+              final String path => publicUrl(path),
+              _ => null,
+            },
             createdAt: DateTime.parse(row['created_at'] as String),
           ),
     ];

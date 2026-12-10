@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,7 @@ import '../../core/friendly_error_message.dart';
 import '../../core/paged_list.dart';
 import '../../core/procap_top_bar.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/profile_photo.dart';
 import 'tour_video.dart';
@@ -25,10 +28,10 @@ class ToursScreen extends ConsumerWidget {
         AsyncValue(:final value?) when value.items.isEmpty => _Message(text: l10n.toursEmpty),
         AsyncValue(:final value?) => _TourPages(list: value),
         AsyncValue(:final error?) => _Message(
-            text: friendlyErrorMessage(error, l10n),
-            onRetry: () => ref.invalidate(toursProvider),
-          ),
-        _ => const ColoredBox(color: Colors.black, child: SizedBox.expand()),
+          text: friendlyErrorMessage(error, l10n),
+          onRetry: () => ref.invalidate(toursProvider),
+        ),
+        _ => const ColoredBox(color: Colors.black, child: _TourSkeleton()),
       },
     );
   }
@@ -52,13 +55,17 @@ class _TourPages extends ConsumerWidget {
         itemCount: tours.length + (list.hasMore ? 1 : 0),
         onPageChanged: (index) {
           if (index >= tours.length - 2) controller.loadMore();
+          // The next tour's cover, so it is on screen the moment the person swipes to it.
+          if (tours.elementAtOrNull(index + 1)?.posterUrl case final next?) {
+            unawaited(precacheImage(NetworkImage(next), context, onError: (_, _) {}));
+          }
         },
         itemBuilder: (context, index) {
           // Keyed by tour, so after a refresh a page never keeps the player of the tour that was there before.
           if (index < tours.length) return _TourPage(key: ValueKey(tours[index].id), tour: tours[index]);
           final error = list.loadMoreError;
           return error == null
-              ? const SizedBox.expand()
+              ? const _TourSkeleton()
               : _Message(text: friendlyErrorMessage(error, l10n), onRetry: controller.loadMore, onVideo: true);
         },
       ),
@@ -80,6 +87,14 @@ class _TourPage extends ConsumerWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
+        // The cover shows at once; the video draws over it once it can play.
+        if (tour.posterUrl case final poster?)
+          Image.network(
+            poster,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
         ref.watch(tourVideoProvider)(tour.videoUrl),
         Align(
           alignment: Alignment.bottomCenter,
@@ -106,7 +121,12 @@ class _TourPage extends ConsumerWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          PersonSquare(name: tour.authorName, photoPath: tour.authorPhotoPath, size: 36, ring: Colors.white),
+                          PersonSquare(
+                            name: tour.authorName,
+                            photoPath: tour.authorPhotoPath,
+                            size: 36,
+                            ring: Colors.white,
+                          ),
                           const SizedBox(width: Spacing.x2),
                           Flexible(
                             child: Text(
@@ -125,7 +145,9 @@ class _TourPage extends ConsumerWidget {
                       children: [
                         const Icon(Icons.place_outlined, size: 18, color: Colors.white),
                         const SizedBox(width: Spacing.x1),
-                        Flexible(child: Text(locality, style: onVideo, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        Flexible(
+                          child: Text(locality, style: onVideo, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
                       ],
                     ),
                   if (caption != null) ...[
@@ -176,4 +198,41 @@ class _Message extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A tour page while tours load: grey blocks where the author, place and caption go, on black like the videos.
+class _TourSkeleton extends StatelessWidget {
+  const _TourSkeleton();
+
+  @override
+  Widget build(BuildContext context) => Theme(
+    data: darkTheme,
+    child: const Align(
+      alignment: Alignment.bottomLeft,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, 120),
+        child: Skeleton(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  SkeletonBox(width: 36, height: 36),
+                  SizedBox(width: Spacing.x3),
+                  SkeletonBox(width: 140, height: 16),
+                ],
+              ),
+              SizedBox(height: Spacing.x3),
+              SkeletonBox(width: 120, height: 14),
+              SizedBox(height: Spacing.x2),
+              SkeletonBox(width: 280, height: 14),
+              SizedBox(height: Spacing.x2),
+              SkeletonBox(width: 200, height: 14),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

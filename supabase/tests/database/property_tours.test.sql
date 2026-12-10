@@ -1,8 +1,9 @@
 -- Property tours: signed-in people see tours by people they can see; visitors see none; nobody adds, changes or
--- removes a tour through the API; a deleted account's tours disappear; a removed tour's video is queued for deletion.
+-- removes a tour through the API; a deleted account's tours disappear; a removed tour's video and cover are queued for
+-- deletion.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(11);
 
 insert into auth.users (id, phone, aud, role) values
   ('e4000000-0000-0000-0000-000000000001', '945000200001', 'authenticated', 'authenticated'),
@@ -12,9 +13,9 @@ insert into public.profiles (id, full_name, city, confirmed_adult) values
   ('e4000000-0000-0000-0000-000000000001', 'Tour Maker', 'jaipur', true),
   ('e4000000-0000-0000-0000-000000000002', 'Tour Watcher', 'jaipur', true),
   ('e4000000-0000-0000-0000-000000000003', 'Gone Maker', 'jaipur', true);
-insert into public.tours (id, author_id, caption, video_path) values
-  ('e4100000-0000-0000-0000-000000000001', 'e4000000-0000-0000-0000-000000000001', '3 BHK walkthrough', 'e4000000-0000-0000-0000-000000000001/a.mp4'),
-  ('e4100000-0000-0000-0000-000000000002', 'e4000000-0000-0000-0000-000000000003', 'Villa', 'e4000000-0000-0000-0000-000000000003/b.mp4');
+insert into public.tours (id, author_id, caption, video_path, poster_path) values
+  ('e4100000-0000-0000-0000-000000000001', 'e4000000-0000-0000-0000-000000000001', '3 BHK walkthrough', 'e4000000-0000-0000-0000-000000000001/a.mp4', 'e4000000-0000-0000-0000-000000000001/a.jpg'),
+  ('e4100000-0000-0000-0000-000000000002', 'e4000000-0000-0000-0000-000000000003', 'Villa', 'e4000000-0000-0000-0000-000000000003/b.mp4', null);
 update public.profiles set deleted_at = now() where id = 'e4000000-0000-0000-0000-000000000003';
 
 set local role authenticated;
@@ -43,6 +44,13 @@ delete from public.tours where id = 'e4100000-0000-0000-0000-000000000001';
 select is((select count(*)::integer from public.storage_cleanup_queue
   where bucket_id = 'tours' and object_name = 'e4000000-0000-0000-0000-000000000001/a.mp4'), 1,
   'a removed tour''s video is queued for deletion');
+select is((select count(*)::integer from public.storage_cleanup_queue
+  where bucket_id = 'tours' and object_name = 'e4000000-0000-0000-0000-000000000001/a.jpg'), 1,
+  'and so is its cover');
+delete from public.tours where id = 'e4100000-0000-0000-0000-000000000002';
+select is((select count(*)::integer from public.storage_cleanup_queue
+  where bucket_id = 'tours' and object_name like 'e4000000-0000-0000-0000-000000000003/%'), 1,
+  'a tour without a cover queues only its video');
 
 select is((select public from storage.buckets where id = 'tours'), true, 'tour videos are public, like post photos');
 select is((select count(*)::integer from pg_policies where schemaname = 'storage' and tablename = 'objects'
