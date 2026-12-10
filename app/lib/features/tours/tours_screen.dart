@@ -8,6 +8,7 @@ import '../../core/friendly_error_message.dart';
 import '../../core/paged_list.dart';
 import '../../core/procap_top_bar.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/view_tracker.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/profile_photo.dart';
@@ -37,6 +38,9 @@ class ToursScreen extends ConsumerWidget {
   }
 }
 
+/// How long a tour must play on screen to count as watched rather than swiped past.
+const tourViewDwell = Duration(seconds: 2);
+
 class _TourPages extends ConsumerWidget {
   const _TourPages({required this.list});
 
@@ -62,7 +66,17 @@ class _TourPages extends ConsumerWidget {
         },
         itemBuilder: (context, index) {
           // Keyed by tour, so after a refresh a page never keeps the player of the tour that was there before.
-          if (index < tours.length) return _TourPage(key: ValueKey(tours[index].id), tour: tours[index]);
+          if (index < tours.length) {
+            final tour = tours[index];
+            return ViewTracker(
+              key: ValueKey(tour.id),
+              subjectType: 'tour',
+              subjectId: tour.id,
+              scope: 'tours',
+              dwell: tourViewDwell,
+              child: _TourPage(tour: tour),
+            );
+          }
           final error = list.loadMoreError;
           return error == null
               ? const _TourSkeleton()
@@ -75,7 +89,7 @@ class _TourPages extends ConsumerWidget {
 
 /// One tour: the video with its author, place and caption over the bottom, above the floating menu.
 class _TourPage extends ConsumerWidget {
-  const _TourPage({super.key, required this.tour});
+  const _TourPage({required this.tour});
 
   final Tour tour;
 

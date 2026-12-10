@@ -1,12 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 
-import '../../core/event_logger.dart';
 import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/skeleton.dart';
@@ -73,14 +70,20 @@ class PostCard extends StatelessWidget {
                               VerifiedName(
                                 post.authorName,
                                 verified: post.authorVerified,
-                                style: TextStyle(fontSize: 15.5, height: 1.25, fontWeight: FontWeight.w600, color: colors.onTile),
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.onTile,
+                                ),
                               ),
                               if (post.followedByMe) _FollowingChip(label: l10n.followingLabel),
                             ],
                           ),
                           Text(
                             [
-                              if (post.authorHeadline case final headline? when headline.trim().isNotEmpty) headline.trim(),
+                              if (post.authorHeadline case final headline? when headline.trim().isNotEmpty)
+                                headline.trim(),
                               postTimeLabel(post.createdAt, DateTime.now(), l10n, locale),
                               if (post.editedAt != null) l10n.editedLabel,
                             ].join(' · '),
@@ -100,7 +103,15 @@ class PostCard extends StatelessWidget {
                   ExcludeSemantics(
                     child: Padding(
                       padding: const EdgeInsets.only(top: Spacing.x3),
-                      child: Text('“', style: TextStyle(fontSize: 46, height: 0.8, fontWeight: FontWeight.w800, color: colors.highlight)),
+                      child: Text(
+                        '“',
+                        style: TextStyle(
+                          fontSize: 46,
+                          height: 0.8,
+                          fontWeight: FontWeight.w800,
+                          color: colors.highlight,
+                        ),
+                      ),
                     ),
                   )
                 else
@@ -114,7 +125,10 @@ class PostCard extends StatelessWidget {
                 const SizedBox(height: Spacing.x3),
                 Padding(
                   padding: const EdgeInsets.only(right: Spacing.x2),
-                  child: ClipRRect(borderRadius: BorderRadius.circular(14), child: PostPhotoGrid(photos: post.photos)),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: PostPhotoGrid(photos: post.photos),
+                  ),
                 ),
               ],
               _PostActions(post: post, feedTag: feedTag, list: list),
@@ -137,8 +151,13 @@ class _FollowingChip extends StatelessWidget {
     final colors = ProcapColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-      decoration: ShapeDecoration(shape: StadiumBorder(side: BorderSide(color: colors.onTileMuted.withValues(alpha: 0.5)))),
-      child: Text(label, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: colors.onTileMuted)),
+      decoration: ShapeDecoration(
+        shape: StadiumBorder(side: BorderSide(color: colors.onTileMuted.withValues(alpha: 0.5))),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: colors.onTileMuted),
+      ),
     );
   }
 }
@@ -188,62 +207,6 @@ class _PostMoreButton extends ConsumerWidget {
       },
     );
   }
-}
-
-/// How long a post must stay on screen to count as viewed rather than skipped.
-const viewDwell = Duration(seconds: 1);
-
-/// Logs a "view" when at least half of the post stayed on screen for [viewDwell] or longer, and a "skip" when it
-/// was scrolled past sooner. Feed ranking (Task 3.4) learns from both.
-class PostViewTracker extends ConsumerStatefulWidget {
-  const PostViewTracker({super.key, required this.post, required this.feedTag, required this.child});
-
-  final Post post;
-  final String? feedTag;
-  final Widget child;
-
-  @override
-  ConsumerState<PostViewTracker> createState() => _PostViewTrackerState();
-}
-
-class _PostViewTrackerState extends ConsumerState<PostViewTracker> {
-  // Read up front: visibility is also reported after the card leaves the screen, when ref can no longer be used.
-  late final EventLogger _events;
-
-  /// When at least half of the post came on screen, on the frame clock (real time on a phone, the test clock in tests).
-  Duration? _visibleSince;
-
-  @override
-  void initState() {
-    super.initState();
-    _events = ref.read(eventLoggerProvider);
-  }
-
-  void _visibilityChanged(VisibilityInfo info) {
-    final visible = info.visibleFraction >= 0.5;
-    final now = SchedulerBinding.instance.currentSystemFrameTimeStamp;
-    final since = _visibleSince;
-    if (visible) {
-      _visibleSince ??= now;
-      return;
-    }
-    if (since == null) return;
-    _visibleSince = null;
-    final dwell = now - since;
-    _events.log(
-      dwell >= viewDwell ? 'view' : 'skip',
-      subjectType: 'post',
-      subjectId: widget.post.id,
-      properties: {'dwell_ms': dwell.inMilliseconds},
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) => VisibilityDetector(
-        key: ValueKey('post-view-${widget.feedTag}-${widget.post.id}'),
-        onVisibilityChanged: _visibilityChanged,
-        child: widget.child,
-      );
 }
 
 /// The post's text, with its hashtags tappable, like Facebook and Instagram.
@@ -359,6 +322,7 @@ class _PostActions extends ConsumerWidget {
       final tag = feedTag;
       context.push(tag == null ? path : '$path?tag=${Uri.encodeQueryComponent(tag)}');
     }
+
     Future<void> run(Future<void> Function() change) async {
       final messenger = ScaffoldMessenger.of(context);
       try {
@@ -367,25 +331,32 @@ class _PostActions extends ConsumerWidget {
         messenger.showSnackBar(SnackBar(content: Text(friendlyErrorMessage(error, l10n))));
       }
     }
+
     final list = this.list;
-    Future<void> toggleLike() =>
-        run(() => list == null ? ref.read(feedProvider(feedTag).notifier).toggleLike(post.id) : list(ref).toggleLike(post));
+    Future<void> toggleLike() => run(
+      () => list == null ? ref.read(feedProvider(feedTag).notifier).toggleLike(post.id) : list(ref).toggleLike(post),
+    );
 
     final counts = [
       if (post.likeCount > 0) l10n.likeCount(post.likeCount),
       if (post.commentCount > 0) l10n.commentCount(post.commentCount),
     ];
     final colors = ProcapColors.of(context);
-    Future<void> toggleSave() =>
-        run(() => list == null ? ref.read(feedProvider(feedTag).notifier).toggleSave(post.id) : list(ref).toggleSave(post));
+    Future<void> toggleSave() => run(
+      () => list == null ? ref.read(feedProvider(feedTag).notifier).toggleSave(post.id) : list(ref).toggleSave(post),
+    );
     // Instagram's share sheet: send it to people in Messages or people you follow, or share to other apps.
     Future<void> share() {
-      final link = switch (ref.read(myProfileProvider).value?.shareCode) { final code? => profileLink(code), null => publicWebUrl };
+      final link = switch (ref.read(myProfileProvider).value?.shareCode) {
+        final code? => profileLink(code),
+        null => publicWebUrl,
+      };
       return showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
-        builder: (_) => SharePostSheet(postId: post.id, text: l10n.sharePostText(post.body ?? '', post.authorName, link)),
+        builder: (_) =>
+            SharePostSheet(postId: post.id, text: l10n.sharePostText(post.body ?? '', post.authorName, link)),
       );
     }
 
@@ -403,8 +374,18 @@ class _PostActions extends ConsumerWidget {
               selectedIcon: const Icon(Icons.favorite, color: Color(0xFFFF5A5A)),
               onPressed: toggleLike,
             ),
-            IconButton(tooltip: l10n.comment, color: colors.onTile, icon: const Icon(Icons.chat_bubble_outline), onPressed: openComments),
-            IconButton(tooltip: l10n.sharePost, color: colors.onTile, icon: const Icon(Icons.send_outlined), onPressed: share),
+            IconButton(
+              tooltip: l10n.comment,
+              color: colors.onTile,
+              icon: const Icon(Icons.chat_bubble_outline),
+              onPressed: openComments,
+            ),
+            IconButton(
+              tooltip: l10n.sharePost,
+              color: colors.onTile,
+              icon: const Icon(Icons.send_outlined),
+              onPressed: share,
+            ),
             const Spacer(),
             IconButton(
               tooltip: post.savedByMe ? l10n.unsavePost : l10n.savePost,
@@ -419,7 +400,10 @@ class _PostActions extends ConsumerWidget {
         if (counts.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(left: Spacing.x3),
-            child: Text(counts.join(' · '), style: TextStyle(fontFamily: procapMono, fontSize: 11.5, color: colors.onTileMuted)),
+            child: Text(
+              counts.join(' · '),
+              style: TextStyle(fontFamily: procapMono, fontSize: 11.5, color: colors.onTileMuted),
+            ),
           ),
       ],
     );
@@ -433,41 +417,44 @@ class PostCardSkeleton extends StatelessWidget {
   // Same card, padding and photo shape as [PostCard] (most posts have one photo), so nothing jumps when posts arrive.
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x3),
-        child: Material(
-          color: ProcapColors.of(context).tile,
-          borderRadius: BorderRadius.circular(22),
-          child: const Padding(
-            padding: EdgeInsets.fromLTRB(Spacing.x4, Spacing.x4, Spacing.x4, Spacing.x3),
-            child: Skeleton(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x3),
+    child: Material(
+      color: ProcapColors.of(context).tile,
+      borderRadius: BorderRadius.circular(22),
+      child: const Padding(
+        padding: EdgeInsets.fromLTRB(Spacing.x4, Spacing.x4, Spacing.x4, Spacing.x3),
+        child: Skeleton(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Row(
+                  SkeletonBox(width: 42, height: 42),
+                  SizedBox(width: Spacing.x3 - 2),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SkeletonBox(width: 42, height: 42),
-                      SizedBox(width: Spacing.x3 - 2),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SkeletonBox(width: 140, height: 16),
-                          SizedBox(height: Spacing.x1),
-                          SkeletonBox(width: 180, height: 12),
-                        ],
-                      ),
+                      SkeletonBox(width: 140, height: 16),
+                      SizedBox(height: Spacing.x1),
+                      SkeletonBox(width: 180, height: 12),
                     ],
                   ),
-                  SizedBox(height: Spacing.x3),
-                  SkeletonBox(height: 16),
-                  SizedBox(height: Spacing.x3),
-                  AspectRatio(aspectRatio: 4 / 3, child: SkeletonBox(height: double.infinity)),
-                  SizedBox(height: 48),
                 ],
               ),
-            ),
+              SizedBox(height: Spacing.x3),
+              SkeletonBox(height: 16),
+              SizedBox(height: Spacing.x3),
+              AspectRatio(
+                aspectRatio: 4 / 3,
+                child: SkeletonBox(height: double.infinity),
+              ),
+              SizedBox(height: 48),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// When a post was made, the way Facebook shows it: "Just now", "5 min ago", "3 hours ago", "2 days ago",

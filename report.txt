@@ -1,0 +1,15 @@
+ProCap work report
+
+2026-12-09
+- Gave the app a new icon: the "P under a roof" on navy, for Android, iPhone and web.
+- Added much more demo data: 40 people, about 90 posts, more communities, companies, chats and Q&A.
+- Built the Tours tab: property videos you swipe through like reels.
+- Made scrolling smoother: removed the blur behind the bottom bar and made photos load lighter.
+- Put the work on GitHub (Brickbytes1/procap, pull request #1) with all tests passing.
+- Deployed the app to procap-app.vercel.app and updated the Supabase demo database.
+- Fixed the remaining smoothness issues: photos load at screen size, stories preload, loading placeholders match the real cards.
+
+2026-12-10
+- Fixed the black screen in Tours: each tour shows a cover picture at once, and videos are 6 times smaller.
+- Tours shows a loading skeleton instead of a black page.
+- Started the business-first feed algorithm for the Home feed and Tours (listings, verified associates and your localities first).

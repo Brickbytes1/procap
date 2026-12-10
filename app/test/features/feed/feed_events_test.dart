@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:procap/features/feed/post_card.dart';
+import 'package:procap/core/view_tracker.dart';
 
 import '../../support/fake_event_logger.dart';
 import '../../support/fake_feed_repository.dart';
@@ -8,7 +8,10 @@ import '../../support/pump_app.dart';
 
 void main() {
   late List<Map<String, Object?>> sent;
-  List<Object?> eventsFor(String postId) => [for (final row in sent) if (row['subject_id'] == postId) row['name']];
+  List<Object?> eventsFor(String postId) => [
+    for (final row in sent)
+      if (row['subject_id'] == postId) row['name'],
+  ];
 
   setUp(() => sent = []);
 
@@ -22,7 +25,9 @@ void main() {
     await pumpProCapApp(
       tester,
       events: recordingEventLogger(sent),
-      feeds: FakeFeedRepository(posts: [for (var i = 0; i < 25; i++) samplePost(id: 'p$i', minutesAgo: i)]),
+      feeds: FakeFeedRepository(
+        posts: [for (var i = 0; i < 25; i++) samplePost(id: 'p$i', minutesAgo: i)],
+      ),
     );
     await openFeed(tester);
 
@@ -38,7 +43,9 @@ void main() {
     await pumpProCapApp(
       tester,
       events: recordingEventLogger(sent),
-      feeds: FakeFeedRepository(posts: [for (var i = 0; i < 25; i++) samplePost(id: 'p$i', minutesAgo: i)]),
+      feeds: FakeFeedRepository(
+        posts: [for (var i = 0; i < 25; i++) samplePost(id: 'p$i', minutesAgo: i)],
+      ),
     );
     // The app opens on the Feed, so the posts are already on screen.
 
@@ -49,7 +56,11 @@ void main() {
 
   testWidgets('liking a post is logged, unliking is not', (tester) async {
     usePhoneScreen(tester);
-    await pumpProCapApp(tester, events: recordingEventLogger(sent), feeds: FakeFeedRepository(posts: [samplePost(id: 'p1')]));
+    await pumpProCapApp(
+      tester,
+      events: recordingEventLogger(sent),
+      feeds: FakeFeedRepository(posts: [samplePost(id: 'p1')]),
+    );
     await openFeed(tester);
 
     await tester.tap(find.byTooltip('Like').first);

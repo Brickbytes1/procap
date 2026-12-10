@@ -1,8 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:procap/features/tours/tours_repository.dart';
+import 'package:procap/features/tours/tours_screen.dart';
 
+import '../../support/fake_event_logger.dart';
 import '../../support/fake_tours_repository.dart';
 import '../../support/pump_app.dart';
 
@@ -104,6 +108,55 @@ void main() {
       await swipeUp(tester);
     }
     expect(find.text('Associate 7'), findsOneWidget, reason: 'the second page follows on without a gap');
+  });
+
+  testWidgets('a tour watched for a while is logged as viewed, one swiped past quickly as skipped', (tester) async {
+    usePhoneScreen(tester);
+    final sent = <Map<String, Object?>>[];
+    await pumpProCapApp(
+      tester,
+      events: recordingEventLogger(sent),
+      tours: FakeToursRepository(tours: [sampleTour('t1'), sampleTour('t2'), sampleTour('t3')]),
+    );
+    await openTours(tester);
+
+    await tester.pump(tourViewDwell + const Duration(milliseconds: 100));
+    await swipeUp(tester);
+    await swipeUp(tester);
+
+    List<Object?> eventsFor(String id) => [
+      for (final row in sent)
+        if (row['subject_id'] == id) row['name'],
+    ];
+    expect(eventsFor('t1'), ['view']);
+    expect(eventsFor('t2'), ['skip']);
+    expect(sent.firstWhere((row) => row['subject_id'] == 't1'), containsPair('subject_type', 'tour'));
+  });
+
+  test('a tour that a later page brings again is shown once', () async {
+    final first = [for (var i = 1; i <= toursPageSize; i++) sampleTour('t$i')];
+    final container = ProviderContainer(
+      overrides: [
+        toursRepositoryProvider.overrideWithValue(
+          FakeToursRepository(
+            pages: [
+              first,
+              [first.last, sampleTour('t6')],
+            ],
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(toursProvider, (_, _) {});
+
+    await container.read(toursProvider.future);
+    await container.read(toursProvider.notifier).loadMore();
+
+    expect(
+      [for (final tour in container.read(toursProvider).value!.items) tour.id],
+      ['t1', 't2', 't3', 't4', 't5', 't6'],
+    );
   });
 
   testWidgets('tours that cannot load say so, and Try again loads them', (tester) async {

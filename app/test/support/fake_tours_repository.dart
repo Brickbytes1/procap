@@ -5,9 +5,12 @@ import 'package:procap/features/tours/tours_repository.dart';
 /// Property tours in memory, for tests: pages of [toursPageSize], newest first as given; [failing] makes every fetch
 /// fail, and [pagesAsked] records each page's cursor (null for the first page).
 class FakeToursRepository implements ToursRepository {
-  FakeToursRepository({List<Tour>? tours}) : tours = tours ?? [];
+  FakeToursRepository({List<Tour>? tours, this.pages}) : tours = tours ?? [];
 
   final List<Tour> tours;
+
+  /// Pages to return as they are, in turn, instead of slicing [tours]: for a ranked list whose pages can overlap.
+  final List<List<Tour>>? pages;
   final List<String?> pagesAsked = [];
   bool failing = false;
 
@@ -19,6 +22,7 @@ class FakeToursRepository implements ToursRepository {
     pagesAsked.add(after?.id);
     await hold?.future;
     if (failing) throw Exception('offline');
+    if (pages case final pages?) return pages[pagesAsked.length - 1];
     final start = after == null ? 0 : tours.indexWhere((tour) => tour.id == after.id) + 1;
     return tours.skip(start).take(toursPageSize).toList();
   }
