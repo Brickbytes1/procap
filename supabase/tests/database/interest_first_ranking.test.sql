@@ -74,6 +74,8 @@ select is((select count(*)::integer from public.feed_interests where user_id = '
   'nothing is learned about someone without the personalised-feed consent');
 
 -- Exploration: a fixed pick of about 15%, different each day.
+-- With no experiment running (the explore_rate arms are tested in feed_experiments.test.sql).
+update public.experiments set ended_at = now() - interval '1 second' where key = 'explore_rate';
 select ok((select count(*) from generate_series(1, 2000) n
            where private.explore_pick('f6000000-0000-0000-0000-000000000001',
              ('f8000000-0000-0000-0000-' || lpad(n::text, 12, '0'))::uuid, '2026-12-10')) between 200 and 400,
