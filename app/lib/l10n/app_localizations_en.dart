@@ -2026,4 +2026,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String leaderboardPlace(int place) {
     return 'Place $place';
   }
+
+  @override
+  String get privateAccount => 'Private account';
+
+  @override
+  String get privateAccountHint =>
+      'Only your followers and connections see your posts, portfolio and tours.';
+
+  @override
+  String get privateProfileLocked =>
+      'This account is private. Follow to see their posts.';
+
+  @override
+  String get followRequests => 'Follow requests';
+
+  @override
+  String get followRequestsEmpty => 'No follow requests';
+
+  @override
+  String notifyNewFollower(String name) {
+    return '$name started following you';
+  }
+
+  @override
+  String notifyFollowRequested(String name) {
+    return '$name wants to follow you';
+  }
+
+  @override
+  String notifyFollowAccepted(String name) {
+    return '$name accepted your follow request';
+  }
+
+  @override
+  String get notifySettingNewFollowers => 'New followers';
+
+  @override
+  String get notifySettingFollowAccepted => 'Follow requests accepted';
 }

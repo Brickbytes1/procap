@@ -546,5 +546,15 @@
   "leaderboardNotListed": "आप अभी टॉप 50 में नहीं हैं। पोस्ट करते और खेलते रहें।",
   "leaderboardUpdated": "हर घंटे अपडेट होती है",
   "youLabel": "आप",
-  "leaderboardPlace": "{place}वाँ स्थान"
+  "leaderboardPlace": "{place}वाँ स्थान",
+  "privateAccount": "प्राइवेट अकाउंट",
+  "privateAccountHint": "आपकी पोस्ट, पोर्टफोलियो और टूर सिर्फ़ आपके फ़ॉलोअर्स और कनेक्शन देखेंगे।",
+  "privateProfileLocked": "यह अकाउंट प्राइवेट है। इनकी पोस्ट देखने के लिए फ़ॉलो करें।",
+  "followRequests": "फ़ॉलो रिक्वेस्ट",
+  "followRequestsEmpty": "कोई फ़ॉलो रिक्वेस्ट नहीं",
+  "notifyNewFollower": "{name} ने आपको फ़ॉलो किया",
+  "notifyFollowRequested": "{name} आपको फ़ॉलो करना चाहते हैं",
+  "notifyFollowAccepted": "{name} ने आपकी फ़ॉलो रिक्वेस्ट मंज़ूर की",
+  "notifySettingNewFollowers": "नए फ़ॉलोअर्स",
+  "notifySettingFollowAccepted": "फ़ॉलो रिक्वेस्ट मंज़ूर"
 }

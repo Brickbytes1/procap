@@ -893,5 +893,18 @@
   "leaderboardUpdated": "Updated every hour",
   "youLabel": "You",
   "leaderboardPlace": "Place {place}",
-  "@leaderboardPlace": {"placeholders": {"place": {"type": "int"}}}
+  "@leaderboardPlace": {"placeholders": {"place": {"type": "int"}}},
+  "privateAccount": "Private account",
+  "privateAccountHint": "Only your followers and connections see your posts, portfolio and tours.",
+  "privateProfileLocked": "This account is private. Follow to see their posts.",
+  "followRequests": "Follow requests",
+  "followRequestsEmpty": "No follow requests",
+  "notifyNewFollower": "{name} started following you",
+  "@notifyNewFollower": {"placeholders": {"name": {"type": "String"}}},
+  "notifyFollowRequested": "{name} wants to follow you",
+  "@notifyFollowRequested": {"placeholders": {"name": {"type": "String"}}},
+  "notifyFollowAccepted": "{name} accepted your follow request",
+  "@notifyFollowAccepted": {"placeholders": {"name": {"type": "String"}}},
+  "notifySettingNewFollowers": "New followers",
+  "notifySettingFollowAccepted": "Follow requests accepted"
 }

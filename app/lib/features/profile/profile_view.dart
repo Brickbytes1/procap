@@ -26,10 +26,13 @@ class ProfileViewSkeleton extends StatelessWidget {
 /// (your own profile only), Connections opening My network; [ring] is the big round photo on the right, with its
 /// label, and what tapping it does.
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key, required this.profile, this.follows, this.figures, this.ring});
+  const ProfileView({super.key, required this.profile, this.follows, this.listsOpen = true, this.figures, this.ring});
 
   final Profile profile;
   final FollowCounts? follows;
+
+  /// False on a private account the reader cannot see: the counts show, as on Instagram, but the lists stay shut.
+  final bool listsOpen;
   final ProfileFigures? figures;
   final ({String label, VoidCallback onTap})? ring;
 
@@ -157,12 +160,12 @@ class ProfileView extends StatelessWidget {
                     _Figure(
                       value: compactCount(follows.followers),
                       label: l10n.followersLabel,
-                      onTap: () => _openList(context, followers: true),
+                      onTap: listsOpen ? () => _openList(context, followers: true) : null,
                     ),
                     _Figure(
                       value: compactCount(follows.following),
                       label: l10n.followingLabel,
-                      onTap: () => _openList(context, followers: false),
+                      onTap: listsOpen ? () => _openList(context, followers: false) : null,
                     ),
                   ],
                   if (profile.experienceYears case final years?) _Figure(value: l10n.yearsShort(years), label: l10n.experienceFigure),

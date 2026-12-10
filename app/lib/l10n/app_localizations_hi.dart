@@ -1998,4 +1998,42 @@ class AppLocalizationsHi extends AppLocalizations {
   String leaderboardPlace(int place) {
     return '$placeवाँ स्थान';
   }
+
+  @override
+  String get privateAccount => 'प्राइवेट अकाउंट';
+
+  @override
+  String get privateAccountHint =>
+      'आपकी पोस्ट, पोर्टफोलियो और टूर सिर्फ़ आपके फ़ॉलोअर्स और कनेक्शन देखेंगे।';
+
+  @override
+  String get privateProfileLocked =>
+      'यह अकाउंट प्राइवेट है। इनकी पोस्ट देखने के लिए फ़ॉलो करें।';
+
+  @override
+  String get followRequests => 'फ़ॉलो रिक्वेस्ट';
+
+  @override
+  String get followRequestsEmpty => 'कोई फ़ॉलो रिक्वेस्ट नहीं';
+
+  @override
+  String notifyNewFollower(String name) {
+    return '$name ने आपको फ़ॉलो किया';
+  }
+
+  @override
+  String notifyFollowRequested(String name) {
+    return '$name आपको फ़ॉलो करना चाहते हैं';
+  }
+
+  @override
+  String notifyFollowAccepted(String name) {
+    return '$name ने आपकी फ़ॉलो रिक्वेस्ट मंज़ूर की';
+  }
+
+  @override
+  String get notifySettingNewFollowers => 'नए फ़ॉलोअर्स';
+
+  @override
+  String get notifySettingFollowAccepted => 'फ़ॉलो रिक्वेस्ट मंज़ूर';
 }

@@ -80,6 +80,10 @@ class ProfileRepository {
         'bio': profile.bio,
       }).eq('id', profile.id);
 
+  /// Makes the person's own account private or public; going public lets in everyone who asked.
+  Future<void> setPrivateAccount(String userId, bool private) =>
+      _client.from('profiles').update({'private_account': private}).eq('id', userId);
+
   /// Deletes the signed-in person's account: hidden everywhere at once, restorable for 30 days, then removed for good.
   Future<void> deleteMyAccount() => _client.rpc<void>('delete_my_account');
 

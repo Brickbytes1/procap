@@ -26,6 +26,8 @@ class PersonScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final profile = ref.watch(personProfileProvider(userId));
     final isMe = userId == ref.watch(authServiceProvider).currentUserId;
+    // The server already hides a private account's content; the lock only says why it is missing.
+    final locked = !isMe && ref.watch(canSeeContentProvider(userId)).value == false;
     return Scaffold(
       appBar: AppBar(),
       bottomNavigationBar: profile.value != null && !isMe
@@ -46,10 +48,10 @@ class PersonScreen extends ConsumerWidget {
         AsyncData(value: final profile?) => ListView(
             padding: const EdgeInsets.all(Spacing.x6),
             children: [
-              ProfileView(profile: profile, follows: ref.watch(followCountsProvider(userId)).value),
+              ProfileView(profile: profile, follows: ref.watch(followCountsProvider(userId)).value, listsOpen: !locked),
               if (!isMe) ...[const SizedBox(height: Spacing.x4), Align(alignment: Alignment.centerLeft, child: FollowButton(personId: userId))],
               const SizedBox(height: Spacing.x6),
-              PortfolioSection(userId: userId, isMine: isMe),
+              if (locked) _PrivateNote() else PortfolioSection(userId: userId, isMine: isMe),
             ],
           ),
         AsyncData() => Center(child: Text(l10n.profileNotFound)),
@@ -58,6 +60,18 @@ class PersonScreen extends ConsumerWidget {
       },
     );
   }
+}
+
+/// Instead of the portfolio, on a private account the reader cannot see yet.
+class _PrivateNote extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          Icon(Icons.lock_outline, size: 40, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          const SizedBox(height: Spacing.x2),
+          Text(AppLocalizations.of(context).privateProfileLocked, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+        ],
+      );
 }
 
 /// Opens the chat with this person (creating it the first time).

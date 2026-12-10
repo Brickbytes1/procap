@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -3343,6 +3342,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place {place}'**
   String leaderboardPlace(int place);
+
+  /// No description provided for @privateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Private account'**
+  String get privateAccount;
+
+  /// No description provided for @privateAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your followers and connections see your posts, portfolio and tours.'**
+  String get privateAccountHint;
+
+  /// No description provided for @privateProfileLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is private. Follow to see their posts.'**
+  String get privateProfileLocked;
+
+  /// No description provided for @followRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests'**
+  String get followRequests;
+
+  /// No description provided for @followRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No follow requests'**
+  String get followRequestsEmpty;
+
+  /// No description provided for @notifyNewFollower.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started following you'**
+  String notifyNewFollower(String name);
+
+  /// No description provided for @notifyFollowRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to follow you'**
+  String notifyFollowRequested(String name);
+
+  /// No description provided for @notifyFollowAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your follow request'**
+  String notifyFollowAccepted(String name);
+
+  /// No description provided for @notifySettingNewFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get notifySettingNewFollowers;
+
+  /// No description provided for @notifySettingFollowAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests accepted'**
+  String get notifySettingFollowAccepted;
 }
 
 class _AppLocalizationsDelegate

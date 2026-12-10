@@ -5,6 +5,8 @@ import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
+import '../profile/profile_providers.dart';
+import '../profile/profile_repository.dart';
 import 'consent_kind.dart';
 import 'consent_repository.dart';
 import 'consent_switch_tile.dart';
@@ -13,7 +15,8 @@ final _currentChoicesProvider = FutureProvider.autoDispose<Map<ConsentKind, bool
   (ref) => ref.watch(consentRepositoryProvider).currentChoices(),
 );
 
-/// Opened from Profile: change any optional consent at any time. Each change is saved at once.
+/// Opened from Profile: make the account private, and change any optional consent at any time. Each change is saved
+/// at once.
 class PrivacyChoicesScreen extends ConsumerStatefulWidget {
   const PrivacyChoicesScreen({super.key});
 
@@ -24,6 +27,24 @@ class PrivacyChoicesScreen extends ConsumerStatefulWidget {
 class _PrivacyChoicesScreenState extends ConsumerState<PrivacyChoicesScreen> {
   /// Choices changed on this screen, shown at once while they save.
   final Map<ConsentKind, bool> _changed = {};
+
+  /// The Private account switch as last tapped, shown at once while it saves.
+  bool? _private;
+
+  Future<void> _setPrivate(String userId, bool private) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final previous = _private;
+    setState(() => _private = private);
+    try {
+      await ref.read(profileRepositoryProvider).setPrivateAccount(userId, private);
+      ref.invalidate(myProfileProvider);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _private = previous);
+      messenger.showSnackBar(SnackBar(content: Text('${l10n.choiceNotSaved} ${friendlyErrorMessage(error, l10n)}')));
+    }
+  }
 
   Future<void> _change(ConsentKind kind, bool granted) async {
     final l10n = AppLocalizations.of(context);
@@ -49,6 +70,14 @@ class _PrivacyChoicesScreenState extends ConsumerState<PrivacyChoicesScreen> {
         AsyncData(:final value) => ListView(
             padding: const EdgeInsets.symmetric(vertical: Spacing.x2),
             children: [
+              if (ref.watch(myProfileProvider).value case final me?)
+                SwitchListTile(
+                  secondary: const Icon(Icons.lock_outline),
+                  title: Text(l10n.privateAccount),
+                  subtitle: Text(l10n.privateAccountHint),
+                  value: _private ?? me.privateAccount,
+                  onChanged: (private) => _setPrivate(me.id, private),
+                ),
               for (final kind in ConsentKind.optional)
                 ConsentSwitchTile(
                   kind: kind,

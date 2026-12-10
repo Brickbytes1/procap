@@ -30,6 +30,7 @@ import '../features/groups/thread_screen.dart';
 import '../features/levels/leaderboard_screen.dart';
 import '../features/levels/levels_screen.dart';
 import '../features/network/network_screen.dart';
+import '../features/network/follow_requests_screen.dart';
 import '../features/notifications/notification_settings_screen.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/feed/explore_screen.dart';
@@ -175,7 +176,11 @@ List<RouteBase> _subRoutesFor(AppTab tab) => switch (tab) {
                 CommentsScreen(postId: state.pathParameters['postId']!, feedTag: state.uri.queryParameters['tag']),
           ),
           GoRoute(path: 'people/:userId', builder: (context, state) => PersonScreen(userId: state.pathParameters['userId']!)),
-          GoRoute(path: 'notifications', builder: (context, state) => const NotificationsScreen()),
+          GoRoute(
+            path: 'notifications',
+            builder: (context, state) => const NotificationsScreen(),
+            routes: [GoRoute(path: 'follow-requests', builder: (context, state) => const FollowRequestsScreen())],
+          ),
           GoRoute(path: 'questions/new', builder: (context, state) => const AskQuestionScreen()),
           GoRoute(path: 'questions/:questionId', builder: (context, state) => QuestionScreen(questionId: state.pathParameters['questionId']!)),
         ],
