@@ -14,3 +14,4 @@ ProCap work report
 - Tours shows a loading skeleton instead of a black page.
 - Started the business-first feed algorithm for the Home feed and Tours (listings, verified associates and your localities first).
 2026-12-10: Business-first algorithm live for Home feed and Tours (listings, verified, city, learned interests first).
+2026-12-10: People you may know now scored by mutual friends, company, city, follows and interests (tested, not live yet).
