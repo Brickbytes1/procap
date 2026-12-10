@@ -191,6 +191,8 @@
   "postedDaysAgo": "{days, plural, =1{1 दिन पहले} other{{days} दिन पहले}}",
   "errorPostingTooFast": "आप बहुत जल्दी-जल्दी पोस्ट कर रहे हैं। थोड़ा रुककर फिर से कोशिश करें।",
   "moreOptions": "और",
+  "notInterested": "दिलचस्पी नहीं",
+  "postHiddenFewerLikeThis": "छिपा दिया। ऐसी पोस्ट कम दिखेंगी।",
   "reportPost": "पोस्ट की शिकायत करें",
   "reportComment": "कमेंट की शिकायत करें",
   "reportWhy": "आप इसकी शिकायत क्यों कर रहे हैं?",

@@ -680,6 +680,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreOptions => 'More';
 
   @override
+  String get notInterested => 'Not interested';
+
+  @override
+  String get postHiddenFewerLikeThis =>
+      'Hidden. You\'ll see fewer posts like this.';
+
+  @override
   String get reportPost => 'Report post';
 
   @override

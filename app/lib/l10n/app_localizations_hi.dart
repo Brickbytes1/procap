@@ -678,6 +678,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get moreOptions => 'और';
 
   @override
+  String get notInterested => 'दिलचस्पी नहीं';
+
+  @override
+  String get postHiddenFewerLikeThis => 'छिपा दिया। ऐसी पोस्ट कम दिखेंगी।';
+
+  @override
   String get reportPost => 'पोस्ट की शिकायत करें';
 
   @override

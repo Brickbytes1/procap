@@ -120,6 +120,23 @@ class FeedController extends AsyncNotifier<FeedState> {
   /// Called after the reader commented on the post, so its count is right without reloading the feed.
   void commentAdded(String postId) => _updateEverywhere(postId, (post) => post.withCommentAdded());
 
+  /// Takes the post off this feed at once ("Not interested") and returns what puts it back where it was (Undo).
+  void Function() hidePost(String postId) {
+    final current = state.value;
+    final index = current?.posts.indexWhere((post) => post.id == postId) ?? -1;
+    if (current == null || index < 0) return () {};
+    final hidden = current.posts[index];
+    _setPosts(current, [...current.posts]..removeAt(index));
+    return () {
+      final latest = state.value;
+      if (!ref.mounted || latest == null || latest.posts.any((post) => post.id == postId)) return;
+      _setPosts(latest, [...latest.posts]..insert(index.clamp(0, latest.posts.length), hidden));
+    };
+  }
+
+  void _setPosts(FeedState from, List<Post> posts) =>
+      state = AsyncData(FeedState(posts: posts, hasMore: from.hasMore, loadMoreError: from.loadMoreError));
+
   /// Updates the post in this list and, for a tag page, in the Home feed under it, so both show the same counts.
   void _updateEverywhere(String postId, Post Function(Post post) update) {
     _updatePost(postId, update);
@@ -131,10 +148,6 @@ class FeedController extends AsyncNotifier<FeedState> {
     if (!ref.mounted) return;
     final current = state.value;
     if (current == null) return;
-    state = AsyncData(FeedState(
-      posts: [for (final post in current.posts) post.id == postId ? update(post) : post],
-      hasMore: current.hasMore,
-      loadMoreError: current.loadMoreError,
-    ));
+    _setPosts(current, [for (final post in current.posts) post.id == postId ? update(post) : post]);
   }
 }

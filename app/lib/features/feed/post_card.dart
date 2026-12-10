@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/event_logger.dart';
 import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/undo_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../moderation/report_repository.dart';
@@ -178,6 +180,19 @@ class _PostMoreButton extends ConsumerWidget {
     list == null ? ref.read(feedProvider(feedTag).notifier).postEdited(saved) : list(ref).postEdited(saved);
   }
 
+  /// Takes the post off the feed at once, with Undo; the ranking hears of it only once the Undo bar has gone.
+  void _notInterested(BuildContext context, WidgetRef ref) {
+    final undo = ref.read(feedProvider(feedTag).notifier).hidePost(post.id);
+    final events = ref.read(eventLoggerProvider);
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    messenger
+        .showSnackBar(undoSnackBar(context, AppLocalizations.of(context).postHiddenFewerLikeThis, undo))
+        .closed
+        .then((reason) {
+          if (reason != SnackBarClosedReason.action) events.log('hide', subjectType: 'post', subjectId: post.id);
+        });
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -186,8 +201,39 @@ class _PostMoreButton extends ConsumerWidget {
       tooltip: l10n.moreOptions,
       icon: const Icon(Icons.more_horiz),
       onPressed: () {
-        if (!mine) {
+        // Off a feed (a profile's posts, Saved), "Not interested" has nothing to take away: straight to Report.
+        if (!mine && list != null) {
           showReportSheet(context, ref, ReportSubject.post, post.id);
+          return;
+        }
+        if (!mine) {
+          showModalBottomSheet<void>(
+            context: context,
+            showDragHandle: true,
+            builder: (sheetContext) => SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.visibility_off_outlined),
+                    title: Text(l10n.notInterested),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      _notInterested(context, ref);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.flag_outlined),
+                    title: Text(l10n.reportPost),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      showReportSheet(context, ref, ReportSubject.post, post.id);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          );
           return;
         }
         showModalBottomSheet<void>(
@@ -347,6 +393,7 @@ class _PostActions extends ConsumerWidget {
     );
     // Instagram's share sheet: send it to people in Messages or people you follow, or share to other apps.
     Future<void> share() {
+      ref.read(eventLoggerProvider).log('share', subjectType: 'post', subjectId: post.id);
       final link = switch (ref.read(myProfileProvider).value?.shareCode) {
         final code? => profileLink(code),
         null => publicWebUrl,

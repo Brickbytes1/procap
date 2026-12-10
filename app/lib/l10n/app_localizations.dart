@@ -1208,6 +1208,18 @@ abstract class AppLocalizations {
   /// **'More'**
   String get moreOptions;
 
+  /// Menu item on someone else's feed post: show fewer posts like it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get notInterested;
+
+  /// No description provided for @postHiddenFewerLikeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. You\'ll see fewer posts like this.'**
+  String get postHiddenFewerLikeThis;
+
   /// No description provided for @reportPost.
   ///
   /// In en, this message translates to:

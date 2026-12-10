@@ -155,16 +155,18 @@ def tours(ref: str) -> None:
             source, small, cover = (Path(work) / f"{index}{suffix}" for suffix in (".mp4", "-small.mp4", ".jpg"))
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             source.write_bytes(urllib.request.urlopen(request).read())
-            subprocess.run(["swift", str(HERE / "shrink_video.swift"), str(source), str(small), str(cover)],
-                           check=True, capture_output=True)
+            shrunk = subprocess.run(["swift", str(HERE / "shrink_video.swift"), str(source), str(small), str(cover)],
+                                    check=True, capture_output=True, text=True)
+            duration_ms = int(shrunk.stdout.split()[-1])
             who = person(int(author))
             name = f"{who}/{secrets.token_hex(16)}"
             upload("tours", f"{name}.mp4", small.read_bytes(), "video/mp4")
             upload("tours", f"{name}.jpg", cover.read_bytes())
             text = caption.replace("'", "''")
             statements.append(
-                f"insert into public.tours (author_id, caption, locality, video_path, poster_path, created_at) values "
-                f"('{who}', '{text}', '{locality}', '{name}.mp4', '{name}.jpg', now() - interval '{index * 5} hours');")
+                f"insert into public.tours (author_id, caption, locality, video_path, poster_path, duration_ms, created_at) values "
+                f"('{who}', '{text}', '{locality}', '{name}.mp4', '{name}.jpg', {duration_ms}, "
+                f"now() - interval '{index * 5} hours');")
     sql("begin;\n" + "\n".join(statements) + "\ncommit;")
     print(f"{len(lines)} tours added.")
 

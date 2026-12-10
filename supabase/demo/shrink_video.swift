@@ -70,4 +70,5 @@ generator.appliesPreferredTrackTransform = true
 let frame = try generator.copyCGImage(at: .zero, actualTime: nil)
 let jpeg = NSBitmapImageRep(cgImage: frame).representation(using: .jpeg, properties: [.compressionFactor: 0.7])!
 try jpeg.write(to: URL(fileURLWithPath: arguments[3]))
-print(width, height)
+// Width, height and length in milliseconds: the length goes on the tour row, so the ranking can tell how much was watched.
+print(width, height, Int(source.duration.seconds * 1000))
