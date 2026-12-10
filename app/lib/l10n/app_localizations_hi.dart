@@ -141,6 +141,28 @@ class AppLocalizationsHi extends AppLocalizations {
   String get confirmAdult => 'मेरी उम्र 18 साल या उससे ज़्यादा है';
 
   @override
+  String get demographicsTitle => 'उम्र और लिंग (अपनी मर्ज़ी से)';
+
+  @override
+  String get demographicsReason =>
+      'जब तक ProCap आपकी पसंद नहीं सीख लेता, इससे हम आपको वो पोस्ट दिखाते हैं जो आपके जैसे लोगों को पसंद आती हैं। इसे सिर्फ़ आप देख सकते हैं।';
+
+  @override
+  String get ageRangeLabel => 'उम्र';
+
+  @override
+  String get genderLabel => 'लिंग';
+
+  @override
+  String get genderWoman => 'महिला';
+
+  @override
+  String get genderMan => 'पुरुष';
+
+  @override
+  String get genderOther => 'अन्य';
+
+  @override
   String get photoNotSupported =>
       'यह फ़ोटो नहीं चल सकती। कोई दूसरी फ़ोटो चुनें।';
 

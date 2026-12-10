@@ -142,6 +142,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmAdult => 'I am 18 years or older';
 
   @override
+  String get demographicsTitle => 'Age and gender (optional)';
+
+  @override
+  String get demographicsReason =>
+      'Helps us show you posts that people like you enjoy, until ProCap learns what you like. Only you can see this.';
+
+  @override
+  String get ageRangeLabel => 'Age';
+
+  @override
+  String get genderLabel => 'Gender';
+
+  @override
+  String get genderWoman => 'Woman';
+
+  @override
+  String get genderMan => 'Man';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
   String get photoNotSupported =>
       'This photo type is not supported. Please choose another photo.';
 

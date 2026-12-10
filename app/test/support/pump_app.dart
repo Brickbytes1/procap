@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:procap/features/profile/demographics_repository.dart';
 import 'package:procap/features/profile/settings_screen.dart';
 import 'package:procap/core/event_logger.dart';
 import 'package:procap/core/file_sharer.dart';
@@ -37,6 +38,7 @@ import 'package:procap/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
+import 'fake_demographics_repository.dart';
 import 'fake_auth_service.dart';
 import 'fake_bytes_repository.dart';
 import 'fake_stories_repository.dart';
@@ -159,6 +161,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
   FakeLevelsRepository? levels,
   FakeSearchRepository? search,
   FakeToursRepository? tours,
+  FakeDemographicsRepository? demographics,
 }) async {
   // Report post visibility every frame instead of on a timer the test would have to wait for.
   VisibilityDetectorController.instance.updateInterval = Duration.zero;
@@ -198,6 +201,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
         nearbyRepositoryProvider.overrideWithValue(nearby ?? FakeNearbyRepository()),
         levelsRepositoryProvider.overrideWithValue(levels ?? FakeLevelsRepository()),
         searchRepositoryProvider.overrideWithValue(search ?? FakeSearchRepository()),
+        demographicsRepositoryProvider.overrideWithValue(demographics ?? FakeDemographicsRepository()),
         toursRepositoryProvider.overrideWithValue(tours ?? FakeToursRepository()),
         // Native views cannot run in widget tests.
         tourVideoProvider.overrideWithValue((url) => Semantics(container: true, label: 'video $url', child: const SizedBox.expand())),

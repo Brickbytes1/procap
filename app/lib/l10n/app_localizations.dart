@@ -87,8 +87,8 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[
         delegate,
         GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -342,6 +342,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I am 18 years or older'**
   String get confirmAdult;
+
+  /// No description provided for @demographicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age and gender (optional)'**
+  String get demographicsTitle;
+
+  /// No description provided for @demographicsReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us show you posts that people like you enjoy, until ProCap learns what you like. Only you can see this.'**
+  String get demographicsReason;
+
+  /// No description provided for @ageRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageRangeLabel;
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get genderLabel;
+
+  /// No description provided for @genderWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get genderWoman;
+
+  /// No description provided for @genderMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get genderMan;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
 
   /// No description provided for @photoNotSupported.
   ///
