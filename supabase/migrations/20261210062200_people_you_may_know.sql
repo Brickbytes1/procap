@@ -60,7 +60,8 @@ as $$
   ),
   scored as (
     select p.id, p.created_at,
-      coalesce(least(5, 2 * ln(1 + m.n)), 0)
+      -- least() skips nulls, so no mutuals must be 0 before it, or it would score the maximum.
+      least(5, 2 * ln(1 + coalesce(m.n, 0)))
       + case when me.company is not null and lower(p.company_name) = me.company then 3 else 0 end
       + case when p.city = me.city then 1 else 0 end
       + case when p.verified then 1 else 0 end
