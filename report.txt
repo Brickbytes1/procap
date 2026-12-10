@@ -18,3 +18,4 @@ ProCap work report
 2026-12-10: Interest-first algorithm live for Home feed and Tours (tags, fading interests, watch time, shares, Not interested, exploration); people you may know live.
 2026-12-10: People like you also liked (step 2) live: similar people lift each other's recent picks in Home feed and Tours.
 2026-12-10: Wrote the list of algorithms, insights, analytics and user data we can build, for the boss.
+2026-12-10: Private accounts (Instagram style) and follow notifications: lock on private profiles, follow requests with Accept/Delete, Private account switch; tested (33 database, 440 app), live on the demo and the web app.
