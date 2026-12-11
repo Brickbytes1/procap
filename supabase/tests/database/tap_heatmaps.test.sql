@@ -1,9 +1,9 @@
 -- Tap heatmaps: only people who allow a personalised feed under the notice that mentions taps send them, nobody reads raw taps back, bad taps and floods
--- are refused, the hourly roll-up counts each tap once into its grid cell and forgets days older than 30, and only
--- admins read the heatmap.
+-- are refused, the hourly roll-up counts each tap once into its grid cell and deletes nothing, the heatmap shows the
+-- last 30 days, and only admins read it.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(19);
 
 insert into auth.users (id, phone, aud, role)
 select ('fa000000-0000-0000-0000-00000000000' || n)::uuid, '947700000' || n, 'authenticated', 'authenticated'
@@ -47,13 +47,14 @@ insert into public.tap_heatmap (screen, day, cell_x, cell_y, taps)
 values ('/home', (now() at time zone 'utc')::date - 31, 5, 5, 9), ('/home', (now() at time zone 'utc')::date - 30, 5, 5, 4);
 select private.roll_up_screen_taps();
 
-select is((select count(*)::integer from public.screen_taps), 1, 'the roll-up keeps the newest 10 minutes of taps for the rate limit');
+select is((select count(*)::integer from public.screen_taps where rolled_up_at is null), 1, 'the newest 10 minutes of taps wait for the next roll-up');
+select is((select count(*)::integer from public.screen_taps), 3, 'counted taps are kept, only marked');
 select is((select taps from public.tap_heatmap where screen = '/home' and day = (now() at time zone 'utc')::date and cell_x = 0 and cell_y = 0),
   1, 'a tap is counted in its grid cell');
 select is((select cell_x || ',' || cell_y from public.tap_heatmap where screen = '/home/people/:userId'), '19,39',
   'a tap on the far edge lands in the last cell');
-select is((select count(*)::integer from public.tap_heatmap where day < (now() at time zone 'utc')::date - 30), 0,
-  'heatmap days older than 30 are forgotten');
+select is((select count(*)::integer from public.tap_heatmap where day < (now() at time zone 'utc')::date - 30), 1,
+  'heatmap days older than 30 are kept');
 select is((select taps from public.tap_heatmap where day = (now() at time zone 'utc')::date - 30), 4, 'the 30th day back is kept');
 
 update public.screen_taps set created_at = now() - interval '1 hour';

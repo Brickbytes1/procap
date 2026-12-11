@@ -84,16 +84,17 @@ cross join (values ('like', 'ed000000-0000-0000-0000-000000000001'), ('view', 'e
 insert into public.post_embeddings (post_id, embedding, created_at)
 values ('ed000000-0000-0000-0000-000000000005', pg_temp.direction(9), now() - interval '61 days');
 select private.refresh_person_vectors();
--- The nightly forgetting job, run as pg_cron would.
-do $$ begin execute (select command from cron.job where jobname = 'forget-old-content-vectors'); end $$;
 
 select is((select round((-(embedding operator(extensions.<#>) pg_temp.direction(1)))::numeric, 4) from public.person_vectors
            where user_id = 'ec000000-0000-0000-0000-000000000001'),
   round(3 / sqrt(10)::numeric, 4), 'a person''s vector leans 3 to 1 toward the post they liked over the one they only viewed');
 select is((select count(*)::integer from public.person_vectors where user_id = 'ec000000-0000-0000-0000-000000000011'), 0,
   'someone without the personalised-feed consent gets no vector');
-select is((select count(*)::integer from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000005'), 0,
-  'content vectors over 60 days old are forgotten');
+select is((select count(*)::integer from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000005')
+           + (select count(*)::integer from cron.job where jobname = 'forget-old-content-vectors'), 1,
+  'content vectors over 60 days old are kept: no job forgets them');
+-- Out of the way of the ranking checks below, which expect only recent posts to have vectors.
+delete from public.post_embeddings where post_id = 'ed000000-0000-0000-0000-000000000005';
 delete from public.consents where user_id = 'ec000000-0000-0000-0000-000000000002';
 select private.refresh_person_vectors();
 select is((select count(*)::integer from public.person_vectors where user_id = 'ec000000-0000-0000-0000-000000000002'), 0,

@@ -23,3 +23,5 @@ Step 6 of the feed plan. The ranking matches people and posts by tags (author, l
 - `refresh_person_vectors()` rewrites every vector nightly (about 1.5 GB at 10 lakh people). At scale, rebuild only people with new activity and delete only those who left.
 - A text the model always fails on is tried again each minute until it is 3 days old.
 - `ranked_feed()` and `ranked_tours()` are copied whole into each migration that changes them; a third shared signal should become its own function both join.
+
+**Update 2026-12-11 (keep all data):** content vectors are kept past 60 days. Nothing is deleted on a timer; see migration `keep_all_data`.

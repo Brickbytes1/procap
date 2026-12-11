@@ -23,3 +23,5 @@ Step 4 of the feed plan. A new person has no likes or views yet, so "people like
 - At about 1 lakh users, move archiving to a worker that streams whole months, and consider Cloudflare R2 (cheaper per GB).
 - Detaching briefly locks `events`; at scale switch to `detach partition concurrently` from a worker.
 - `refresh_similar_people` and `refresh_group_picks` each read recent events nightly; at scale both should read one daily roll-up.
+
+**Update 2026-12-11 (keep all data):** events are no longer archived or dropped after 90 days; the `archive-events` job is unscheduled (its functions stay, for when the owner chooses to archive). Nothing is deleted on a timer; see migration `keep_all_data`.

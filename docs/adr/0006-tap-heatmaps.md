@@ -21,3 +21,5 @@ Step 5 of the feed plan. Many associates are not very literate, and the plans as
 - A dialog or sheet opened without the router is recorded under the screen beneath it. Give them routes if their heatmaps are wanted.
 - `tap_heatmap` is at most about 60 screens × 30 days × 800 cells; `tap_heatmap_screens()` adds it up live, which is fine for one admin page. Precompute it if the page gets slow.
 - The rate-limit trigger counts once per tap. If inserts into `screen_taps` get heavy, give `private.enforce_rate_limit()` a statement-level form that counts once per batch.
+
+**Update 2026-12-11 (keep all data):** counted taps are marked (`rolled_up_at`) instead of deleted, and heatmap days are kept; the admin page still reads the last 30 days. Nothing is deleted on a timer; see migration `keep_all_data`.

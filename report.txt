@@ -42,3 +42,4 @@ ProCap work report
 2026-12-11: Everything unlocked for every level (stories, groups, teams, boosts); only selling courses stays at Platinum. Profile photo ring takes the level's colour.
 2026-12-11: Level-coloured rings on photos in the feed, the chat list and the chat header; levels fetched one call per screenful.
 2026-12-11: Level rings on stories, story viewers and search; Levels shows the latest 5 points with See all opening the full list.
+2026-12-11: Stopped every timed deletion (events archive, taps, vectors, expired stories, unposted photos, limit logs); user-requested deletions stay.
