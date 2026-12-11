@@ -3,7 +3,7 @@
 -- nobody writes links or others' settings directly.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(30);
 
 insert into auth.users (id, phone, aud, role)
 select ('7e000000-0000-0000-0000-00000000000' || n)::uuid, '946600000' || n, 'authenticated', 'authenticated'
@@ -53,7 +53,8 @@ select is((select count(*)::integer from public.my_team_invites()), 1, 'the invi
 select is((select kind from public.notifications where user_id = '7e000000-0000-0000-0000-000000000002'), 'team_invite',
   '... and is told about it');
 select pg_temp.as_person(4);
-select is((select count(*)::integer from public.team_links), 0, 'a waiting invite shows to nobody else, even followers');
+select is((select count(*)::integer from public.team_links where member_id = '7e000000-0000-0000-0000-000000000002'), 0,
+  'a waiting invite shows to nobody else, even followers');
 select pg_temp.as_person(3);
 select throws_ok($$select public.accept_team_invite('7e000000-0000-0000-0000-000000000001')$$, 'invite_not_found',
   'nobody accepts an invite meant for someone else');
@@ -128,6 +129,16 @@ select pg_temp.as_person(3);
 delete from public.team_links where member_id = '7e000000-0000-0000-0000-000000000003';
 select pg_temp.as_person(2);
 select is(pg_temp.members_of(2), '', 'a member leaves a team');
+
+-- Taking invites back does not reset the daily limit (it would let a script notify everyone).
+set local role authenticated;
+select pg_temp.as_person(2);
+select throws_ok($t$do $$ begin
+    for n in 1..51 loop
+      perform public.invite_to_team('7e000000-0000-0000-0000-000000000005');
+      delete from public.team_links where leader_id = auth.uid() and member_id = '7e000000-0000-0000-0000-000000000005';
+    end loop;
+  end $$$t$, 'rate_limited', 'inviting and taking back still counts toward 50 invites a day');
 
 select * from finish();
 rollback;

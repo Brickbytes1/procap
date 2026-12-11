@@ -27,3 +27,4 @@ ProCap work report
 - Step 6 done: similar content with vectors. Posts and tours get meaning vectors from Supabase's free built-in model, each person gets a nightly vector from what they engaged with, and half the people (the A/B 'vectors' group) now see posts close to their taste lifted; the Experiments page will show if it helps.
 - Step 7 done: Hindi-aware vectors. Post and tour text (Hindi, English and Hinglish) now gets vectors from OpenAI's small embedding model (about ₹50 a month at launch); it starts working once the OPENAI_API_KEY secret is added.
 - 2026-12-10: Team tree on the profile: who you are under and who is under you, with who sees it (only me, followers, everyone); invites need Silver, joining needs Bronze.
+- 2026-12-11: Security review of the team tree: fixed a way round the 50 invites a day limit (invite, take back, repeat) that could notify everyone; invites are now counted in a private log.
