@@ -6,11 +6,13 @@ import 'package:intl/intl.dart';
 import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../auth/auth_service.dart';
 import '../levels/level_lock.dart';
 import '../profile/city.dart';
 import '../profile/profile_providers.dart';
 import 'boosts_repository.dart';
 import 'my_boosts_screen.dart';
+import 'post.dart';
 
 const boostDayChoices = [3, 7, 14];
 const boostBudgetChoices = [10000, 50000, 100000];
@@ -38,6 +40,28 @@ Future<void> boostOwnPost(BuildContext context, WidgetRef ref, String postId) as
       action: SnackBarAction(label: l10n.myBoosts, onPressed: () => context.push('/profile/boosts')),
       persist: false,
     ));
+}
+
+/// "Boost post" right under the person's own post, as Instagram has it, so nobody hunts for it in a menu. Nothing
+/// for someone else's post, a company post (boosted from the web dashboard) or a post already shown as an ad.
+class BoostPostButton extends ConsumerWidget {
+  const BoostPostButton({super.key, required this.post});
+
+  final Post post;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mine = post.authorId == ref.watch(authServiceProvider).currentUserId;
+    if (!mine || post.companyId != null || post.boostId != null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: Spacing.x2),
+      child: FilledButton.tonalIcon(
+        onPressed: () => boostOwnPost(context, ref, post.id),
+        icon: const Icon(Icons.campaign_outlined),
+        label: Text(AppLocalizations.of(context).boostPost),
+      ),
+    );
+  }
 }
 
 class _BoostPostSheet extends ConsumerStatefulWidget {

@@ -15,7 +15,7 @@ void main() {
   const silver = MyLevel(points: 700, level: 3, levelMin: 600, nextMin: 1500, streakDays: 0, longestDays: 0);
   const gold = MyLevel(points: 1600, level: 4, levelMin: 1500, nextMin: 4000, streakDays: 0, longestDays: 0);
 
-  Future<FakeBoostsRepository> openOwnPostMenu(WidgetTester tester, MyLevel level) async {
+  Future<FakeBoostsRepository> tapBoostOnOwnPost(WidgetTester tester, MyLevel level) async {
     usePhoneScreen(tester);
     final boosts = FakeBoostsRepository();
     await pumpProCapApp(
@@ -26,16 +26,14 @@ void main() {
     );
     await tester.tap(find.descendant(
       of: find.ancestor(of: find.textContaining('Plots near'), matching: find.byType(PostCard)),
-      matching: find.byTooltip('More'),
+      matching: find.text('Boost post'),
     ));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Boost post'));
     await tester.pumpAndSettle();
     return boosts;
   }
 
   testWidgets('below Gold, Boost post says what unlocks it and sends nothing', (tester) async {
-    final boosts = await openOwnPostMenu(tester, silver);
+    final boosts = await tapBoostOnOwnPost(tester, silver);
 
     expect(find.text('Reach Gold to unlock this'), findsOneWidget);
     expect(find.text('Send for review'), findsNothing);
@@ -43,7 +41,7 @@ void main() {
   });
 
   testWidgets('a Gold member boosts their post: choices, one button, sent for review', (tester) async {
-    final boosts = await openOwnPostMenu(tester, gold);
+    final boosts = await tapBoostOnOwnPost(tester, gold);
 
     expect(find.text('About 5,000 views'), findsOneWidget, reason: '₹500 is picked first');
     await tester.tap(find.text('All cities'));
@@ -61,13 +59,31 @@ void main() {
   });
 
   testWidgets('My city is the default audience', (tester) async {
-    final boosts = await openOwnPostMenu(tester, gold);
+    final boosts = await tapBoostOnOwnPost(tester, gold);
     await tester.tap(find.text('Send for review'));
     await tester.pumpAndSettle();
 
     final sent = boosts.sent.single;
     expect(sent.cities, ['jaipur']);
     expect((sent.days, sent.budgetPaise), (7, 50000));
+  });
+
+  testWidgets('Boost post sits under your own posts only', (tester) async {
+    usePhoneScreen(tester);
+    await pumpProCapApp(
+      tester,
+      feeds: FakeFeedRepository(posts: [
+        samplePost(id: 'mine', authorId: me, minutesAgo: 5, body: 'Plots near Ajmer Road'),
+        samplePost(id: 'theirs', minutesAgo: 10, body: 'Flats in Mansarovar'),
+      ]),
+    );
+    Finder boostOn(String text) => find.descendant(
+          of: find.ancestor(of: find.textContaining(text), matching: find.byType(PostCard)),
+          matching: find.text('Boost post'),
+        );
+
+    expect(boostOn('Plots near'), findsOneWidget);
+    expect(boostOn('Flats in'), findsNothing);
   });
 
   testWidgets("a person's boosted post says Sponsored and has no I'm interested", (tester) async {

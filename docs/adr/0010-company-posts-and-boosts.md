@@ -39,6 +39,8 @@ The PRD's rank table unlocks "Boost own posts" at Gold (level 4). A personal boo
 - **No leads.** "I'm interested" is for a company to contact someone; `set_boost_interest()` refuses a personal
   boost and the app hides the button.
 - **Skipped while the owner's account is private,** because readers who do not follow them could not open the post.
+- **A Boost post button under the person's own posts** (feed, photo viewer, Thoughts), as Instagram has it, not in
+  a menu; below Gold it opens the lock sheet.
 - **Simple choices in the app:** my city or every city, 3, 7 or 14 days, and Rs 100, 500 or 1,000. Rank and
   interest targeting stay on the company dashboard. My boosts (Settings) shows status, views, people, taps and spend,
   with Stop and Undo.

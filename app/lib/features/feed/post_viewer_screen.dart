@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'boost_post_sheet.dart';
 import 'feed_repository.dart';
 import 'photo_feed_controller.dart';
 import 'post.dart';
@@ -145,6 +146,7 @@ class _PostPage extends ConsumerWidget {
                               style: theme.textTheme.bodyMedium,
                             ),
                           ],
+                          BoostPostButton(post: post),
                         ],
                       ),
                     ),

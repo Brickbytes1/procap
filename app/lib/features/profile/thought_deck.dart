@@ -7,6 +7,7 @@ import '../../core/paged_list.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/load_more_footer.dart';
 import '../../l10n/app_localizations.dart';
+import '../feed/boost_post_sheet.dart';
 import '../feed/post.dart';
 
 /// How far a card must be pulled down (or up) to show the next older (or newer) thought.
@@ -325,6 +326,7 @@ class _ThoughtCard extends StatelessWidget {
                 const SizedBox(height: Spacing.x2),
                 Text(rest, style: TextStyle(fontSize: 16.5, height: 1.5, color: colors.onTileMuted)),
               ],
+              if (onEdit != null) BoostPostButton(post: post),
             ],
           ),
         ),

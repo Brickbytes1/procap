@@ -91,6 +91,7 @@ class PostCard extends StatelessWidget {
               ],
               _PostActions(post: post, feedTag: feedTag, list: list),
               if (post.boostId != null && post.companyId != null) _InterestButton(post: post),
+              BoostPostButton(post: post),
             ],
           ),
         ),
@@ -311,28 +312,13 @@ class _PostMoreButton extends ConsumerWidget {
           context: context,
           showDragHandle: true,
           builder: (sheetContext) => SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.edit_outlined),
-                  title: Text(l10n.editPost),
-                  onTap: () {
-                    Navigator.of(sheetContext).pop();
-                    _edit(context, ref);
-                  },
-                ),
-                // A company post is boosted from the company's dashboard on the web.
-                if (post.companyId == null)
-                  ListTile(
-                    leading: const Icon(Icons.campaign_outlined),
-                    title: Text(l10n.boostPost),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      boostOwnPost(context, ref, post.id);
-                    },
-                  ),
-              ],
+            child: ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l10n.editPost),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                _edit(context, ref);
+              },
             ),
           ),
         );
