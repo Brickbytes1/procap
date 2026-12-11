@@ -9,7 +9,6 @@ import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../profile/profile_photo.dart';
-import '../levels/level_lock.dart';
 import '../profile/profile_providers.dart';
 import 'stories_repository.dart';
 import 'story_editor_screen.dart';
@@ -86,7 +85,6 @@ class StoriesRow extends ConsumerWidget {
 Future<void> addToStory(BuildContext context, WidgetRef ref) async {
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  if (!await checkLevel(context, ref) || !context.mounted) return;
   try {
     final photo = await pickPhoto(context, maxDimension: 1600);
     if (photo == null || !context.mounted) return;

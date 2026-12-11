@@ -74,7 +74,7 @@ class MyBoost {
 
 final boostsRepositoryProvider = Provider<BoostsRepository>((ref) => BoostsRepository(Supabase.instance.client));
 
-/// A Gold member's boosts of their own posts. The database decides who may boost (level 4, own post) and who sees
+/// A person's boosts of their own posts. The database decides who may boost (their own post) and who sees
 /// what (row-level security); a moderator approves each boost before it runs.
 class BoostsRepository {
   BoostsRepository(this._client);

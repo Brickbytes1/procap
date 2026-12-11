@@ -8,7 +8,6 @@ import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
-import '../levels/level_lock.dart';
 import '../profile/city.dart';
 import '../profile/profile_providers.dart';
 import 'boost_choice.dart';
@@ -22,10 +21,9 @@ const boostBudgetChoices = [10000, 50000, 100000];
 /// What one view costs, as the database sets it for a new boost; the screen shows the views a budget buys.
 const boostViewPricePaise = 10;
 
-/// "Boost post" under the person's own post: below Gold, the lock sheet says what unlocks it; at Gold, the Boost
-/// screen. The boost runs once a moderator approves it.
+/// "Boost post" under the person's own post opens the Boost screen, at any level. The boost runs once a moderator
+/// approves it.
 Future<void> boostOwnPost(BuildContext context, WidgetRef ref, Post post) async {
-  if (!await checkLevel(context, ref, needed: boostOwnPostsLevel) || !context.mounted) return;
   final sent = await Navigator.of(context, rootNavigator: true)
       .push<bool>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => _BoostPostScreen(post: post)));
   if (sent != true || !context.mounted) return;

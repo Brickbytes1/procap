@@ -33,12 +33,11 @@ void main() {
     return boosts;
   }
 
-  testWidgets('below Gold, Boost post says what unlocks it and sends nothing', (tester) async {
-    final boosts = await tapBoostOnOwnPost(tester, silver);
+  testWidgets('below Gold, Boost post opens the Boost screen too: every level may boost', (tester) async {
+    await tapBoostOnOwnPost(tester, silver);
 
-    expect(find.text('Reach Gold to unlock this'), findsOneWidget);
-    expect(find.text('Send for review'), findsNothing);
-    expect(boosts.sent, isEmpty);
+    expect(find.textContaining('to unlock'), findsNothing);
+    expect(find.text('Send for review'), findsOneWidget);
   });
 
   testWidgets('a Gold member boosts their post: choices, one button, sent for review', (tester) async {

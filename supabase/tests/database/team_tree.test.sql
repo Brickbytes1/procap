@@ -1,4 +1,4 @@
--- Team tree: inviting needs Silver and joining needs Bronze; only the invited person accepts; one leader each; no
+-- Team tree: anyone invites and joins, at any level; only the invited person accepts; one leader each; no
 -- loops; who sees a link follows both people's choices (only me, followers, everyone); either side ends a link;
 -- nobody writes links or others' settings directly.
 begin;
@@ -38,8 +38,9 @@ set local role authenticated;
 
 -- Inviting.
 select pg_temp.as_person(6);
-select throws_ok($$select public.invite_to_team('7e000000-0000-0000-0000-000000000003')$$, 'silver_needed',
-  'below Silver nobody can add people to a team');
+select lives_ok($$select public.invite_to_team('7e000000-0000-0000-0000-000000000003')$$,
+  'at level 1 anyone adds people to a team');
+delete from public.team_links where leader_id = '7e000000-0000-0000-0000-000000000006';
 select throws_ok($$insert into public.team_links (leader_id, member_id) values
   ('7e000000-0000-0000-0000-000000000006', '7e000000-0000-0000-0000-000000000003')$$, '42501', null,
   'nobody writes links directly, so nobody claims someone without asking');
@@ -71,8 +72,9 @@ select public.invite_to_team('7e000000-0000-0000-0000-000000000006');
 select pg_temp.as_person(3);
 select public.accept_team_invite('7e000000-0000-0000-0000-000000000002');
 select pg_temp.as_person(6);
-select throws_ok($$select public.accept_team_invite('7e000000-0000-0000-0000-000000000002')$$, 'level_too_low',
-  'below Bronze nobody joins a team');
+select lives_ok($$select public.accept_team_invite('7e000000-0000-0000-0000-000000000002')$$,
+  'at level 1 anyone joins a team');
+delete from public.team_links where member_id = '7e000000-0000-0000-0000-000000000006';
 select throws_ok($$update public.team_links set accepted_at = now()$$, '42501', null, '... nor accepts by writing the link');
 
 -- No loops: the top leader cannot join a team under their own member.

@@ -114,6 +114,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               children: [
                 ProfileView(
                   profile: me,
+                  level: ref.watch(myLevelProvider).value?.level,
                   follows: ref.watch(followCountsProvider(me.id)).value,
                   figures: ref.watch(myProfileFiguresProvider).value,
                   ring: (label: l10n.profileAddStory, onTap: () => addToStory(context, ref)),

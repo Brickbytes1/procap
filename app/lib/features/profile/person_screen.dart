@@ -8,6 +8,7 @@ import '../../core/widgets/button_spinner.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../chat/chat_repository.dart';
+import '../levels/levels_repository.dart';
 import '../network/connect_button.dart';
 import '../network/network_providers.dart';
 import '../network/team_section.dart';
@@ -52,7 +53,12 @@ class PersonScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(Spacing.x4, Spacing.x2, Spacing.x4, 0),
                 sliver: SliverList.list(
                   children: [
-                    ProfileView(profile: profile, follows: ref.watch(followCountsProvider(userId)).value, listsOpen: !locked),
+                    ProfileView(
+                      profile: profile,
+                      level: ref.watch(personLevelProvider(userId)).value,
+                      follows: ref.watch(followCountsProvider(userId)).value,
+                      listsOpen: !locked,
+                    ),
                     if (!isMe) ...[
                       const SizedBox(height: Spacing.x4),
                       Align(

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:procap/core/home_shell.dart';
 import 'package:procap/features/feed/post_viewer_screen.dart';
+import 'package:procap/features/levels/level_path.dart';
 import 'package:procap/features/profile/city.dart';
 import 'package:procap/features/profile/profile.dart';
 import 'package:procap/features/stories/story_editor_screen.dart';
@@ -87,6 +88,23 @@ void main() {
     expect(find.byTooltip('Edit'), findsNothing);
     expect(find.text('Boost post'), findsNothing);
     expect(find.text('Create new'), findsNothing);
+  });
+
+  testWidgets('the photo on someone\'s card is outlined in their level\'s colour, and says the level', (tester) async {
+    const ravi = 'b0000000-0000-0000-0000-000000000002';
+    usePhoneScreen(tester);
+    final levels = FakeLevelsRepository()..personLevels[ravi] = 4;
+    await pumpProCapApp(
+      tester,
+      levels: levels,
+      profiles: FakeProfileRepository(profileExists: true)..profiles[ravi] = const Profile(id: ravi, fullName: 'Ravi Meena', city: City.jaipur),
+    );
+    GoRouter.of(tester.element(find.byType(ProcapDock))).go('/home/people/$ravi');
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsLabel(RegExp('^Gold')), findsOneWidget);
+    final rings = tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).map((box) => box.decoration).whereType<ShapeDecoration>();
+    expect(rings.map((ring) => ring.shape).whereType<CircleBorder>().map((circle) => circle.side.color), contains(levelColors[3]));
   });
 
   testWidgets('the round photo on the card adds to your story, not a byte', (tester) async {

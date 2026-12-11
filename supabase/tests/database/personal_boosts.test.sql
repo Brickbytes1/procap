@@ -1,4 +1,4 @@
--- Personal boosts: a Gold member (level 4) boosts their own post; nobody below Gold, nobody another person's or a
+-- Personal boosts: anyone boosts their own post, at any level (since 2026-12-11); nobody another person's or a
 -- company's post. Only the owner sees and stops it, nobody approves their own, it runs only after approval, it is
 -- skipped while the owner's account is private, and it takes no leads.
 begin;
@@ -34,9 +34,9 @@ grant select on today to authenticated;
 
 select set_config('request.jwt.claims', '{"sub": "b0058000-0000-0000-0000-000000000002", "role": "authenticated"}', true);
 set local role authenticated;
-select throws_ok($t$insert into public.boosts (post_id, starts_on, ends_on, budget_paise)
+select lives_ok($t$insert into public.boosts (post_id, starts_on, ends_on, budget_paise)
     select 'b0058200-0000-0000-0000-000000000002', day, day + 6, 50000 from today$t$,
-  '42501', null, 'below Gold, nobody boosts their own post');
+  'below Gold, anyone boosts their own post');
 
 select set_config('request.jwt.claims', '{"sub": "b0058000-0000-0000-0000-000000000001", "role": "authenticated"}', true);
 select lives_ok($t$insert into public.boosts (post_id, cities, starts_on, ends_on, budget_paise)

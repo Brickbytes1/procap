@@ -12,6 +12,9 @@ class FakeLevelsRepository implements LevelsRepository {
         earned = badges ?? [];
 
   MyLevel level;
+
+  /// Other people's levels; anyone not here is at level 1.
+  final Map<String, int> personLevels = {};
   final List<PointEvent> events;
   Object? error;
 
@@ -51,4 +54,7 @@ class FakeLevelsRepository implements LevelsRepository {
     if (error case final error?) throw error;
     return allTime ? this.allTime : thisWeek;
   }
+
+  @override
+  Future<int?> personLevel(String personId) async => personLevels[personId] ?? 1;
 }

@@ -3310,38 +3310,8 @@ abstract class AppLocalizations {
   /// No description provided for @levelUnlocks.
   ///
   /// In en, this message translates to:
-  /// **'{level, select, 1{Feed, chat and games} 2{Stories and community groups} 3{Create a team, hashtag challenges} 4{Boost your posts, group contests} 5{Sell your own courses} 6{A star on the city leaderboard} other{}}'**
+  /// **'{level, select, 1{Everything in ProCap is open} 2{Your photo gets a Bronze ring} 3{Your photo gets a Silver ring} 4{Your photo gets a Gold ring} 5{You can sell your own courses} 6{A Diamond ring and a star on the city leaderboard} other{}}'**
   String levelUnlocks(String level);
-
-  /// No description provided for @nowOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Now open: {features}'**
-  String nowOpen(String features);
-
-  /// No description provided for @levelLockTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach {name} to unlock this'**
-  String levelLockTitle(String name);
-
-  /// No description provided for @levelLockBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Stories and community groups open at Bronze. Post and play to earn points.'**
-  String get levelLockBody;
-
-  /// No description provided for @seeHowToEarn.
-  ///
-  /// In en, this message translates to:
-  /// **'How to earn points'**
-  String get seeHowToEarn;
-
-  /// No description provided for @errorLevelTooLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach Bronze to do this. Post and play to earn points.'**
-  String get errorLevelTooLow;
 
   /// No description provided for @earnByTeam.
   ///
@@ -3576,12 +3546,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In your team'**
   String get teamInYourTeam;
-
-  /// No description provided for @errorSilverNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach Silver to build a team. Post and play to earn points.'**
-  String get errorSilverNeeded;
 
   /// No description provided for @errorTeamLoop.
   ///

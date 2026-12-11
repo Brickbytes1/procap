@@ -1991,37 +1991,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String levelUnlocks(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
-      '1': 'Feed, chat and games',
-      '2': 'Stories and community groups',
-      '3': 'Create a team, hashtag challenges',
-      '4': 'Boost your posts, group contests',
-      '5': 'Sell your own courses',
-      '6': 'A star on the city leaderboard',
+      '1': 'Everything in ProCap is open',
+      '2': 'Your photo gets a Bronze ring',
+      '3': 'Your photo gets a Silver ring',
+      '4': 'Your photo gets a Gold ring',
+      '5': 'You can sell your own courses',
+      '6': 'A Diamond ring and a star on the city leaderboard',
       'other': '',
     });
     return '$_temp0';
   }
-
-  @override
-  String nowOpen(String features) {
-    return 'Now open: $features';
-  }
-
-  @override
-  String levelLockTitle(String name) {
-    return 'Reach $name to unlock this';
-  }
-
-  @override
-  String get levelLockBody =>
-      'Stories and community groups open at Bronze. Post and play to earn points.';
-
-  @override
-  String get seeHowToEarn => 'How to earn points';
-
-  @override
-  String get errorLevelTooLow =>
-      'Reach Bronze to do this. Post and play to earn points.';
 
   @override
   String get earnByTeam =>
@@ -2155,10 +2134,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamInYourTeam => 'In your team';
-
-  @override
-  String get errorSilverNeeded =>
-      'Reach Silver to build a team. Post and play to earn points.';
 
   @override
   String get errorTeamLoop => 'You can\'t join a team that is under you.';

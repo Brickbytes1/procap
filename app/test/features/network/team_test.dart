@@ -4,7 +4,6 @@ import 'package:procap/features/network/team_repository.dart';
 import 'package:procap/features/network/team_section.dart';
 import 'package:procap/features/profile/city.dart';
 import 'package:procap/features/profile/profile.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../support/fake_auth_service.dart';
 import '../../support/fake_feed_repository.dart';
@@ -153,14 +152,5 @@ void main() {
     await tester.tap(find.text('Invite sent'));
     await tester.pumpAndSettle();
     expect(team.links, isEmpty);
-  });
-
-  testWidgets('below Silver, Add to team says how to get there', (tester) async {
-    final team = FakeTeamRepository()..inviteError = const PostgrestException(message: 'silver_needed');
-    await openRavi(tester, team);
-
-    await tester.tap(find.text('Add to team'));
-    await tester.pumpAndSettle();
-    expect(find.text('Reach Silver to build a team. Post and play to earn points.'), findsOneWidget);
   });
 }

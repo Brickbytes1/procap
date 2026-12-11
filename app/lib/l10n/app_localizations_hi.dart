@@ -1964,37 +1964,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String levelUnlocks(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
-      '1': 'फ़ीड, चैट और गेम',
-      '2': 'स्टोरी और कम्युनिटी ग्रुप',
-      '3': 'टीम बनाएँ, हैशटैग चैलेंज',
-      '4': 'अपनी पोस्ट बूस्ट करें, ग्रुप मुकाबले',
-      '5': 'अपने कोर्स बेचें',
-      '6': 'शहर की लीडरबोर्ड पर स्टार',
+      '1': 'ProCap में सब कुछ खुला है',
+      '2': 'आपकी फ़ोटो पर ब्रॉन्ज़ घेरा',
+      '3': 'आपकी फ़ोटो पर सिल्वर घेरा',
+      '4': 'आपकी फ़ोटो पर गोल्ड घेरा',
+      '5': 'आप अपने कोर्स बेच सकते हैं',
+      '6': 'डायमंड घेरा और शहर की लीडरबोर्ड पर स्टार',
       'other': '',
     });
     return '$_temp0';
   }
-
-  @override
-  String nowOpen(String features) {
-    return 'अब खुला: $features';
-  }
-
-  @override
-  String levelLockTitle(String name) {
-    return 'इसे खोलने के लिए $name तक पहुँचें';
-  }
-
-  @override
-  String get levelLockBody =>
-      'स्टोरी और कम्युनिटी ग्रुप ब्रॉन्ज़ पर खुलते हैं। पॉइंट कमाने के लिए पोस्ट करें और खेलें।';
-
-  @override
-  String get seeHowToEarn => 'पॉइंट कैसे कमाएँ';
-
-  @override
-  String get errorLevelTooLow =>
-      'यह करने के लिए ब्रॉन्ज़ तक पहुँचें। पॉइंट कमाने के लिए पोस्ट करें और खेलें।';
 
   @override
   String get earnByTeam => 'आपका बुलाया दोस्त एक हफ़्ते बाद भी सक्रिय रहे: +50';
@@ -2127,10 +2106,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get teamInYourTeam => 'आपकी टीम में';
-
-  @override
-  String get errorSilverNeeded =>
-      'टीम बनाने के लिए सिल्वर तक पहुँचें। पॉइंट कमाने के लिए पोस्ट करें और खेलें।';
 
   @override
   String get errorTeamLoop => 'आप उस टीम में नहीं जुड़ सकते जो आपके नीचे है।';
