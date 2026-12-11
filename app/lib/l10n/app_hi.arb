@@ -567,9 +567,9 @@
   "profileTeam": "टीम",
   "teamYou": "आप",
   "teamYourLeader": "आपके लीडर",
-  "teamLeave": "छोड़ें",
+  "teamLeave": "टीम छोड़ें",
   "teamLeft": "आपने टीम छोड़ दी",
-  "teamRemove": "हटाएँ",
+  "teamRemove": "टीम से हटाएँ",
   "teamRemoved": "आपकी टीम से हटाया",
   "teamEmpty": "अभी कोई टीम नहीं। किसी की प्रोफ़ाइल खोलें और टीम में जोड़ें दबाएँ।",
   "teamWhoSees": "मेरी टीम कौन देखे",
@@ -589,5 +589,11 @@
   "notifyTeamInvite": "{name} आपको अपनी टीम में जोड़ना चाहते हैं",
   "notifyTeamJoined": "{name} आपकी टीम में जुड़े",
   "notifySettingTeamInvites": "टीम के न्योते",
-  "notifySettingTeamJoined": "टीम में नए लोग"
+  "notifySettingTeamJoined": "टीम में नए लोग",
+  "teamMyTeam": "मेरी टीम",
+  "teamOnlyMeHint": "सिर्फ़ आप अपनी टीम देखें",
+  "teamFollowersHint": "जो लोग आपको फ़ॉलो करते हैं",
+  "teamEveryoneHint": "ProCap पर कोई भी",
+  "teamShow": "टीम देखें",
+  "teamHide": "टीम छिपाएँ"
 }

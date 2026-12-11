@@ -917,9 +917,9 @@
   "profileTeam": "Team",
   "teamYou": "You",
   "teamYourLeader": "Your leader",
-  "teamLeave": "Leave",
+  "teamLeave": "Leave team",
   "teamLeft": "You left the team",
-  "teamRemove": "Remove",
+  "teamRemove": "Remove from team",
   "teamRemoved": "Removed from your team",
   "teamEmpty": "No team yet. Open someone's profile and tap Add to team.",
   "teamWhoSees": "Who sees my team",
@@ -942,5 +942,11 @@
   "notifyTeamJoined": "{name} joined your team",
   "@notifyTeamJoined": {"placeholders": {"name": {"type": "String"}}},
   "notifySettingTeamInvites": "Team invites",
-  "notifySettingTeamJoined": "New team members"
+  "notifySettingTeamJoined": "New team members",
+  "teamMyTeam": "My team",
+  "teamOnlyMeHint": "Only you see your team",
+  "teamFollowersHint": "People who follow you",
+  "teamEveryoneHint": "Anyone on ProCap",
+  "teamShow": "Show team",
+  "teamHide": "Hide team"
 }

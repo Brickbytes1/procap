@@ -32,53 +32,137 @@ Future<void> changeTeam(BuildContext context, WidgetRef ref, Future<void> Functi
   }
 }
 
-/// One person in a team tree or an invite: photo, name and an optional note; tapping opens their profile.
+/// One person in a team tree: photo (or initials), name and an optional [note] or [below] (a small link under the
+/// name); tapping opens their profile. The [highlighted] row is the profile's own person, on a soft tint.
 class TeamRow extends StatelessWidget {
-  const TeamRow({super.key, required this.person, this.note, this.trailing, this.highlighted = false});
+  const TeamRow({super.key, required this.person, this.note, this.below, this.trailing, this.highlighted = false});
 
   final TeamPerson person;
   final String? note;
+  final Widget? below;
   final Widget? trailing;
   final bool highlighted;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-        contentPadding: EdgeInsets.zero,
-        selected: highlighted,
-        leading: ProfileAvatar(photoPath: person.photoPath, radius: 20),
-        title: Text(person.fullName, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: note == null ? null : Text(note!),
-        trailing: trailing,
-        onTap: highlighted ? null : () => context.push('/profile/people/${person.id}'),
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final note = this.note;
+    final tile = ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.x2),
+      leading: PersonSquare(name: person.fullName, photoPath: person.photoPath, size: 40, round: true),
+      title: Text(person.fullName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: below ?? (note == null ? null : Text(note, style: TextStyle(color: colorScheme.onSurfaceVariant))),
+      trailing: trailing,
+      onTap: highlighted ? null : () => context.push('/profile/people/${person.id}'),
+    );
+    if (!highlighted) return tile;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colorScheme.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(Radii.container),
+      ),
+      child: tile,
+    );
+  }
+}
+
+/// The ⋮ button on a tree row: one action in a sheet from the bottom, like the Connect button's Remove.
+class TeamRowMenu extends StatelessWidget {
+  const TeamRowMenu({super.key, required this.icon, required this.label, required this.onSelected});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: AppLocalizations.of(context).moreOptions,
+        icon: const Icon(Icons.more_vert),
+        onPressed: () async {
+          final chosen = await showModalBottomSheet<bool>(
+            context: context,
+            showDragHandle: true,
+            builder: (context) => SafeArea(
+              child: ListTile(leading: Icon(icon), title: Text(label), onTap: () => Navigator.pop(context, true)),
+            ),
+          );
+          if (chosen == true) onSelected();
+        },
       );
 }
 
-/// Who sees my team: Only me, Followers or Everyone.
-class TeamVisibilityChoice extends ConsumerWidget {
-  const TeamVisibilityChoice({super.key});
+/// Who sees my team, as a small chip ("Followers ▾") that opens a radio list from the bottom, like WhatsApp's
+/// privacy settings: Only me, Followers or Everyone, each with a line saying what it means.
+class TeamVisibilityChip extends ConsumerWidget {
+  const TeamVisibilityChip({super.key});
+
+  static IconData _icon(TeamVisibility visibility) => switch (visibility) {
+        TeamVisibility.onlyMe => Icons.lock_outline,
+        TeamVisibility.followers => Icons.people_outline,
+        TeamVisibility.everyone => Icons.public,
+      };
+
+  static String _label(AppLocalizations l10n, TeamVisibility visibility) => switch (visibility) {
+        TeamVisibility.onlyMe => l10n.teamOnlyMe,
+        TeamVisibility.followers => l10n.teamFollowers,
+        TeamVisibility.everyone => l10n.teamEveryone,
+      };
+
+  static String _hint(AppLocalizations l10n, TeamVisibility visibility) => switch (visibility) {
+        TeamVisibility.onlyMe => l10n.teamOnlyMeHint,
+        TeamVisibility.followers => l10n.teamFollowersHint,
+        TeamVisibility.everyone => l10n.teamEveryoneHint,
+      };
+
+  Future<void> _choose(BuildContext context, WidgetRef ref, TeamVisibility current) async {
+    final l10n = AppLocalizations.of(context);
+    final chosen = await showModalBottomSheet<TeamVisibility>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: RadioGroup<TeamVisibility>(
+          groupValue: current,
+          onChanged: (visibility) => Navigator.pop(context, visibility),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Spacing.x6, 0, Spacing.x6, Spacing.x2),
+                child: Text(l10n.teamWhoSees, style: Theme.of(context).textTheme.titleMedium),
+              ),
+              for (final visibility in TeamVisibility.values)
+                RadioListTile(
+                  value: visibility,
+                  secondary: Icon(_icon(visibility)),
+                  title: Text(_label(l10n, visibility)),
+                  subtitle: Text(_hint(l10n, visibility)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (chosen != null && chosen != current && context.mounted) {
+      await changeTeam(context, ref, (repository) => repository.setVisibility(chosen));
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final current = ref.watch(teamVisibilityProvider).value;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l10n.teamWhoSees, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: Spacing.x2),
-        SegmentedButton<TeamVisibility>(
-          showSelectedIcon: false,
-          emptySelectionAllowed: true,
-          segments: [
-            ButtonSegment(value: TeamVisibility.onlyMe, icon: const Icon(Icons.lock_outline), label: Text(l10n.teamOnlyMe)),
-            ButtonSegment(value: TeamVisibility.followers, icon: const Icon(Icons.people_outline), label: Text(l10n.teamFollowers)),
-            ButtonSegment(value: TeamVisibility.everyone, icon: const Icon(Icons.public), label: Text(l10n.teamEveryone)),
-          ],
-          selected: {?current},
-          onSelectionChanged:
-              current == null ? null : (chosen) => changeTeam(context, ref, (repository) => repository.setVisibility(chosen.single)),
+    if (current == null) return const SizedBox.shrink();
+    return Semantics(
+      label: l10n.teamWhoSees,
+      child: ActionChip(
+        avatar: Icon(_icon(current), size: 18),
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [Text(_label(l10n, current)), const Icon(Icons.arrow_drop_down, size: 20)],
         ),
-      ],
+        onPressed: () => _choose(context, ref, current),
+      ),
     );
   }
 }
@@ -118,26 +202,75 @@ class _TeamInvitesState extends ConsumerState<TeamInvites> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.teamInvitesHeading, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: Spacing.x2),
         for (final leader in waiting) ...[
-          TeamRow(person: leader, note: l10n.teamInviteFrom(leader.fullName)),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton(
-                  onPressed: () => changeTeam(context, ref, (repository) => repository.accept(leader.id)),
-                  child: Text(l10n.acceptButton),
-                ),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.x3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      PersonSquare(name: leader.fullName, photoPath: leader.photoPath, size: 44, round: true),
+                      const SizedBox(width: Spacing.x3),
+                      Expanded(child: _InviteText(text: l10n.teamInviteFrom(leader.fullName), name: leader.fullName)),
+                    ],
+                  ),
+                  const SizedBox(height: Spacing.x3),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton(
+                          style: _compactButton,
+                          onPressed: () => changeTeam(context, ref, (repository) => repository.accept(leader.id)),
+                          child: Text(l10n.acceptButton),
+                        ),
+                      ),
+                      const SizedBox(width: Spacing.x2),
+                      Expanded(
+                        child: OutlinedButton(style: _compactButton, onPressed: () => _decline(leader, me), child: Text(l10n.declineButton)),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(width: Spacing.x2),
-              Expanded(child: OutlinedButton(onPressed: () => _decline(leader, me), child: Text(l10n.declineButton))),
-            ],
+            ),
           ),
-          const SizedBox(height: Spacing.x3),
+          const SizedBox(height: Spacing.x2),
         ],
         if (invites?.hasMore ?? false)
           TextButton(onPressed: ref.read(teamInvitesProvider.notifier).loadMore, child: Text(l10n.showMore)),
-        const SizedBox(height: Spacing.x3),
+        const SizedBox(height: Spacing.x4),
       ],
+    );
+  }
+}
+
+/// The theme's main buttons are tall, for a screen's one main action; inside a card they are a normal size, still a
+/// 48 dp touch target.
+final _compactButton = ButtonStyle(
+  minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+  shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.element))),
+);
+
+/// "Nisha Agarwal wants you in their team" with the name in bold, in either language.
+class _InviteText extends StatelessWidget {
+  const _InviteText({required this.text, required this.name});
+
+  final String text;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = text.indexOf(name);
+    if (at < 0) return Text(text);
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(text: text.substring(0, at)),
+        TextSpan(text: name, style: const TextStyle(fontWeight: FontWeight.w700)),
+        TextSpan(text: text.substring(at + name.length)),
+      ]),
     );
   }
 }

@@ -30,3 +30,4 @@ ProCap work report
 - 2026-12-11: Security review of the team tree: fixed a way round the 50 invites a day limit (invite, take back, repeat) that could notify everyone; invites are now counted in a private log.
 - 2026-12-11: Fixed the same limit hole in follows, follow requests and connection requests (follow and unfollow, ask and withdraw could notify everyone daily); all four now count a private action log.
 - 2026-12-11: Company follows now use the same undo-proof daily limit (200 a day).
+- 2026-12-11: Team tab redesign: Who sees my team is a chip with a WhatsApp-style choice list, invites are one card, rows show full names with Remove and Leave in a ⋮ menu, and Show team under the name.

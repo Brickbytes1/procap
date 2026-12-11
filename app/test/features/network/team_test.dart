@@ -57,7 +57,7 @@ void main() {
 
     // Kiran's own team opens in place.
     expect(inTeam('Sub Member'), findsNothing);
-    await tester.tap(find.descendant(of: find.byType(TeamSection), matching: find.byTooltip('Team')));
+    await tester.tap(find.descendant(of: find.byType(TeamSection), matching: find.text('Show team')));
     await tester.pumpAndSettle();
     expect(inTeam('Sub Member'), findsOneWidget);
   });
@@ -66,10 +66,18 @@ void main() {
     final team = myTeam();
     await openMyTeam(tester, team);
 
-    await tester.tap(inTeam('Only me'));
+    // A chip with the current choice opens the list, like WhatsApp's privacy settings.
+    await tester.tap(inTeam('Followers'));
+    await tester.pumpAndSettle();
+    expect(find.text('People who follow you'), findsOneWidget);
+    await tester.tap(find.text('Only me'));
     await tester.pumpAndSettle();
     expect(team.visibility, TeamVisibility.onlyMe);
-    await tester.tap(inTeam('Everyone'));
+    expect(inTeam('Only me'), findsOneWidget);
+
+    await tester.tap(inTeam('Only me'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Everyone'));
     await tester.pumpAndSettle();
     expect(team.visibility, TeamVisibility.everyone);
   });
@@ -79,16 +87,21 @@ void main() {
     await openMyTeam(tester, team);
     await scrollTo(tester, inTeam('Kiran Jain'));
 
-    await tester.tap(inTeam('Remove'));
-    await tester.pumpAndSettle();
+    Future<void> removeKiran() async {
+      await tester.tap(find.descendant(of: find.widgetWithText(ListTile, 'Kiran Jain'), matching: find.byTooltip('More')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove from team'));
+      await tester.pumpAndSettle();
+    }
+
+    await removeKiran();
     expect(inTeam('Kiran Jain'), findsNothing);
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(inTeam('Kiran Jain'), findsOneWidget);
     expect(team.links.where((link) => link.member == 'kiran'), isNotEmpty);
 
-    await tester.tap(inTeam('Remove'));
-    await tester.pumpAndSettle();
+    await removeKiran();
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
     expect(team.links.where((link) => link.member == 'kiran'), isEmpty);
@@ -100,7 +113,7 @@ void main() {
       ..links.add((leader: 'mid', member: me, accepted: false));
     await openMyTeam(tester, team);
 
-    expect(inTeam('Mid Leader wants you in their team'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TeamSection), matching: find.textContaining('wants you in their team', findRichText: true)), findsOneWidget);
     await scrollTo(tester, find.widgetWithText(FilledButton, 'Accept'));
     await tester.tap(find.widgetWithText(FilledButton, 'Accept'));
     await tester.pumpAndSettle();

@@ -11,8 +11,9 @@ import 'network_providers.dart';
 import 'team_controls.dart';
 import 'team_repository.dart';
 
-/// Where the tree's lines run: under the middle of a row's photo (radius 20), less half the line's width.
-const _lineOffset = 20.0 - _lineWidth / 2;
+/// Where the tree's lines run: under the middle of a row's photo (the tile's padding plus half the 40 px photo), less
+/// half the line's width.
+const _lineOffset = Spacing.x2 + 20 - _lineWidth / 2;
 const _lineWidth = 2.0;
 
 /// A profile's team as a tree: the leaders above the person from the top down, the person, then the people under
@@ -70,7 +71,7 @@ class _TeamSectionState extends ConsumerState<TeamSection> {
             TeamRow(
               person: leader,
               note: l10n.teamYourLeader,
-              trailing: TextButton(style: inlineTextButtonStyle, onPressed: () => _leave(leader), child: Text(l10n.teamLeave)),
+              trailing: TeamRowMenu(icon: Icons.logout, label: l10n.teamLeave, onSelected: () => _leave(leader)),
             )
           else
             TeamRow(person: leader),
@@ -88,13 +89,15 @@ class _TeamSectionState extends ConsumerState<TeamSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.isMine) ...[const TeamInvites(), const TeamVisibilityChoice(), const SizedBox(height: Spacing.x4)],
-        if (!widget.isMine) ...[
-          Text(l10n.profileTeam, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: Spacing.x2),
-          TeamAction(personId: profile.id),
-          const SizedBox(height: Spacing.x2),
-        ],
+        if (widget.isMine) const TeamInvites(),
+        Row(
+          children: [
+            Expanded(child: Text(widget.isMine ? l10n.teamMyTeam : l10n.profileTeam, style: Theme.of(context).textTheme.titleMedium)),
+            if (widget.isMine) const TeamVisibilityChip(),
+          ],
+        ),
+        const SizedBox(height: Spacing.x2),
+        if (!widget.isMine) ...[TeamAction(personId: profile.id), const SizedBox(height: Spacing.x2)],
         switch ((leaders, members)) {
           (AsyncValue(:final error?), _) || (_, AsyncValue(:final error?)) => Column(
               children: [
@@ -161,20 +164,26 @@ class _MembersTreeState extends ConsumerState<_MembersTree> {
             for (final member in value.items.where((member) => !_removed.contains(member.id))) ...[
               TeamRow(
                 person: member,
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // The familiar tree arrow, named for screen readers; a word would not fit deep in the tree.
-                    if (member.leadsTeam)
-                      IconButton(
-                        tooltip: l10n.profileTeam,
-                        onPressed: () => setState(() => _open.contains(member.id) ? _open.remove(member.id) : _open.add(member.id)),
-                        icon: Icon(_open.contains(member.id) ? Icons.expand_less : Icons.expand_more),
-                      ),
-                    if (widget.removable)
-                      TextButton(style: inlineTextButtonStyle, onPressed: () => _remove(member), child: Text(l10n.teamRemove)),
-                  ],
-                ),
+                // A small link under the name, with a word, so long names still fit beside the ⋮.
+                below: member.leadsTeam
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          style: inlineTextButtonStyle.copyWith(
+                            padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            minimumSize: const WidgetStatePropertyAll(Size(0, 32)),
+                          ),
+                          onPressed: () => setState(() => _open.contains(member.id) ? _open.remove(member.id) : _open.add(member.id)),
+                          icon: Icon(_open.contains(member.id) ? Icons.expand_less : Icons.expand_more, size: 18),
+                          label: Text(_open.contains(member.id) ? l10n.teamHide : l10n.teamShow),
+                          iconAlignment: IconAlignment.end,
+                        ),
+                      )
+                    : null,
+                trailing: widget.removable
+                    ? TeamRowMenu(icon: Icons.person_remove_outlined, label: l10n.teamRemove, onSelected: () => _remove(member))
+                    : null,
               ),
               if (_open.contains(member.id)) _Indented(child: _MembersTree(leaderId: member.id, removable: false)),
             ],

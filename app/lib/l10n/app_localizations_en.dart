@@ -2097,13 +2097,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamYourLeader => 'Your leader';
 
   @override
-  String get teamLeave => 'Leave';
+  String get teamLeave => 'Leave team';
 
   @override
   String get teamLeft => 'You left the team';
 
   @override
-  String get teamRemove => 'Remove';
+  String get teamRemove => 'Remove from team';
 
   @override
   String get teamRemoved => 'Removed from your team';
@@ -2172,4 +2172,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifySettingTeamJoined => 'New team members';
+
+  @override
+  String get teamMyTeam => 'My team';
+
+  @override
+  String get teamOnlyMeHint => 'Only you see your team';
+
+  @override
+  String get teamFollowersHint => 'People who follow you';
+
+  @override
+  String get teamEveryoneHint => 'Anyone on ProCap';
+
+  @override
+  String get teamShow => 'Show team';
+
+  @override
+  String get teamHide => 'Hide team';
 }

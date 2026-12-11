@@ -3466,7 +3466,7 @@ abstract class AppLocalizations {
   /// No description provided for @teamLeave.
   ///
   /// In en, this message translates to:
-  /// **'Leave'**
+  /// **'Leave team'**
   String get teamLeave;
 
   /// No description provided for @teamLeft.
@@ -3478,7 +3478,7 @@ abstract class AppLocalizations {
   /// No description provided for @teamRemove.
   ///
   /// In en, this message translates to:
-  /// **'Remove'**
+  /// **'Remove from team'**
   String get teamRemove;
 
   /// No description provided for @teamRemoved.
@@ -3600,6 +3600,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New team members'**
   String get notifySettingTeamJoined;
+
+  /// No description provided for @teamMyTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'My team'**
+  String get teamMyTeam;
+
+  /// No description provided for @teamOnlyMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your team'**
+  String get teamOnlyMeHint;
+
+  /// No description provided for @teamFollowersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'People who follow you'**
+  String get teamFollowersHint;
+
+  /// No description provided for @teamEveryoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone on ProCap'**
+  String get teamEveryoneHint;
+
+  /// No description provided for @teamShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show team'**
+  String get teamShow;
+
+  /// No description provided for @teamHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide team'**
+  String get teamHide;
 }
 
 class _AppLocalizationsDelegate

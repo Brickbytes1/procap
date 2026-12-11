@@ -2069,13 +2069,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get teamYourLeader => 'आपके लीडर';
 
   @override
-  String get teamLeave => 'छोड़ें';
+  String get teamLeave => 'टीम छोड़ें';
 
   @override
   String get teamLeft => 'आपने टीम छोड़ दी';
 
   @override
-  String get teamRemove => 'हटाएँ';
+  String get teamRemove => 'टीम से हटाएँ';
 
   @override
   String get teamRemoved => 'आपकी टीम से हटाया';
@@ -2144,4 +2144,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifySettingTeamJoined => 'टीम में नए लोग';
+
+  @override
+  String get teamMyTeam => 'मेरी टीम';
+
+  @override
+  String get teamOnlyMeHint => 'सिर्फ़ आप अपनी टीम देखें';
+
+  @override
+  String get teamFollowersHint => 'जो लोग आपको फ़ॉलो करते हैं';
+
+  @override
+  String get teamEveryoneHint => 'ProCap पर कोई भी';
+
+  @override
+  String get teamShow => 'टीम देखें';
+
+  @override
+  String get teamHide => 'टीम छिपाएँ';
 }
