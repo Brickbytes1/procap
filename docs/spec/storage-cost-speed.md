@@ -1,91 +1,100 @@
-# Data storage, cost and app speed
+# ProCap: where data is stored and what storage costs
 
-As of 2026-12-11. Written for the two partners and the developers who take over the code.
+As of 2026-12-11. All prices come from each provider's official pricing page, read on 2026-12-11 (sources at the end). Amounts are in ₹ at ₹88 to the US dollar; check the day's rate.
 
 ## Summary
 
-- **Words and records** (profiles, posts' text, thoughts, achievements, teams, chats, points) live in the Supabase Postgres database.
-- **Photos and files** live in Supabase Storage.
-- **Costs:** under ₹15,000 a month up to 2,000 users. They reach about ₹6 per user per month at scale, and video is the biggest cost.
-- **Nothing is deleted on a timer** (decision of 2026-12-11), so the activity log grows without limit. The plan below keeps that growth cheap without losing any data.
-- **The three next steps:** small photo versions, the feed saved on the phone, and moving old activity months to file storage.
+- **Where data lives:** user details, posts, thoughts, achievements, chats and points are in a Postgres database run by Supabase. Photos and files are in Supabase Storage. Both are managed cloud services, so no servers of our own.
+- **Storing the data is cheap.** Even at 10 lakh users after a year, the database and files together cost under ₹1 lakh a month.
+- **Delivering photos and videos to phones is the real cost.** It is more than 90% of the storage-related bill.
+- **Proposed setup:** keep the database on Supabase. Move photos and videos to Bunny (storage plus delivery network), and send small photo versions to lists and the feed. At 1 lakh users this cuts the monthly bill from about ₹4.1 lakh to about ₹1 lakh.
 
-## Where everything is stored
+## Where each kind of data is stored
 
-| What | Where | Size, roughly |
-|---|---|---|
-| Profile details, posts' text, thoughts, achievements (portfolio), teams, likes, comments, chat messages, points, boosts | Supabase Postgres database | 1–2 KB per row |
-| Activity events (views, likes, time in feed, taps) | The same database, one table split by month | About 200 bytes per event, the fastest-growing data |
-| Profile photos, post photos, chat photos, stories, bytes, company logos, tours, group covers, RERA documents | Supabase Storage, one bucket each | 150–400 KB per photo after the app shrinks it |
-| Videos (reels, lessons) | Planned: Bunny Stream. Not built yet | 5–20 MB per minute at 480p |
+| Data | Stored in | Today | Proposed |
+|---|---|---|---|
+| User details, posts' text, thoughts, achievements, teams, likes, comments, chats, points, ads | Database (Postgres) | Supabase | Supabase (no change) |
+| Activity log (views, likes, taps; used for the feed algorithm) | Database, one table per month | Supabase | Supabase; months older than 90 days moved to compressed files, nothing deleted |
+| Photos (profile, posts, stories, chat, company logos) | File storage | Supabase Storage | Bunny Storage, delivered through Bunny's network |
+| Videos (reels, lessons) | Video service | Not built yet | Bunny Stream |
 
-Rules that apply everywhere:
-- Every table has row-level security.
-- Phone numbers live only where the app cannot read them.
-- Money is stored in paise, and times in UTC.
+Every table is locked down so a person sees only what they are allowed to see. Phone numbers are kept where the app cannot read them. Nothing is deleted on a timer (decision of 2026-12-11), except an account its owner asks to delete. India's DPDP Act requires that deletion.
 
-## What it costs
+## Prices used
 
-This is the whole monthly bill for running ProCap, from `docs/spec/architecture.md`. It covers:
-- Supabase (database, login, chat, functions)
-- video and photo delivery on Bunny
-- OTP text messages
-- web hosting on Vercel
-- AI tagging
-- monitoring and map tiles
-- a 10% buffer
+| Item | Supabase (Pro plan, $25 a month) | Bunny | Cloudflare R2 (for comparison) |
+|---|---|---|---|
+| Database disk | 8 GB included, then $0.125 per GB a month | n/a | n/a |
+| File storage | 100 GB included, then $0.0213 per GB a month | $0.01 per GB a month (one region) | $0.015 per GB a month, rising to $0.0185 from 2027 |
+| Delivery to phones | 250 GB included, then $0.09 per GB ($0.03 when served from its cache) | $0.03 per GB in Asia | Free |
+| Video encoding | n/a | Free on Bunny Stream | n/a |
 
-It assumes half of all users open the app each day. One-time costs (store accounts, company setup) are listed separately in the architecture doc. Video is about half of every total.
+Things to note:
+- Bunny's Mumbai storage region is only "planned"; the nearest live one is Singapore. Its delivery network does serve India.
+- R2 delivers for free but charges per file read and has no built-in video service. It is a good second option for photos.
 
-| Users | ₹ per month | ₹ per user |
-|---|---|---|
-| 2,000 | 13,500 | 6.8 |
-| 5,000 | 26,800 | 5.4 |
-| 10,000 | 60,100 | 6.0 |
-| 50,000 | 2,79,700 | 5.6 |
-| 1 lakh | 6,00,300 | 6.0 |
-| 10 lakh | 58,99,500 | 5.9 |
+## Storage cost per month, one year after reaching each size
 
-What drives it:
-- **Video delivery** is the largest line at every size.
-- **The database:** Supabase Pro starts at $25 a month with 8 GB of database disk included. Extra disk costs about $0.125 per GB a month (approximate, check the current Supabase pricing page).
-- **Photo delivery:** Bunny's prices are about $0.01 per GB stored and $0.03 per GB delivered in Asia, several times cheaper than delivery from Supabase.
+| | 10,000 users | 1 lakh users | 10 lakh users |
+|---|---|---|---|
+| Database size | 64 GB | 640 GB | 6.4 TB |
+| Photo and video files | 0.3 TB | 3.1 TB | 31 TB |
+| **Today's setup** (all on Supabase, full-size photos) | ₹39,400 | ₹4,14,500 | ₹41,65,400 |
+| **Proposed setup** (Supabase database; Bunny files and delivery; small photo versions) | ₹10,200 | ₹1,03,100 | ₹10,32,000 |
 
-**Effect of keeping all data.** At 1 lakh users the activity log grows by about 1 GB a day. After a year that is about 400 GB of database disk, roughly ₹5,000 a month and rising. This is an estimate: measure the real growth once there are real users.
+Breakdown of the proposed setup at 1 lakh users:
 
-## Keeping storage costs down without deleting anything
+| Part | ₹ per month |
+|---|---|
+| Database disk (Supabase) | 6,900 |
+| Photo and video files (Bunny Storage) | 2,700 |
+| Delivering photos (Bunny, small versions) | 6,300 |
+| Delivering videos (Bunny, Asia rate) | 87,100 |
 
-1. **Move old activity months to file storage.** Each month older than 90 days is copied to a compressed file in Storage, with people's ids kept, and its database table is then dropped. Nothing is lost: the files can be read back or exported. Database disk costs about 6 times more per GB than file storage, so this is the biggest saving.
-2. **Move photos to Bunny Storage and its CDN,** as the architecture plan says. Delivery gets cheaper, and files come from servers close to users in India. This needs a paid Bunny account.
-3. **Make small versions of each photo on upload,** for example 320 px for the feed and lists. Today a list downloads full-size photos and shrinks them on the phone.
-4. **Videos:** 480p by default, reels at most 60 seconds, data-saver mode on by default. These are already in the plan.
+Video delivery is most of the bill. Bunny's volume network charges $0.005 per GB instead of $0.03, which would bring video delivery at 1 lakh users from ₹87,100 down to about ₹14,500. Whether it reaches India fast enough needs testing.
 
-## Loading the app fast as data grows
+These are storage and delivery costs only. Login texts, servers, web hosting and AI are separate.
 
-Speed budgets from `CLAUDE.md`: a usable screen in under 2 seconds on a cheap Android phone, feed and chat in under 1 second on 4G, server responses under 300 ms.
+### Assumptions (estimates, to be replaced with real measurements after launch)
 
-Already in place:
-- Every list loads 10–25 items at a time, with a cursor.
-- Queries use indexes.
-- Leaderboards and counts are worked out ahead of time by background jobs.
-- Photos are drawn at the size shown on screen.
-- Level rings load in one batched call per screen.
-- Chats keep their last messages on the phone.
+- Half of all registered users open the app each day.
+- Each daily user:
+    - adds about 35 KB to the database a day, mostly the activity log;
+    - uploads about 170 KB of files a day: a photo every few days and an occasional short video;
+    - views about 40 photos a day: 300 KB each at full size (the app shrinks photos to 1,600 px today), or 40 KB as a small version;
+    - watches about 3 minutes of video a day at 480p, about 22 MB.
 
-Still missing:
-- **The feed saved on the phone:** the last feed shows instantly when the app opens and refreshes in the background, as chats already do.
-- **Small photo versions** (step 3 above): the biggest speed gain on 4G and cheap phones.
-- **A CDN for photos** (Bunny).
-- **At about 1 lakh users:** a read-only copy of the database and a cache for popular feeds, as the architecture scaling plan says.
+## How the costs are kept down
 
-## Next steps and decisions needed
+1. **Small photo versions:** about a 320 px copy of each photo for the feed and lists. That's 7 to 8 times less data per photo, so faster on 4G and cheaper.
+2. **Bunny for photos and videos:** delivery costs a third of Supabase's, from servers close to users.
+3. **Old activity months to file storage:** after 90 days, each month is moved from the database (about $0.125 per GB) to file storage ($0.01 per GB), keeping every record.
+4. **Video limits:** 480p by default, reels at most 60 seconds, and a data-saver mode on by default.
 
-Recommended order:
-1. Small photo versions on upload.
-2. The feed saved on the phone.
-3. Old activity months moved to file storage, ids kept.
+## How the app stays fast as data grows
 
-Decisions needed:
-- **Bunny account:** it's paid, so sign up only when you decide to.
-- **Data export:** an admin-only export page, which BrickBytes wants later.
-- **Deleted accounts:** they are still purged 30 days after the person asks, as India's DPDP Act requires. Keeping them would need a legal check first.
+- **In place:**
+    - Every list loads 10 to 25 items at a time.
+    - Every query uses an index.
+    - Leaderboards and counts are prepared in the background.
+    - Chats show saved messages instantly.
+- **Next:**
+    - Save the feed on the phone so it opens instantly.
+    - Add small photo versions and the Bunny delivery network.
+    - At about 1 lakh users, add a read-only copy of the database and a cache for popular feeds.
+
+## Decisions needed
+
+- Open a Bunny account. It's pay as you go, with a $1 monthly minimum.
+- Approve building small photo versions, the saved feed and the monthly archive.
+
+## Sources
+
+- [Supabase pricing](https://supabase.com/pricing)
+- [Supabase: disk size](https://supabase.com/docs/guides/platform/manage-your-usage/disk-size)
+- [Supabase: storage size](https://supabase.com/docs/guides/platform/manage-your-usage/storage-size)
+- [Supabase: egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
+- [Bunny Storage pricing](https://bunny.net/pricing/storage/)
+- [Bunny CDN pricing](https://bunny.net/pricing/)
+- [Bunny Stream pricing](https://bunny.net/pricing/stream/)
+- [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/)
