@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,8 +87,8 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[
         delegate,
         GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -133,12 +132,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get tabProfile;
-
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
 
   /// Settings heading for choosing light or dark colours.
   ///
@@ -350,6 +343,48 @@ abstract class AppLocalizations {
   /// **'I am 18 years or older'**
   String get confirmAdult;
 
+  /// No description provided for @demographicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age and gender (optional)'**
+  String get demographicsTitle;
+
+  /// No description provided for @demographicsReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us show you posts that people like you enjoy, until ProCap learns what you like. Only you can see this.'**
+  String get demographicsReason;
+
+  /// No description provided for @ageRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageRangeLabel;
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get genderLabel;
+
+  /// No description provided for @genderWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderWoman;
+
+  /// No description provided for @genderMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMan;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
   /// No description provided for @photoNotSupported.
   ///
   /// In en, this message translates to:
@@ -437,7 +472,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentPersonalisedFeedDetail.
   ///
   /// In en, this message translates to:
-  /// **'Uses what you watch, like and search. If off, you see the newest posts.'**
+  /// **'Uses what you watch, like and search, and sometimes where you tap, to improve the app. If off, you see the newest posts.'**
   String get consentPersonalisedFeedDetail;
 
   /// No description provided for @consentAdTargetingTitle.
@@ -1213,6 +1248,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get moreOptions;
+
+  /// Menu item on someone else's feed post: show fewer posts like it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get notInterested;
+
+  /// No description provided for @postHiddenFewerLikeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. You\'ll see fewer posts like this.'**
+  String get postHiddenFewerLikeThis;
 
   /// No description provided for @reportPost.
   ///
@@ -2342,11 +2389,29 @@ abstract class AppLocalizations {
   /// **'No photos yet. Tap + to post the first one.'**
   String get gridEmpty;
 
-  /// No description provided for @toursSoon.
+  /// No description provided for @toursEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Video tours of properties are coming soon.'**
-  String get toursSoon;
+  /// **'No property tours yet.'**
+  String get toursEmpty;
+
+  /// No description provided for @tourVideoError.
+  ///
+  /// In en, this message translates to:
+  /// **'This video could not play. Check your internet.'**
+  String get tourVideoError;
+
+  /// No description provided for @tourPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get tourPlay;
+
+  /// No description provided for @tourPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause video'**
+  String get tourPause;
 
   /// No description provided for @nearbyListings.
   ///
@@ -2603,7 +2668,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePostsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your photo posts show here. Tap + to post one.'**
+  /// **'Your photo posts show here. Tap Create at the top to post one.'**
   String get profilePostsEmpty;
 
   /// No description provided for @profileThoughtsEmpty.
@@ -2611,6 +2676,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your posts without photos show here.'**
   String get profileThoughtsEmpty;
+
+  /// No description provided for @personPostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo posts yet.'**
+  String get personPostsEmpty;
+
+  /// No description provided for @personThoughtsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No thoughts yet.'**
+  String get personThoughtsEmpty;
 
   /// No description provided for @savedEmpty.
   ///
@@ -3164,6 +3241,12 @@ abstract class AppLocalizations {
   /// **'Your points'**
   String get pointsHistory;
 
+  /// No description provided for @seeAllPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'See all points'**
+  String get seeAllPoints;
+
   /// No description provided for @noPointsYet.
   ///
   /// In en, this message translates to:
@@ -3233,38 +3316,8 @@ abstract class AppLocalizations {
   /// No description provided for @levelUnlocks.
   ///
   /// In en, this message translates to:
-  /// **'{level, select, 1{Feed, chat and games} 2{Stories and community groups} 3{Create a team, hashtag challenges} 4{Boost your posts, group contests} 5{Sell your own courses} 6{A star on the city leaderboard} other{}}'**
+  /// **'{level, select, 1{Everything in ProCap is open} 2{Your photo gets a Bronze ring} 3{Your photo gets a Silver ring} 4{Your photo gets a Gold ring} 5{You can sell your own courses} 6{A Diamond ring and a star on the city leaderboard} other{}}'**
   String levelUnlocks(String level);
-
-  /// No description provided for @nowOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Now open: {features}'**
-  String nowOpen(String features);
-
-  /// No description provided for @levelLockTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach {name} to unlock this'**
-  String levelLockTitle(String name);
-
-  /// No description provided for @levelLockBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Stories and community groups open at Bronze. Post and play to earn points.'**
-  String get levelLockBody;
-
-  /// No description provided for @seeHowToEarn.
-  ///
-  /// In en, this message translates to:
-  /// **'How to earn points'**
-  String get seeHowToEarn;
-
-  /// No description provided for @errorLevelTooLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach Bronze to do this. Post and play to earn points.'**
-  String get errorLevelTooLow;
 
   /// No description provided for @earnByTeam.
   ///
@@ -3319,6 +3372,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place {place}'**
   String leaderboardPlace(int place);
+
+  /// No description provided for @privateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Private account'**
+  String get privateAccount;
+
+  /// No description provided for @privateAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your followers and connections see your posts, portfolio and tours.'**
+  String get privateAccountHint;
+
+  /// No description provided for @privateProfileLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is private. Follow to see their posts.'**
+  String get privateProfileLocked;
+
+  /// No description provided for @followRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests'**
+  String get followRequests;
+
+  /// No description provided for @followRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No follow requests'**
+  String get followRequestsEmpty;
+
+  /// No description provided for @notifyNewFollower.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started following you'**
+  String notifyNewFollower(String name);
+
+  /// No description provided for @notifyFollowRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to follow you'**
+  String notifyFollowRequested(String name);
+
+  /// No description provided for @notifyFollowAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your follow request'**
+  String notifyFollowAccepted(String name);
+
+  /// No description provided for @notifySettingNewFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get notifySettingNewFollowers;
+
+  /// No description provided for @notifySettingFollowAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests accepted'**
+  String get notifySettingFollowAccepted;
+
+  /// No description provided for @profileTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get profileTeam;
+
+  /// No description provided for @teamYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get teamYou;
+
+  /// No description provided for @teamYourLeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leader'**
+  String get teamYourLeader;
+
+  /// No description provided for @teamLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave team'**
+  String get teamLeave;
+
+  /// No description provided for @teamLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the team'**
+  String get teamLeft;
+
+  /// No description provided for @teamRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from team'**
+  String get teamRemove;
+
+  /// No description provided for @teamRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your team'**
+  String get teamRemoved;
+
+  /// No description provided for @teamEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No team yet. Open someone\'s profile and tap Add to team.'**
+  String get teamEmpty;
+
+  /// No description provided for @teamWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my team'**
+  String get teamWhoSees;
+
+  /// No description provided for @teamOnlyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only me'**
+  String get teamOnlyMe;
+
+  /// No description provided for @teamFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get teamFollowers;
+
+  /// No description provided for @teamEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get teamEveryone;
+
+  /// No description provided for @teamInvitesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Team invites'**
+  String get teamInvitesHeading;
+
+  /// No description provided for @teamInviteFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants you in their team'**
+  String teamInviteFrom(String name);
+
+  /// No description provided for @teamInviteDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite declined'**
+  String get teamInviteDeclined;
+
+  /// No description provided for @teamAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to team'**
+  String get teamAdd;
+
+  /// No description provided for @teamInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite sent'**
+  String get teamInviteSent;
+
+  /// No description provided for @teamInviteTakenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite taken back'**
+  String get teamInviteTakenBack;
+
+  /// No description provided for @teamJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join their team'**
+  String get teamJoin;
+
+  /// No description provided for @teamInYourTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'In your team'**
+  String get teamInYourTeam;
+
+  /// No description provided for @errorTeamLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t join a team that is under you.'**
+  String get errorTeamLoop;
+
+  /// No description provided for @notifyTeamInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to add you to their team'**
+  String notifyTeamInvite(String name);
+
+  /// No description provided for @notifyTeamJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined your team'**
+  String notifyTeamJoined(String name);
+
+  /// No description provided for @notifySettingTeamInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Team invites'**
+  String get notifySettingTeamInvites;
+
+  /// No description provided for @notifySettingTeamJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'New team members'**
+  String get notifySettingTeamJoined;
+
+  /// No description provided for @teamMyTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'My team'**
+  String get teamMyTeam;
+
+  /// No description provided for @teamOnlyMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your team'**
+  String get teamOnlyMeHint;
+
+  /// No description provided for @teamFollowersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'People who follow you'**
+  String get teamFollowersHint;
+
+  /// No description provided for @teamEveryoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone on ProCap'**
+  String get teamEveryoneHint;
+
+  /// No description provided for @teamShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show team'**
+  String get teamShow;
+
+  /// No description provided for @teamHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide team'**
+  String get teamHide;
+
+  /// No description provided for @sponsoredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsoredLabel;
+
+  /// No description provided for @boostInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m interested'**
+  String get boostInterested;
+
+  /// No description provided for @boostInterestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest sent'**
+  String get boostInterestSent;
+
+  /// No description provided for @boostInterestSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {company}. They may contact you.'**
+  String boostInterestSentTo(String company);
+
+  /// No description provided for @boostPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost post'**
+  String get boostPost;
+
+  /// No description provided for @boostWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get boostWhoSees;
+
+  /// No description provided for @boostAllCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All cities'**
+  String get boostAllCities;
+
+  /// No description provided for @boostHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get boostHowLong;
+
+  /// No description provided for @boostDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String boostDays(int days);
+
+  /// No description provided for @boostBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get boostBudget;
+
+  /// No description provided for @boostReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'BrickBytes checks every boost before it runs. No payment needed now.'**
+  String get boostReviewNote;
+
+  /// No description provided for @boostAlreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'This post already has a boost waiting or running. See it in My boosts.'**
+  String get boostAlreadyRunning;
+
+  /// No description provided for @boostSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get boostSend;
+
+  /// No description provided for @boostSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review'**
+  String get boostSent;
+
+  /// No description provided for @myBoosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My boosts'**
+  String get myBoosts;
+
+  /// No description provided for @myBoostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No boosts yet. Tap ⋯ on your post, then Boost post.'**
+  String get myBoostsEmpty;
+
+  /// No description provided for @boostStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get boostStatusPending;
+
+  /// No description provided for @boostStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get boostStatusRunning;
+
+  /// No description provided for @boostStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get boostStatusRejected;
+
+  /// No description provided for @boostStatusStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get boostStatusStopped;
+
+  /// No description provided for @boostStatusFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get boostStatusFinished;
+
+  /// No description provided for @boostViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get boostViews;
+
+  /// No description provided for @boostReach.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get boostReach;
+
+  /// No description provided for @boostClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Taps'**
+  String get boostClicks;
+
+  /// No description provided for @boostSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {budget}'**
+  String boostSpentOf(String spent, String budget);
+
+  /// No description provided for @boostStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get boostStop;
+
+  /// No description provided for @boostStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost stopped'**
+  String get boostStopped;
+
+  /// No description provided for @boostWhoSeesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the people who will see your post.'**
+  String get boostWhoSeesHint;
+
+  /// No description provided for @boostMyCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'People in your city'**
+  String get boostMyCityHint;
+
+  /// No description provided for @boostAllCitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on ProCap'**
+  String get boostAllCitiesHint;
+
+  /// No description provided for @boostHowLongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows a little every day. Same money, more days.'**
+  String get boostHowLongHint;
+
+  /// No description provided for @boostPerDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{perDay} a day'**
+  String boostPerDayShort(String perDay);
+
+  /// No description provided for @boostBudgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'More money, more people see it.'**
+  String get boostBudgetHint;
+
+  /// No description provided for @boostTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{views} times'**
+  String boostTimes(String views);
+
+  /// No description provided for @boostYourPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post'**
+  String get boostYourPost;
+
+  /// No description provided for @boostShownAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown about'**
+  String get boostShownAbout;
+
+  /// No description provided for @boostHeroCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'times in people\'s feeds'**
+  String get boostHeroCaption;
+
+  /// No description provided for @boostPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'About {perDay} a day for {days} days'**
+  String boostPerDay(String perDay, int days);
 }
 
 class _AppLocalizationsDelegate

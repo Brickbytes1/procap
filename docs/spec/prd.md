@@ -238,7 +238,7 @@ BrickBytes holds all platform data, and each use of it is covered by a named con
 | Data | Used for | Consent at signup | User control |
 | --- | --- | --- | --- |
 | Profile, activity, teams, rank | Running the app, rank, leaderboards | Required to use the app | Edit, delete account |
-| Views, likes, watch time, searches | Personalised feed and suggestions | Separate switch | Off gives a non-personalised feed |
+| Views, likes, watch time, searches; in about 1 in 10 sessions, where people tap (screen and position only) | Personalised feed and suggestions; tap heatmaps to find what people miss | Separate switch | Off gives a non-personalised feed and no taps |
 | Interests, city, rank | Ad targeting | Separate switch | Off gives non-targeted ads |
 | Location | Friends map for connections | Separate switch, with the phone's own permission | Off, or hide from chosen people |
 | Chat content | Delivery, report handling, automated topic signals | Separate switch, stated in plain words | Off keeps chats for delivery and reports only |

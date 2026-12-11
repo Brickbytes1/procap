@@ -49,6 +49,8 @@ Confirmed by Utkarsh on 13 Nov 2026. Where this file and `docs/spec/` disagree, 
 | Content | AI drafts courses, quiz questions, game levels and scripts; someone at BrickBytes with real estate knowledge reviews them |
 | Git | Both partners push straight to main. Migrations are shared (rules in `CLAUDE.md`) |
 | Claude sessions | Each partner runs their own Claude session for their own areas. Both follow the repo's `CLAUDE.md` |
+| Keeping data (2026-12-11) | Nothing is deleted on a timer: events, taps, content vectors, expired stories, unposted photos and limit logs are all kept. Staff will get a way to export data; anything to remove is removed by hand later. Deletions a person asks for still happen (a post, a withdrawn consent, their account after 30 days) |
+| Levels (2026-12-11) | Every feature is open to every user from level 1; this replaces the PRD's rank unlocks. Levels still count points and rank people, and the ring around a person's photo (profile, feed, chats, stories, search) takes their level's colour. The one unlock left is selling your own courses, at Platinum (level 5) |
 
 ## Known risks
 
