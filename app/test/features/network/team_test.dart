@@ -138,6 +138,8 @@ void main() {
     await openFeed(tester);
     await tester.tap(find.text('Ravi Meena'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Team'));
+    await tester.pumpAndSettle();
     await scrollTo(tester, find.text('Add to team'));
   }
 

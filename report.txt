@@ -37,3 +37,4 @@ ProCap work report
 2026-12-11: The app font is now Poppins (English and Hindi). Boost post opens a full screen that explains each choice with a live estimate, and boosts are spread evenly over their days.
 2026-12-11: Ad approvals explains that you cannot review your own boost, instead of a wrong 'role' error.
 2026-12-11: Sign-up on the demo site works for test numbers 00002 and 00003 (demo device rows); age and gender chips have space between rows; gender reads Female, Male, Other.
+2026-12-11: Own profile gets a Create button (the + tab is hidden there); other people's profiles now show Posts, Thoughts, Achievements and Team tabs. Tanya (99999 00002) made a moderator on the demo.

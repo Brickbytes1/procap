@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
+import 'package:procap/core/home_shell.dart';
 import 'package:procap/features/feed/post_viewer_screen.dart';
 import 'package:procap/features/profile/city.dart';
 import 'package:procap/features/profile/profile.dart';
@@ -50,6 +52,41 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Add to portfolio'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Add to portfolio'), findsOneWidget);
+  });
+
+  testWidgets('the profile covers the + tab, so its own Create opens the same menu and the composer', (tester) async {
+    await openProfile(tester, feeds: myPostsAndRavis());
+
+    await tester.tap(find.text('Create'));
+    await tester.pumpAndSettle();
+    expect(find.text('Upload from gallery'), findsOneWidget);
+
+    await tester.tap(find.text('Write a post'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Write a post'), findsOneWidget);
+  });
+
+  testWidgets('someone else\'s profile has their Posts and Thoughts, without Edit, Boost or Create', (tester) async {
+    const ravi = 'b0000000-0000-0000-0000-000000000002';
+    usePhoneScreen(tester);
+    await pumpProCapApp(
+      tester,
+      feeds: myPostsAndRavis(),
+      profiles: FakeProfileRepository(profileExists: true)..profiles[ravi] = const Profile(id: ravi, fullName: 'Ravi Meena', city: City.jaipur),
+    );
+    GoRouter.of(tester.element(find.byType(ProcapDock))).go('/home/people/$ravi');
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.bySemanticsLabel('Ravi plot photo'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.bySemanticsLabel('My villa listing'), findsNothing, reason: 'my post, not Ravi\'s');
+
+    await tester.tap(find.text('Thoughts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ravi thought'), findsOneWidget);
+    expect(find.text('Rates are rising in Vaishali'), findsNothing);
+    expect(find.byTooltip('Edit'), findsNothing);
+    expect(find.text('Boost post'), findsNothing);
+    expect(find.text('Create new'), findsNothing);
   });
 
   testWidgets('the round photo on the card adds to your story, not a byte', (tester) async {

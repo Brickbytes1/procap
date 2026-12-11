@@ -2668,7 +2668,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePostsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your photo posts show here. Tap + to post one.'**
+  /// **'Your photo posts show here. Tap Create at the top to post one.'**
   String get profilePostsEmpty;
 
   /// No description provided for @profileThoughtsEmpty.
@@ -2676,6 +2676,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your posts without photos show here.'**
   String get profileThoughtsEmpty;
+
+  /// No description provided for @personPostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo posts yet.'**
+  String get personPostsEmpty;
+
+  /// No description provided for @personThoughtsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No thoughts yet.'**
+  String get personThoughtsEmpty;
 
   /// No description provided for @savedEmpty.
   ///

@@ -1520,10 +1520,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profilePostsEmpty =>
-      'आपकी फ़ोटो वाली पोस्ट यहाँ दिखेंगी। पोस्ट करने के लिए + दबाएँ।';
+      'आपकी फ़ोटो वाली पोस्ट यहाँ दिखेंगी। पोस्ट करने के लिए ऊपर बनाएँ दबाएँ।';
 
   @override
   String get profileThoughtsEmpty => 'बिना फ़ोटो वाली आपकी पोस्ट यहाँ दिखेंगी।';
+
+  @override
+  String get personPostsEmpty => 'अभी कोई फ़ोटो पोस्ट नहीं।';
+
+  @override
+  String get personThoughtsEmpty => 'अभी कोई विचार नहीं।';
 
   @override
   String get savedEmpty =>

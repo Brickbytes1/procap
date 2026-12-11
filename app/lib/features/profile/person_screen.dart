@@ -11,13 +11,12 @@ import '../chat/chat_repository.dart';
 import '../network/connect_button.dart';
 import '../network/network_providers.dart';
 import '../network/team_section.dart';
-import '../portfolio/portfolio_section.dart';
 import 'profile_providers.dart';
+import 'profile_tabs.dart';
 import 'profile_view.dart';
 
-/// Someone else's profile: what they chose to show (their team too, if they let the reader see it), nothing private,
-/// and no editing. Connect and Message at the
-/// bottom, like Facebook's Add friend and Message.
+/// Someone else's profile: the card, then the same Posts, Thoughts, Achievements and Team tabs as your own, with
+/// what they chose to show and no editing. Connect and Message at the bottom, like Facebook's Add friend and Message.
 class PersonScreen extends ConsumerWidget {
   const PersonScreen({super.key, required this.userId});
 
@@ -47,16 +46,31 @@ class PersonScreen extends ConsumerWidget {
             )
           : null,
       body: switch (profile) {
-        AsyncData(value: final profile?) => ListView(
-            padding: const EdgeInsets.all(Spacing.x6),
-            children: [
-              ProfileView(profile: profile, follows: ref.watch(followCountsProvider(userId)).value, listsOpen: !locked),
-              if (!isMe) ...[const SizedBox(height: Spacing.x4), Align(alignment: Alignment.centerLeft, child: FollowButton(personId: userId))],
-              const SizedBox(height: Spacing.x6),
-              if (locked) _PrivateNote() else PortfolioSection(userId: userId, isMine: isMe),
-              const SizedBox(height: Spacing.x6),
-              // Separate from a private account's lock: each person chooses who sees their team.
-              TeamSection(profile: profile, isMine: isMe),
+        AsyncData(value: final profile?) => CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(Spacing.x4, Spacing.x2, Spacing.x4, 0),
+                sliver: SliverList.list(
+                  children: [
+                    ProfileView(profile: profile, follows: ref.watch(followCountsProvider(userId)).value, listsOpen: !locked),
+                    if (!isMe) ...[
+                      const SizedBox(height: Spacing.x4),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: FollowButton(personId: userId),
+                      ),
+                    ],
+                    if (locked) ...[
+                      const SizedBox(height: Spacing.x6),
+                      _PrivateNote(),
+                      const SizedBox(height: Spacing.x6),
+                      // Separate from a private account's lock: each person chooses who sees their team.
+                      TeamSection(profile: profile, isMine: isMe),
+                    ],
+                  ],
+                ),
+              ),
+              if (!locked) ProfileTabs(profile: profile, isMine: isMe),
             ],
           ),
         AsyncData() => Center(child: Text(l10n.profileNotFound)),

@@ -205,7 +205,10 @@ final List<RouteBase> _profileRoutes = [
         routes: [GoRoute(path: 'leaderboard', builder: (context, state) => const LeaderboardScreen())],
       ),
       // Create new under your thoughts writes a post without leaving your profile.
-      GoRoute(path: 'new-post', builder: (context, state) => const NewPostScreen()),
+      GoRoute(
+        path: 'new-post',
+        builder: (context, state) => NewPostScreen(initialPhotos: state.extra is List<Uint8List> ? state.extra as List<Uint8List> : const []),
+      ),
       GoRoute(path: 'appearance', builder: (context, state) => const AppearanceScreen()),
       GoRoute(path: 'privacy', builder: (context, state) => const PrivacyChoicesScreen()),
       GoRoute(path: 'verify', builder: (context, state) => const VerificationScreen()),

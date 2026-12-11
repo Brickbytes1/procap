@@ -1529,10 +1529,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePostsEmpty =>
-      'Your photo posts show here. Tap + to post one.';
+      'Your photo posts show here. Tap Create at the top to post one.';
 
   @override
   String get profileThoughtsEmpty => 'Your posts without photos show here.';
+
+  @override
+  String get personPostsEmpty => 'No photo posts yet.';
+
+  @override
+  String get personThoughtsEmpty => 'No thoughts yet.';
 
   @override
   String get savedEmpty =>
