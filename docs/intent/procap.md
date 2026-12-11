@@ -49,7 +49,7 @@ Confirmed by Utkarsh on 13 Nov 2026. Where this file and `docs/spec/` disagree, 
 | Content | AI drafts courses, quiz questions, game levels and scripts; someone at BrickBytes with real estate knowledge reviews them |
 | Git | Both partners push straight to main. Migrations are shared (rules in `CLAUDE.md`) |
 | Claude sessions | Each partner runs their own Claude session for their own areas. Both follow the repo's `CLAUDE.md` |
-| Levels (2026-12-11) | Every feature is open to every user from level 1; this replaces the PRD's rank unlocks. Levels still count points and rank people, and the ring around a person's photo (profile, feed, chats) takes their level's colour. The one unlock left is selling your own courses, at Platinum (level 5) |
+| Levels (2026-12-11) | Every feature is open to every user from level 1; this replaces the PRD's rank unlocks. Levels still count points and rank people, and the ring around a person's photo (profile, feed, chats, stories, search) takes their level's colour. The one unlock left is selling your own courses, at Platinum (level 5) |
 
 ## Known risks
 

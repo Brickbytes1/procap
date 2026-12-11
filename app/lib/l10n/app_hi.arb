@@ -530,6 +530,7 @@
   "earnByGames": "गेम का लेवल पूरा करें: +10",
   "earnByStreak": "हर दिन पोस्ट करें या खेलें: +5, और हर 7वें दिन +50",
   "pointsHistory": "आपके पॉइंट",
+  "seeAllPoints": "सारे पॉइंट देखें",
   "noPointsYet": "अभी कोई पॉइंट नहीं। पहले पॉइंट के लिए पोस्ट करें या गेम खेलें।",
   "pointSource": "{source, select, post{पोस्ट की} postRemoved{पोस्ट हटाई गई} postLiked{पोस्ट 5 लोगों को पसंद आई} gameLevel{गेम का लेवल पूरा} streakDay{रोज़ की गिनती} streakWeek{7 दिन का बोनस} teamMember{बुलाया दोस्त सक्रिय रहा} other{पॉइंट}}",
   "badgesTitle": "बैज",

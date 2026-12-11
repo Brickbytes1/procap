@@ -1890,6 +1890,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pointsHistory => 'आपके पॉइंट';
 
   @override
+  String get seeAllPoints => 'सारे पॉइंट देखें';
+
+  @override
   String get noPointsYet =>
       'अभी कोई पॉइंट नहीं। पहले पॉइंट के लिए पोस्ट करें या गेम खेलें।';
 

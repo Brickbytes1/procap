@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/decode_width.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
-import '../profile/profile_photo.dart';
+import '../levels/person_level.dart';
 import 'stories_repository.dart';
 import 'stories_row.dart';
 import 'story_viewers_sheet.dart';
@@ -181,7 +181,7 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> with SingleTicker
                       const SizedBox(height: Spacing.x3),
                       Row(
                         children: [
-                          PersonSquare(name: _current.name, photoPath: _current.photoPath, size: 36, round: true),
+                          LevelPhoto(personId: _current.authorId, name: _current.name, photoPath: _current.photoPath, size: 36),
                           const SizedBox(width: Spacing.x3),
                           Expanded(
                             child: Text.rich(

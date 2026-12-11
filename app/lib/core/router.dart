@@ -29,6 +29,7 @@ import '../features/groups/groups_screen.dart';
 import '../features/groups/thread_screen.dart';
 import '../features/levels/leaderboard_screen.dart';
 import '../features/levels/levels_screen.dart';
+import '../features/levels/points_history_screen.dart';
 import '../features/network/network_screen.dart';
 import '../features/network/follow_requests_screen.dart';
 import '../features/notifications/notification_settings_screen.dart';
@@ -202,7 +203,10 @@ final List<RouteBase> _profileRoutes = [
       GoRoute(
         path: 'levels',
         builder: (context, state) => const LevelsScreen(),
-        routes: [GoRoute(path: 'leaderboard', builder: (context, state) => const LeaderboardScreen())],
+        routes: [
+          GoRoute(path: 'leaderboard', builder: (context, state) => const LeaderboardScreen()),
+          GoRoute(path: 'points', builder: (context, state) => const PointsHistoryScreen()),
+        ],
       ),
       // Create new under your thoughts writes a post without leaving your profile.
       GoRoute(

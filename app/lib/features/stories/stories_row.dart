@@ -8,6 +8,8 @@ import '../../core/photo_picker.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import '../levels/level_path.dart';
+import '../levels/person_level.dart';
 import '../profile/profile_photo.dart';
 import '../profile/profile_providers.dart';
 import 'stories_repository.dart';
@@ -246,22 +248,24 @@ class _Face extends ConsumerWidget {
   }
 }
 
-class _StoryHouse extends StatelessWidget {
+class _StoryHouse extends ConsumerWidget {
   const _StoryHouse({required this.author, required this.onTap});
 
   final StoryAuthor author;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = ProcapColors.of(context);
+    final level = ref.watch(personLevelProvider(author.authorId)).value;
     return _ShapedStory(
       shape: housePath,
       photo: Padding(
         padding: const EdgeInsets.only(top: 6),
         child: _Face(name: author.name, photoPath: author.photoPath, faded: author.allSeen),
       ),
-      outline: author.allSeen ? colors.onTileMuted.withValues(alpha: 0.5) : procapIce,
+      // An unwatched story is outlined in the person's level colour; a watched one fades, as on Instagram.
+      outline: author.allSeen ? colors.onTileMuted.withValues(alpha: 0.5) : (level == null ? procapIce : levelColors[level - 1]),
       faded: author.allSeen,
       name: author.name.split(' ').first,
       semanticLabel: AppLocalizations.of(context).storyOf(author.name),

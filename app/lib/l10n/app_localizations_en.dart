@@ -1917,6 +1917,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pointsHistory => 'Your points';
 
   @override
+  String get seeAllPoints => 'See all points';
+
+  @override
   String get noPointsYet =>
       'No points yet. Post or play a game to earn your first.';
 

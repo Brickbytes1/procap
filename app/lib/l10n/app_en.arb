@@ -868,6 +868,7 @@
   "earnByGames": "Clear a game level: +10",
   "earnByStreak": "Post or play every day: +5, and +50 on every 7th day",
   "pointsHistory": "Your points",
+  "seeAllPoints": "See all points",
   "noPointsYet": "No points yet. Post or play a game to earn your first.",
   "pointSource": "{source, select, post{Posted} postRemoved{Post removed} postLiked{Post liked by 5 people} gameLevel{Game level cleared} streakDay{Daily streak} streakWeek{7-day streak bonus} teamMember{Invited friend stayed active} other{Points}}",
   "@pointSource": {"placeholders": {"source": {"type": "String"}}},

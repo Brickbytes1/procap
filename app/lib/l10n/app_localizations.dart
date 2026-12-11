@@ -3241,6 +3241,12 @@ abstract class AppLocalizations {
   /// **'Your points'**
   String get pointsHistory;
 
+  /// No description provided for @seeAllPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'See all points'**
+  String get seeAllPoints;
+
   /// No description provided for @noPointsYet.
   ///
   /// In en, this message translates to:
