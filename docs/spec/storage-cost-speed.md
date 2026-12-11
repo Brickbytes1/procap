@@ -26,7 +26,16 @@ Rules that apply everywhere:
 
 ## What it costs
 
-Monthly running cost from `docs/spec/architecture.md`, all services together:
+This is the whole monthly bill for running ProCap, from `docs/spec/architecture.md`. It covers:
+- Supabase (database, login, chat, functions)
+- video and photo delivery on Bunny
+- OTP text messages
+- web hosting on Vercel
+- AI tagging
+- monitoring and map tiles
+- a 10% buffer
+
+It assumes half of all users open the app each day. One-time costs (store accounts, company setup) are listed separately in the architecture doc. Video is about half of every total.
 
 | Users | ₹ per month | ₹ per user |
 |---|---|---|
