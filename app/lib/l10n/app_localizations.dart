@@ -3715,6 +3715,12 @@ abstract class AppLocalizations {
   /// **'BrickBytes checks every boost before it runs. No payment needed now.'**
   String get boostReviewNote;
 
+  /// No description provided for @boostAlreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'This post already has a boost waiting or running. See it in My boosts.'**
+  String get boostAlreadyRunning;
+
   /// No description provided for @boostSend.
   ///
   /// In en, this message translates to:

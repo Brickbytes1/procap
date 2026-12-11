@@ -2208,6 +2208,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर बूस्ट चलने से पहले BrickBytes जाँचता है। अभी कोई भुगतान नहीं।';
 
   @override
+  String get boostAlreadyRunning =>
+      'इस पोस्ट का एक बूस्ट पहले से जाँच में है या चल रहा है। उसे मेरे बूस्ट में देखें।';
+
+  @override
   String get boostSend => 'जाँच के लिए भेजें';
 
   @override

@@ -206,6 +206,7 @@ export const messages = {
     sendForReview: "Send for review",
     boostSent: "Sent for review. It runs once the ProCap team approves it.",
     adsRateLimited: "That is the limit for today. Try again tomorrow.",
+    boostDuplicate: "This post already has a boost waiting or running. Stop it first to send a new one.",
     boosts: "Your boosts",
     boostsEmpty: "No boosts yet.",
     boostColumns: { post: "Post", status: "Status", days: "Days", budget: "Budget", spend: "Spent", views: "Views", reach: "People reached", clicks: "Clicks", leads: "Interested" },

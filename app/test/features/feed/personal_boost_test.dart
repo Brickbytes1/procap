@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:procap/features/feed/boosts_repository.dart';
 import 'package:procap/features/feed/post_card.dart';
 import 'package:procap/features/levels/levels_repository.dart';
@@ -15,9 +16,9 @@ void main() {
   const silver = MyLevel(points: 700, level: 3, levelMin: 600, nextMin: 1500, streakDays: 0, longestDays: 0);
   const gold = MyLevel(points: 1600, level: 4, levelMin: 1500, nextMin: 4000, streakDays: 0, longestDays: 0);
 
-  Future<FakeBoostsRepository> tapBoostOnOwnPost(WidgetTester tester, MyLevel level) async {
+  Future<FakeBoostsRepository> tapBoostOnOwnPost(WidgetTester tester, MyLevel level, {Object? sendError}) async {
     usePhoneScreen(tester);
-    final boosts = FakeBoostsRepository();
+    final boosts = FakeBoostsRepository(sendError: sendError);
     await pumpProCapApp(
       tester,
       feeds: FakeFeedRepository(posts: [samplePost(id: 'mine', authorId: me, minutesAgo: 5, body: 'Plots near Ajmer Road')]),
@@ -62,6 +63,15 @@ void main() {
     expect(sent.cities, isEmpty, reason: 'every city');
     expect((sent.postId, sent.days, sent.budgetPaise), ('mine', 14, 100000));
     expect(find.text('Sent for review'), findsOneWidget);
+  });
+
+  testWidgets('a post already being boosted gets no second boost, and the screen says where to look', (tester) async {
+    await tapBoostOnOwnPost(tester, gold, sendError: const PostgrestException(message: 'duplicate key value', code: '23505'));
+    await tester.tap(find.text('Send for review'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('This post already has a boost waiting or running. See it in My boosts.'), findsOneWidget);
+    expect(find.text('Send for review'), findsOneWidget, reason: 'the screen stays open');
   });
 
   testWidgets('My city is the default audience', (tester) async {

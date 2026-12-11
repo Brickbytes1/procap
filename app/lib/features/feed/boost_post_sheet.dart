@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
@@ -93,7 +94,11 @@ class _BoostPostScreenState extends ConsumerState<_BoostPostScreen> {
           );
       if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
-      if (mounted) setState(() => _error = friendlyErrorMessage(error, AppLocalizations.of(context)));
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
+      // The database allows one waiting or running boost per post (boosts_one_active_per_post).
+      final duplicate = error is PostgrestException && error.code == '23505';
+      setState(() => _error = duplicate ? l10n.boostAlreadyRunning : friendlyErrorMessage(error, l10n));
     } finally {
       if (mounted) setState(() => _sending = false);
     }

@@ -60,3 +60,10 @@ for D days"). Company boosts are paced the same way.
 - Boosted rows inside `ranked_feed()`: mixes paid and organic scoring and makes the frequency limit depend on scores.
 - A separate company-posts table: would copy likes, comments, photos, moderation and sharing.
 - Counting a view when the card is on screen: the phone would decide spend, and a modified app could inflate it.
+
+### One boost per post (2026-12-11)
+
+A post has at most one boost waiting for review or running (`boosts_one_active_per_post`, a partial unique
+index). Tapping Send for review twice had made duplicate boosts that split one audience. Once a boost is stopped,
+rejected or finished, the post can be boosted again. The migration stopped the later duplicates already in the
+database, keeping the first boost sent. The app and the company dashboard show a plain message instead of an error.

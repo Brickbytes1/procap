@@ -2236,6 +2236,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'BrickBytes checks every boost before it runs. No payment needed now.';
 
   @override
+  String get boostAlreadyRunning =>
+      'This post already has a boost waiting or running. See it in My boosts.';
+
+  @override
   String get boostSend => 'Send for review';
 
   @override

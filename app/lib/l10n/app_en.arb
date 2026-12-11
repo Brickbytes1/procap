@@ -963,6 +963,7 @@
   "boostDays": "{days} days",
   "boostBudget": "Budget",
   "boostReviewNote": "BrickBytes checks every boost before it runs. No payment needed now.",
+  "boostAlreadyRunning": "This post already has a boost waiting or running. See it in My boosts.",
   "boostSend": "Send for review",
   "boostSent": "Sent for review",
   "myBoosts": "My boosts",

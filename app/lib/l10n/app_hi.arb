@@ -609,6 +609,7 @@
   "boostDays": "{days} दिन",
   "boostBudget": "बजट",
   "boostReviewNote": "हर बूस्ट चलने से पहले BrickBytes जाँचता है। अभी कोई भुगतान नहीं।",
+  "boostAlreadyRunning": "इस पोस्ट का एक बूस्ट पहले से जाँच में है या चल रहा है। उसे मेरे बूस्ट में देखें।",
   "boostSend": "जाँच के लिए भेजें",
   "boostSent": "जाँच के लिए भेजा गया",
   "myBoosts": "मेरे बूस्ट",

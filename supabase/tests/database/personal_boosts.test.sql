@@ -3,7 +3,7 @@
 -- skipped while the owner's account is private, and it takes no leads.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(15);
 
 -- 1 Gold owner, 2 Silver, 3 viewer, 4 moderator who is also Gold.
 insert into auth.users (id, phone, aud, role)
@@ -80,8 +80,14 @@ select throws_ok($t$select public.set_boost_interest('b0058300-0000-0000-0000-00
   null, 'boost_not_found', 'a personal boost takes no leads');
 
 select set_config('request.jwt.claims', '{"sub": "b0058000-0000-0000-0000-000000000001", "role": "authenticated"}', true);
+select throws_ok($t$insert into public.boosts (post_id, starts_on, ends_on, budget_paise)
+    select 'b0058200-0000-0000-0000-000000000001', day, day + 2, 10000 from today$t$,
+  '23505', null, 'a post with a boost running gets no second one');
 update public.boosts set status = 'stopped' where id = 'b0058300-0000-0000-0000-000000000001';
 select is((select status from public.boosts where id = 'b0058300-0000-0000-0000-000000000001'), 'stopped', 'the owner stops their boost');
+select lives_ok($t$insert into public.boosts (post_id, starts_on, ends_on, budget_paise)
+    select 'b0058200-0000-0000-0000-000000000001', day, day + 2, 10000 from today$t$,
+  'after Stop, the post can be boosted again');
 
 select * from finish();
 rollback;

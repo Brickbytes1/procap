@@ -19,6 +19,8 @@ function failure(error: PostgrestError): ActionState {
   refresh();
   if (error.message === "rate_limited") return { error: m.adsRateLimited };
   if (error.code === "42501") return { error: m.notMember };
+  // boosts_one_active_per_post: one waiting or running boost per post.
+  if (error.code === "23505") return { error: m.boostDuplicate };
   return { error: messages.admin.failed };
 }
 
