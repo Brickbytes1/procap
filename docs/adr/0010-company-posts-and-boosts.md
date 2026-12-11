@@ -28,6 +28,21 @@ Date: 2026-12-11. Status: accepted. Plan Tasks 9.6 (boost a post) and 8.4 (ads a
   Undo takes it back. Phone numbers are never shown.
 - **Free at launch:** no payment is taken; the budget is still enforced so paid boosts need only a payment step.
 
+## Gold members boost their own posts (added 2026-12-11)
+
+The PRD's rank table unlocks "Boost own posts" at Gold (level 4). A personal boost is a `boosts` row with no company:
+
+- **Same table, same pipeline.** Review, budget, once a day per person, counting and finishing are the company
+  boost's; only who may create, see and stop it differs. Row-level security allows the insert only for the person's
+  own post (not a company post), at level 4 or above (`private.current_level()`); only they and moderators see it,
+  only they stop it, and `review_boost()` refuses a moderator's own boost.
+- **No leads.** "I'm interested" is for a company to contact someone; `set_boost_interest()` refuses a personal
+  boost and the app hides the button.
+- **Skipped while the owner's account is private,** because readers who do not follow them could not open the post.
+- **Simple choices in the app:** my city or every city, 3, 7 or 14 days, and Rs 100, 500 or 1,000. Rank and
+  interest targeting stay on the company dashboard. My boosts (Settings) shows status, views, people, taps and spend,
+  with Stop and Undo.
+
 ## Why not
 
 - Boosted rows inside `ranked_feed()`: mixes paid and organic scoring and makes the frequency limit depend on scores.

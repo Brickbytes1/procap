@@ -10,6 +10,9 @@ import 'levels_repository.dart';
 /// The level stories and community groups open at (Bronze), as the server's require_level_2 checks.
 const storiesAndGroupsLevel = 2;
 
+/// Gold unlocks boosting your own posts (PRD rank table).
+const boostOwnPostsLevel = 4;
+
 /// Before something that needs a level: true when the person has it; otherwise a sheet says what it takes and this
 /// returns false. When the level cannot be read (offline), it lets them go on: the server decides anyway.
 Future<bool> checkLevel(BuildContext context, WidgetRef ref, {int needed = storiesAndGroupsLevel}) async {

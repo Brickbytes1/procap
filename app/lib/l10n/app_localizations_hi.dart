@@ -2176,4 +2176,80 @@ class AppLocalizationsHi extends AppLocalizations {
   String boostInterestSentTo(String company) {
     return '$company को भेजा गया। वे आपसे संपर्क कर सकते हैं।';
   }
+
+  @override
+  String get boostPost => 'पोस्ट बूस्ट करें';
+
+  @override
+  String get boostWhoSees => 'कौन देखेगा';
+
+  @override
+  String get boostAllCities => 'सभी शहर';
+
+  @override
+  String get boostHowLong => 'कितने दिन';
+
+  @override
+  String boostDays(int days) {
+    return '$days दिन';
+  }
+
+  @override
+  String get boostBudget => 'बजट';
+
+  @override
+  String boostAboutViews(String views) {
+    return 'लगभग $views व्यू';
+  }
+
+  @override
+  String get boostReviewNote => 'हर बूस्ट चलने से पहले BrickBytes जाँचता है।';
+
+  @override
+  String get boostSend => 'जाँच के लिए भेजें';
+
+  @override
+  String get boostSent => 'जाँच के लिए भेजा गया';
+
+  @override
+  String get myBoosts => 'मेरे बूस्ट';
+
+  @override
+  String get myBoostsEmpty =>
+      'अभी कोई बूस्ट नहीं। अपनी पोस्ट पर ⋯ दबाएँ, फिर पोस्ट बूस्ट करें।';
+
+  @override
+  String get boostStatusPending => 'जाँच बाकी';
+
+  @override
+  String get boostStatusRunning => 'चल रहा है';
+
+  @override
+  String get boostStatusRejected => 'मंज़ूर नहीं';
+
+  @override
+  String get boostStatusStopped => 'रोका गया';
+
+  @override
+  String get boostStatusFinished => 'पूरा हुआ';
+
+  @override
+  String get boostViews => 'व्यू';
+
+  @override
+  String get boostReach => 'लोग';
+
+  @override
+  String get boostClicks => 'टैप';
+
+  @override
+  String boostSpentOf(String spent, String budget) {
+    return '$budget में से $spent खर्च';
+  }
+
+  @override
+  String get boostStop => 'रोकें';
+
+  @override
+  String get boostStopped => 'बूस्ट रोका गया';
 }

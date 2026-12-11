@@ -87,8 +87,8 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[
         delegate,
         GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3660,6 +3660,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent to {company}. They may contact you.'**
   String boostInterestSentTo(String company);
+
+  /// No description provided for @boostPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost post'**
+  String get boostPost;
+
+  /// No description provided for @boostWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get boostWhoSees;
+
+  /// No description provided for @boostAllCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All cities'**
+  String get boostAllCities;
+
+  /// No description provided for @boostHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get boostHowLong;
+
+  /// No description provided for @boostDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String boostDays(int days);
+
+  /// No description provided for @boostBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get boostBudget;
+
+  /// No description provided for @boostAboutViews.
+  ///
+  /// In en, this message translates to:
+  /// **'About {views} views'**
+  String boostAboutViews(String views);
+
+  /// No description provided for @boostReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'BrickBytes checks every boost before it runs.'**
+  String get boostReviewNote;
+
+  /// No description provided for @boostSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get boostSend;
+
+  /// No description provided for @boostSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review'**
+  String get boostSent;
+
+  /// No description provided for @myBoosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My boosts'**
+  String get myBoosts;
+
+  /// No description provided for @myBoostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No boosts yet. Tap ⋯ on your post, then Boost post.'**
+  String get myBoostsEmpty;
+
+  /// No description provided for @boostStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get boostStatusPending;
+
+  /// No description provided for @boostStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get boostStatusRunning;
+
+  /// No description provided for @boostStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get boostStatusRejected;
+
+  /// No description provided for @boostStatusStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get boostStatusStopped;
+
+  /// No description provided for @boostStatusFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get boostStatusFinished;
+
+  /// No description provided for @boostViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get boostViews;
+
+  /// No description provided for @boostReach.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get boostReach;
+
+  /// No description provided for @boostClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Taps'**
+  String get boostClicks;
+
+  /// No description provided for @boostSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {budget}'**
+  String boostSpentOf(String spent, String budget);
+
+  /// No description provided for @boostStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get boostStop;
+
+  /// No description provided for @boostStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost stopped'**
+  String get boostStopped;
 }
 
 class _AppLocalizationsDelegate

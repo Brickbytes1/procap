@@ -2204,4 +2204,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String boostInterestSentTo(String company) {
     return 'Sent to $company. They may contact you.';
   }
+
+  @override
+  String get boostPost => 'Boost post';
+
+  @override
+  String get boostWhoSees => 'Who sees it';
+
+  @override
+  String get boostAllCities => 'All cities';
+
+  @override
+  String get boostHowLong => 'How long';
+
+  @override
+  String boostDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get boostBudget => 'Budget';
+
+  @override
+  String boostAboutViews(String views) {
+    return 'About $views views';
+  }
+
+  @override
+  String get boostReviewNote => 'BrickBytes checks every boost before it runs.';
+
+  @override
+  String get boostSend => 'Send for review';
+
+  @override
+  String get boostSent => 'Sent for review';
+
+  @override
+  String get myBoosts => 'My boosts';
+
+  @override
+  String get myBoostsEmpty =>
+      'No boosts yet. Tap ⋯ on your post, then Boost post.';
+
+  @override
+  String get boostStatusPending => 'Waiting for review';
+
+  @override
+  String get boostStatusRunning => 'Running';
+
+  @override
+  String get boostStatusRejected => 'Not approved';
+
+  @override
+  String get boostStatusStopped => 'Stopped';
+
+  @override
+  String get boostStatusFinished => 'Finished';
+
+  @override
+  String get boostViews => 'Views';
+
+  @override
+  String get boostReach => 'People';
+
+  @override
+  String get boostClicks => 'Taps';
+
+  @override
+  String boostSpentOf(String spent, String budget) {
+    return 'Spent $spent of $budget';
+  }
+
+  @override
+  String get boostStop => 'Stop';
+
+  @override
+  String get boostStopped => 'Boost stopped';
 }

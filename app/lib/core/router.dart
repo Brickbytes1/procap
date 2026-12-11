@@ -49,6 +49,7 @@ import '../features/profile/person_screen.dart';
 import '../features/profile/profile_providers.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/profile/saved_screen.dart';
+import '../features/feed/my_boosts_screen.dart';
 import '../features/profile/settings_screen.dart';
 import '../features/profile/profile_view.dart';
 import '../features/verification/verification_screen.dart';
@@ -197,6 +198,7 @@ final List<RouteBase> _profileRoutes = [
       GoRoute(path: 'edit', builder: (context, state) => const _EditOwnProfileRoute()),
       GoRoute(path: 'settings', builder: (context, state) => const SettingsScreen()),
       GoRoute(path: 'saved', builder: (context, state) => const SavedScreen()),
+      GoRoute(path: 'boosts', builder: (context, state) => const MyBoostsScreen()),
       GoRoute(
         path: 'levels',
         builder: (context, state) => const LevelsScreen(),

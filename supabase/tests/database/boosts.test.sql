@@ -29,6 +29,8 @@ insert into public.company_members (company_id, user_id, role)
   values ('b0057100-0000-0000-0000-000000000001', 'b0057000-0000-0000-0000-000000000001', 'editor');
 insert into public.posts (id, author_id, body) values ('b0057200-0000-0000-0000-000000000009', 'b0057000-0000-0000-0000-000000000006', 'My own post');
 update public.profiles set private_account = true where id = 'b0057000-0000-0000-0000-000000000001';
+-- Other boosts running in the database would compete for the feed's one slot.
+update public.boosts set status = 'stopped' where status = 'approved';
 
 create temp table today as select (now() at time zone 'Asia/Kolkata')::date as day;
 grant select on today to authenticated;

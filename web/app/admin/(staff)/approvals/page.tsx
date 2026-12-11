@@ -20,8 +20,9 @@ type PendingBoost = {
   starts_on: string;
   ends_on: string;
   budget_paise: number;
-  company: { name: string };
-  post: { body: string | null; photos: { id: string }[]; author_id: string };
+  // None for a Gold member's boost of their own post.
+  company: { name: string } | null;
+  post: { body: string | null; photos: { id: string }[]; author_id: string; author: { full_name: string } };
 };
 
 const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
@@ -32,6 +33,11 @@ function audience(boost: PendingBoost) {
   return [cities, c.ranks[boost.min_level], ...boost.interests].join(" · ");
 }
 
+/** Who sent the boost: the company, or the person boosting their own post. */
+function by(boost: PendingBoost) {
+  return boost.company?.name ?? `${boost.post.author.full_name} · ${m.ownPostBoost}`;
+}
+
 /** Boosts waiting for review, oldest first: the post as it will look, its audience, days and budget. */
 export default async function ApprovalsPage() {
   const { supabase, role } = await staffSession();
@@ -40,7 +46,7 @@ export default async function ApprovalsPage() {
   const { data, error } = await supabase
     .from("boosts")
     .select(
-      "id, cities, min_level, interests, starts_on, ends_on, budget_paise, company:companies!inner(name), post:posts!boosts_post_id_fkey!inner(body, photos, author_id)",
+      "id, cities, min_level, interests, starts_on, ends_on, budget_paise, company:companies(name), post:posts!boosts_post_id_fkey!inner(body, photos, author_id, author:profiles!posts_author_id_fkey(full_name))",
     )
     .eq("status", "pending")
     .order("created_at")
@@ -57,14 +63,14 @@ export default async function ApprovalsPage() {
           <ListItem
             key={boost.id}
             align="start"
-            label={boost.company.name}
+            label={by(boost)}
             description={
               <VStack gap={2}>
                 {boost.post.body ? <Text>{boost.post.body}</Text> : null}
                 {boost.post.photos.length > 0 ? (
                   <HStack gap={2} wrap="wrap">
                     {boost.post.photos.map((photo) => (
-                      <Thumbnail key={photo.id} src={publicFileUrl("post-photos", `${boost.post.author_id}/${photo.id}-preview`)} alt={boost.company.name} />
+                      <Thumbnail key={photo.id} src={publicFileUrl("post-photos", `${boost.post.author_id}/${photo.id}-preview`)} alt={by(boost)} />
                     ))}
                   </HStack>
                 ) : null}

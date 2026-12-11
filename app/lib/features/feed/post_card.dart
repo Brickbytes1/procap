@@ -18,6 +18,7 @@ import '../profile/profile_photo.dart';
 import '../profile/profile_providers.dart';
 import '../sharing/share_link.dart';
 import '../verification/verified_name.dart';
+import 'boost_post_sheet.dart';
 import 'edit_post_sheet.dart';
 import 'feed_controller.dart';
 import 'feed_repository.dart';
@@ -89,7 +90,7 @@ class PostCard extends StatelessWidget {
                 ),
               ],
               _PostActions(post: post, feedTag: feedTag, list: list),
-              if (post.boostId != null) _InterestButton(post: post),
+              if (post.boostId != null && post.companyId != null) _InterestButton(post: post),
             ],
           ),
         ),
@@ -310,13 +311,28 @@ class _PostMoreButton extends ConsumerWidget {
           context: context,
           showDragHandle: true,
           builder: (sheetContext) => SafeArea(
-            child: ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(l10n.editPost),
-              onTap: () {
-                Navigator.of(sheetContext).pop();
-                _edit(context, ref);
-              },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.edit_outlined),
+                  title: Text(l10n.editPost),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _edit(context, ref);
+                  },
+                ),
+                // A company post is boosted from the company's dashboard on the web.
+                if (post.companyId == null)
+                  ListTile(
+                    leading: const Icon(Icons.campaign_outlined),
+                    title: Text(l10n.boostPost),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      boostOwnPost(context, ref, post.id);
+                    },
+                  ),
+              ],
             ),
           ),
         );
