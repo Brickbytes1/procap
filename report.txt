@@ -35,3 +35,5 @@ ProCap work report
 2026-12-11: Gold members can boost their own posts from the post menu (my city or all cities, days, budget), see them in My boosts, and moderators approve them with company boosts.
 2026-12-11: Boost post is now a button right under your own posts (feed, photo viewer, Thoughts) instead of hidden in the ⋯ menu.
 2026-12-11: The app font is now Poppins (English and Hindi). Boost post opens a full screen that explains each choice with a live estimate, and boosts are spread evenly over their days.
+2026-12-11: Ad approvals explains that you cannot review your own boost, instead of a wrong 'role' error.
+2026-12-11: Sign-up on the demo site works for test numbers 00002 and 00003 (demo device rows); age and gender chips have space between rows; gender reads Female, Male, Other.

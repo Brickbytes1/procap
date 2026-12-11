@@ -61,6 +61,7 @@ class _Choices<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Wrap(
         spacing: Spacing.x2,
+        runSpacing: Spacing.x2,
         children: [
           for (final MapEntry(key: value, value: label) in labels.entries)
             ChoiceChip(

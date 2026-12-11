@@ -155,10 +155,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genderLabel => 'Gender';
 
   @override
-  String get genderWoman => 'Woman';
+  String get genderWoman => 'Female';
 
   @override
-  String get genderMan => 'Man';
+  String get genderMan => 'Male';
 
   @override
   String get genderOther => 'Other';

@@ -73,9 +73,9 @@ void main() {
       final demographics = await pumpNewPerson(tester);
 
       await tapChip(tester, '25–34', OnboardingScreen);
-      await tapChip(tester, 'Woman', OnboardingScreen);
-      await tapChip(tester, 'Woman', OnboardingScreen);
-      await tapChip(tester, 'Man', OnboardingScreen);
+      await tapChip(tester, 'Female', OnboardingScreen);
+      await tapChip(tester, 'Female', OnboardingScreen);
+      await tapChip(tester, 'Male', OnboardingScreen);
       await tapContinue(tester);
 
       expect(demographics.saved.single.ageRange, AgeRange.from25To34);
@@ -95,9 +95,9 @@ void main() {
       final demographics =
           await openPrivacyChoices(tester, const Demographics(ageRange: AgeRange.from35To44, gender: Gender.woman));
 
-      await scrollTo(tester, find.widgetWithText(ChoiceChip, 'Woman'), PrivacyChoicesScreen);
+      await scrollTo(tester, find.widgetWithText(ChoiceChip, 'Female'), PrivacyChoicesScreen);
       expect(chipSelected(tester, '35–44'), isTrue);
-      expect(chipSelected(tester, 'Woman'), isTrue);
+      expect(chipSelected(tester, 'Female'), isTrue);
 
       await tapChip(tester, '35–44', PrivacyChoicesScreen);
 

@@ -370,13 +370,13 @@ abstract class AppLocalizations {
   /// No description provided for @genderWoman.
   ///
   /// In en, this message translates to:
-  /// **'Woman'**
+  /// **'Female'**
   String get genderWoman;
 
   /// No description provided for @genderMan.
   ///
   /// In en, this message translates to:
-  /// **'Man'**
+  /// **'Male'**
   String get genderMan;
 
   /// No description provided for @genderOther.
