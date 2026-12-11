@@ -77,6 +77,7 @@ export async function reviewBoost(boostId: string, _previous: StaffActionState, 
     note: decision === "reject" ? note : null,
   });
   if (error?.message === "boost_not_found") return { error: m.alreadyDecided };
+  if (error?.message === "own_company") return { error: m.ownBoost };
   if (error) return failure(error);
   refresh();
   return done;
