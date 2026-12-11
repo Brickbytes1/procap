@@ -29,3 +29,4 @@ ProCap work report
 - 2026-12-10: Team tree on the profile: who you are under and who is under you, with who sees it (only me, followers, everyone); invites need Silver, joining needs Bronze.
 - 2026-12-11: Security review of the team tree: fixed a way round the 50 invites a day limit (invite, take back, repeat) that could notify everyone; invites are now counted in a private log.
 - 2026-12-11: Fixed the same limit hole in follows, follow requests and connection requests (follow and unfollow, ask and withdraw could notify everyone daily); all four now count a private action log.
+- 2026-12-11: Company follows now use the same undo-proof daily limit (200 a day).
