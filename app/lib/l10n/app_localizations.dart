@@ -87,8 +87,8 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[
         delegate,
         GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3636,6 +3636,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide team'**
   String get teamHide;
+
+  /// No description provided for @sponsoredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsoredLabel;
+
+  /// No description provided for @boostInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m interested'**
+  String get boostInterested;
+
+  /// No description provided for @boostInterestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest sent'**
+  String get boostInterestSent;
+
+  /// No description provided for @boostInterestSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {company}. They may contact you.'**
+  String boostInterestSentTo(String company);
 }
 
 class _AppLocalizationsDelegate

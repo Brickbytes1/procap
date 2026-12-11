@@ -180,6 +180,8 @@ List<RouteBase> _subRoutesFor(AppTab tab) => switch (tab) {
                 CommentsScreen(postId: state.pathParameters['postId']!, feedTag: state.uri.queryParameters['tag']),
           ),
           GoRoute(path: 'people/:userId', builder: (context, state) => PersonScreen(userId: state.pathParameters['userId']!)),
+          // A company post's page opens from the feed.
+          GoRoute(path: 'companies/:companyId', builder: (context, state) => CompanyScreen(companyId: state.pathParameters['companyId']!)),
           GoRoute(
             path: 'notifications',
             builder: (context, state) => const NotificationsScreen(),

@@ -54,7 +54,8 @@ class ProfileRepository {
   /// that person's own rows through an index (posts and answers by author, connections by either side).
   Future<ProfileFigures> figures(String userId) async {
     final counts = await Future.wait([
-      _client.from('posts').select('id').eq('author_id', userId).count(CountOption.exact),
+      // Their own posts, not those written for their company (the same as their Posts tab).
+      _client.from('posts').select('id').eq('author_id', userId).isFilter('company_id', null).count(CountOption.exact),
       _client.from('answers').select('id').eq('author_id', userId).count(CountOption.exact),
       _client
           .from('connections')

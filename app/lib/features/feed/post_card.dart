@@ -11,6 +11,7 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import '../companies/company_screen.dart';
 import '../moderation/report_repository.dart';
 import '../moderation/report_sheet.dart';
 import '../profile/profile_photo.dart';
@@ -19,6 +20,7 @@ import '../sharing/share_link.dart';
 import '../verification/verified_name.dart';
 import 'edit_post_sheet.dart';
 import 'feed_controller.dart';
+import 'feed_repository.dart';
 import 'photo_feed_controller.dart';
 import 'post.dart';
 import 'post_photos.dart';
@@ -40,9 +42,7 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final colors = ProcapColors.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final thought = post.photos.isEmpty;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x3),
@@ -54,52 +54,7 @@ class PostCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              InkWell(
-                borderRadius: BorderRadius.circular(Radii.element),
-                onTap: () => context.push('/home/people/${post.authorId}'),
-                child: Row(
-                  children: [
-                    PersonSquare(name: post.authorName, photoPath: post.authorPhotoPath, size: 42),
-                    const SizedBox(width: Spacing.x3 - 2),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Wrap(
-                            spacing: Spacing.x2,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              VerifiedName(
-                                post.authorName,
-                                verified: post.authorVerified,
-                                style: TextStyle(
-                                  fontSize: 15.5,
-                                  height: 1.25,
-                                  fontWeight: FontWeight.w600,
-                                  color: colors.onTile,
-                                ),
-                              ),
-                              if (post.followedByMe) _FollowingChip(label: l10n.followingLabel),
-                            ],
-                          ),
-                          Text(
-                            [
-                              if (post.authorHeadline case final headline? when headline.trim().isNotEmpty)
-                                headline.trim(),
-                              postTimeLabel(post.createdAt, DateTime.now(), l10n, locale),
-                              if (post.editedAt != null) l10n.editedLabel,
-                            ].join(' · '),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontFamily: procapMono, fontSize: 11.5, color: colors.onTileMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-                    _PostMoreButton(post: post, feedTag: feedTag, list: list),
-                  ],
-                ),
-              ),
+              _PostHeader(post: post, feedTag: feedTag, list: list),
               if (post.body case final body?) ...[
                 if (thought)
                   ExcludeSemantics(
@@ -134,10 +89,125 @@ class PostCard extends StatelessWidget {
                 ),
               ],
               _PostActions(post: post, feedTag: feedTag, list: list),
+              if (post.boostId != null) _InterestButton(post: post),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A post's top row: the author's photo and name (tap to open their profile), or for a company post the company's
+/// logo and name (tap to open its page) with "Sponsored" on a boosted post, as on Facebook; then the "⋯" button.
+class _PostHeader extends ConsumerWidget {
+  const _PostHeader({required this.post, required this.feedTag, required this.list});
+
+  final Post post;
+  final String? feedTag;
+  final PostListController Function(WidgetRef ref)? list;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = ProcapColors.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final nameStyle = TextStyle(fontSize: 15.5, height: 1.25, fontWeight: FontWeight.w600, color: colors.onTile);
+    final companyId = post.companyId;
+    final when = [
+      postTimeLabel(post.createdAt, DateTime.now(), l10n, locale),
+      if (post.editedAt != null) l10n.editedLabel,
+    ];
+    final subtitle = switch ((companyId, post.boostId)) {
+      (_, _?) => [l10n.sponsoredLabel],
+      (_?, null) => when,
+      _ => [
+          if (post.authorHeadline case final headline? when headline.trim().isNotEmpty) headline.trim(),
+          ...when,
+        ],
+    };
+    void open() {
+      if (companyId == null) {
+        context.push('/home/people/${post.authorId}');
+        return;
+      }
+      // Counting the tap must never stand in the way of opening the page.
+      if (post.boostId case final boostId?) ref.read(feedRepositoryProvider).recordBoostClick(boostId).ignore();
+      context.push('/home/companies/$companyId');
+    }
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(Radii.element),
+      onTap: open,
+      child: Row(
+        children: [
+          if (companyId != null)
+            CompanyLogo(logoUrl: post.companyLogoUrl, radius: 21)
+          else
+            PersonSquare(name: post.authorName, photoPath: post.authorPhotoPath, size: 42),
+          const SizedBox(width: Spacing.x3 - 2),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (companyId != null)
+                  Text(post.companyName ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: nameStyle)
+                else
+                  Wrap(
+                    spacing: Spacing.x2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      VerifiedName(post.authorName, verified: post.authorVerified, style: nameStyle),
+                      if (post.followedByMe) _FollowingChip(label: l10n.followingLabel),
+                    ],
+                  ),
+                Text(
+                  subtitle.join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontFamily: procapMono, fontSize: 11.5, color: colors.onTileMuted),
+                ),
+              ],
+            ),
+          ),
+          _PostMoreButton(post: post, feedTag: feedTag, list: list),
+        ],
+      ),
+    );
+  }
+}
+
+/// A boosted post's one action: "I'm interested" lets the company see the reader's name and city and contact them.
+/// Undo takes it back.
+class _InterestButton extends ConsumerWidget {
+  const _InterestButton({required this.post});
+
+  final Post post;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final controller = ref.read(feedProvider(null).notifier);
+    Future<void> answer({required bool interested}) async {
+      final messenger = ScaffoldMessenger.of(context);
+      final sent = undoSnackBar(context, l10n.boostInterestSentTo(post.companyName ?? ''), () => answer(interested: false));
+      try {
+        await controller.setInterest(post.id, interested: interested);
+        if (interested) messenger..hideCurrentSnackBar()..showSnackBar(sent);
+      } catch (error) {
+        messenger.showSnackBar(SnackBar(content: Text(friendlyErrorMessage(error, l10n))));
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: Spacing.x2, right: Spacing.x2),
+      child: post.interested
+          ? OutlinedButton.icon(onPressed: null, icon: const Icon(Icons.check), label: Text(l10n.boostInterestSent))
+          : FilledButton.tonalIcon(
+              onPressed: () => answer(interested: true),
+              icon: const Icon(Icons.waving_hand_outlined),
+              label: Text(l10n.boostInterested),
+            ),
     );
   }
 }

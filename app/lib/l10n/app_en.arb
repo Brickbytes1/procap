@@ -948,5 +948,10 @@
   "teamFollowersHint": "People who follow you",
   "teamEveryoneHint": "Anyone on ProCap",
   "teamShow": "Show team",
-  "teamHide": "Hide team"
+  "teamHide": "Hide team",
+  "sponsoredLabel": "Sponsored",
+  "boostInterested": "I'm interested",
+  "boostInterestSent": "Interest sent",
+  "boostInterestSentTo": "Sent to {company}. They may contact you.",
+  "@boostInterestSentTo": {"placeholders": {"company": {"type": "String"}}}
 }

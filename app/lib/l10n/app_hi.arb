@@ -595,5 +595,9 @@
   "teamFollowersHint": "जो लोग आपको फ़ॉलो करते हैं",
   "teamEveryoneHint": "ProCap पर कोई भी",
   "teamShow": "टीम देखें",
-  "teamHide": "टीम छिपाएँ"
+  "teamHide": "टीम छिपाएँ",
+  "sponsoredLabel": "प्रायोजित",
+  "boostInterested": "मुझे रुचि है",
+  "boostInterestSent": "रुचि भेजी गई",
+  "boostInterestSentTo": "{company} को भेजा गया। वे आपसे संपर्क कर सकते हैं।"
 }

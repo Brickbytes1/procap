@@ -2190,4 +2190,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamHide => 'Hide team';
+
+  @override
+  String get sponsoredLabel => 'Sponsored';
+
+  @override
+  String get boostInterested => 'I\'m interested';
+
+  @override
+  String get boostInterestSent => 'Interest sent';
+
+  @override
+  String boostInterestSentTo(String company) {
+    return 'Sent to $company. They may contact you.';
+  }
 }

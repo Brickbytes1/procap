@@ -2162,4 +2162,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get teamHide => 'टीम छिपाएँ';
+
+  @override
+  String get sponsoredLabel => 'प्रायोजित';
+
+  @override
+  String get boostInterested => 'मुझे रुचि है';
+
+  @override
+  String get boostInterestSent => 'रुचि भेजी गई';
+
+  @override
+  String boostInterestSentTo(String company) {
+    return '$company को भेजा गया। वे आपसे संपर्क कर सकते हैं।';
+  }
 }

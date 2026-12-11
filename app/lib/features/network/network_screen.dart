@@ -54,7 +54,7 @@ class NetworkScreen extends ConsumerWidget {
               AsyncValue(:final value?) => [
                   for (final company in value)
                     ListTile(
-                      leading: CompanyLogo(company: company),
+                      leading: CompanyLogo(logoUrl: company.logoUrl),
                       title: Text(company.name),
                       subtitle: Text(l10n.companyFollowers(company.followerCount)),
                       onTap: () => context.push('/profile/companies/${company.id}'),
