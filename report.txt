@@ -40,3 +40,4 @@ ProCap work report
 2026-12-11: Own profile gets a Create button (the + tab is hidden there); other people's profiles now show Posts, Thoughts, Achievements and Team tabs. Tanya (99999 00002) made a moderator on the demo.
 2026-12-11: One waiting or running boost per post; duplicates stopped, keeping the first one sent.
 2026-12-11: Everything unlocked for every level (stories, groups, teams, boosts); only selling courses stays at Platinum. Profile photo ring takes the level's colour.
+2026-12-11: Level-coloured rings on photos in the feed, the chat list and the chat header; levels fetched one call per screenful.

@@ -8,7 +8,7 @@ import '../../core/widgets/button_spinner.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../chat/chat_repository.dart';
-import '../levels/levels_repository.dart';
+import '../levels/person_level.dart';
 import '../network/connect_button.dart';
 import '../network/network_providers.dart';
 import '../network/team_section.dart';

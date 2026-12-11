@@ -15,6 +15,9 @@ class FakeLevelsRepository implements LevelsRepository {
 
   /// Other people's levels; anyone not here is at level 1.
   final Map<String, int> personLevels = {};
+
+  /// Who each peopleLevels() call asked for.
+  final List<List<String>> levelCalls = [];
   final List<PointEvent> events;
   Object? error;
 
@@ -56,5 +59,8 @@ class FakeLevelsRepository implements LevelsRepository {
   }
 
   @override
-  Future<int?> personLevel(String personId) async => personLevels[personId] ?? 1;
+  Future<Map<String, int>> peopleLevels(List<String> people) async {
+    levelCalls.add(people);
+    return {for (final id in people) id: personLevels[id] ?? 1};
+  }
 }

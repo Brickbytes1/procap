@@ -11,9 +11,6 @@ final levelsRepositoryProvider = Provider<LevelsRepository>((ref) => LevelsRepos
 /// The signed-in person's points, level and streak.
 final myLevelProvider = FutureProvider.autoDispose<MyLevel>((ref) => ref.watch(levelsRepositoryProvider).myLevel());
 
-/// Anyone's level, for the ring around their photo in its colour; null for a closed account.
-final personLevelProvider = FutureProvider.autoDispose.family<int?, String>((ref, personId) => ref.watch(levelsRepositoryProvider).personLevel(personId));
-
 /// Every badge the signed-in person has, oldest first. At most one of each, so the list is short and loads whole.
 final myBadgesProvider = FutureProvider.autoDispose<List<EarnedBadge>>((ref) => ref.watch(levelsRepositoryProvider).badges());
 
@@ -165,7 +162,17 @@ class LevelsRepository {
   }
 
   /// Ranks are public, as on the city leaderboard; the points behind them are not.
-  Future<int?> personLevel(String personId) => _client.rpc<int?>('person_level', params: {'person': personId});
+  /// [people]'s levels by id, 100 at a time; closed accounts are missing.
+  Future<Map<String, int>> peopleLevels(List<String> people) async {
+    final levels = <String, int>{};
+    for (var start = 0; start < people.length; start += 100) {
+      final rows = await _client.rpc<List<dynamic>>('people_levels', params: {'people': people.skip(start).take(100).toList()});
+      for (final row in rows.cast<Map<String, dynamic>>()) {
+        levels[row['person_id'] as String] = row['level'] as int;
+      }
+    }
+    return levels;
+  }
 
   /// The signed-in person's badges (the table shows nobody else's).
   Future<List<EarnedBadge>> badges() async {

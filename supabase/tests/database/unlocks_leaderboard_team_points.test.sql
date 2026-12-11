@@ -23,8 +23,17 @@ select lives_ok($$insert into public.stories (id, media_path) values
   ('d1000000-0000-0000-0000-000000000001', 'c1000000-0000-0000-0000-000000000002/d1000000-0000-0000-0000-000000000001.jpg')$$,
   'at level 1, stories are open');
 select lives_ok($$select public.create_community_group('Ravi rentals')$$, '... and new community groups');
-select is(public.person_level('c1000000-0000-0000-0000-000000000001'), 2::smallint, 'anyone sees a person''s level, for their photo ring');
-select is(public.person_level('c1000000-0000-0000-0000-000000000002'), 1::smallint, '... level 1 with no points');
+select is((select array_agg(level order by person_id) from public.people_levels(
+    array['c1000000-0000-0000-0000-000000000001', 'c1000000-0000-0000-0000-000000000002']::uuid[])),
+  array[2, 1]::smallint[], 'anyone sees people''s levels, for their photo rings; level 1 with no points');
+reset role;
+update public.profiles set deleted_at = now() where id = 'c1000000-0000-0000-0000-000000000004';
+set local role authenticated;
+select is((select count(*)::integer from public.people_levels(array['c1000000-0000-0000-0000-000000000004']::uuid[])), 0,
+  'a closed account shows no level');
+reset role;
+update public.profiles set deleted_at = null where id = 'c1000000-0000-0000-0000-000000000004';
+set local role authenticated;
 
 set local request.jwt.claims = '{"sub": "c1000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 create temp table made on commit drop as select public.create_community_group('Vaishali resale') as id;

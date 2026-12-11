@@ -12,9 +12,9 @@ import '../../core/widgets/undo_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../companies/company_screen.dart';
+import '../levels/person_level.dart';
 import '../moderation/report_repository.dart';
 import '../moderation/report_sheet.dart';
-import '../profile/profile_photo.dart';
 import '../profile/profile_providers.dart';
 import '../sharing/share_link.dart';
 import '../verification/verified_name.dart';
@@ -146,7 +146,7 @@ class _PostHeader extends ConsumerWidget {
           if (companyId != null)
             CompanyLogo(logoUrl: post.companyLogoUrl, radius: 21)
           else
-            PersonSquare(name: post.authorName, photoPath: post.authorPhotoPath, size: 42),
+            LevelPhoto(personId: post.authorId, name: post.authorName, photoPath: post.authorPhotoPath, size: 42),
           const SizedBox(width: Spacing.x3 - 2),
           Expanded(
             child: Column(
