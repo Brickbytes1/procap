@@ -10,6 +10,7 @@ import '../auth/auth_service.dart';
 import '../levels/level_lock.dart';
 import '../profile/city.dart';
 import '../profile/profile_providers.dart';
+import 'boost_choice.dart';
 import 'boosts_repository.dart';
 import 'my_boosts_screen.dart';
 import 'post.dart';
@@ -17,19 +18,15 @@ import 'post.dart';
 const boostDayChoices = [3, 7, 14];
 const boostBudgetChoices = [10000, 50000, 100000];
 
-/// What one view costs, as the database sets it for a new boost; the sheet shows the views a budget buys.
+/// What one view costs, as the database sets it for a new boost; the screen shows the views a budget buys.
 const boostViewPricePaise = 10;
 
-/// "Boost post" from the post's ⋯ menu: below Gold, the lock sheet says what unlocks it; at Gold, a few big choices
-/// and one button. The boost runs once a moderator approves it.
-Future<void> boostOwnPost(BuildContext context, WidgetRef ref, String postId) async {
+/// "Boost post" under the person's own post: below Gold, the lock sheet says what unlocks it; at Gold, the Boost
+/// screen. The boost runs once a moderator approves it.
+Future<void> boostOwnPost(BuildContext context, WidgetRef ref, Post post) async {
   if (!await checkLevel(context, ref, needed: boostOwnPostsLevel) || !context.mounted) return;
-  final sent = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => _BoostPostSheet(postId: postId),
-  );
+  final sent = await Navigator.of(context, rootNavigator: true)
+      .push<bool>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => _BoostPostScreen(post: post)));
   if (sent != true || !context.mounted) return;
   final l10n = AppLocalizations.of(context);
   ref.invalidate(myBoostsProvider);
@@ -56,7 +53,7 @@ class BoostPostButton extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.x2),
       child: FilledButton.tonalIcon(
-        onPressed: () => boostOwnPost(context, ref, post.id),
+        onPressed: () => boostOwnPost(context, ref, post),
         icon: const Icon(Icons.campaign_outlined),
         label: Text(AppLocalizations.of(context).boostPost),
       ),
@@ -64,31 +61,33 @@ class BoostPostButton extends ConsumerWidget {
   }
 }
 
-class _BoostPostSheet extends ConsumerStatefulWidget {
-  const _BoostPostSheet({required this.postId});
+/// Three questions, each with a line saying what it changes, and the result at the top in one big number: how many
+/// times the post will be shown, and how many a day. Money decides how many people; days decide how long.
+class _BoostPostScreen extends ConsumerStatefulWidget {
+  const _BoostPostScreen({required this.post});
 
-  final String postId;
+  final Post post;
 
   @override
-  ConsumerState<_BoostPostSheet> createState() => _BoostPostSheetState();
+  ConsumerState<_BoostPostScreen> createState() => _BoostPostScreenState();
 }
 
-class _BoostPostSheetState extends ConsumerState<_BoostPostSheet> {
+class _BoostPostScreenState extends ConsumerState<_BoostPostScreen> {
   bool _myCityOnly = true;
   int _days = boostDayChoices[1];
   int _budgetPaise = boostBudgetChoices[1];
   bool _sending = false;
   String? _error;
 
-  Future<void> _send(String? myCity) async {
+  Future<void> _send(City? myCity) async {
     setState(() {
       _sending = true;
       _error = null;
     });
     try {
       await ref.read(boostsRepositoryProvider).boostPost(
-            widget.postId,
-            cities: [if (_myCityOnly && myCity != null) myCity],
+            widget.post.id,
+            cities: [if (_myCityOnly && myCity != null) myCity.name],
             days: _days,
             budgetPaise: _budgetPaise,
           );
@@ -103,61 +102,77 @@ class _BoostPostSheetState extends ConsumerState<_BoostPostSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
     final city = ref.watch(myProfileProvider).value?.city;
     // "My city" only for a city ProCap knows; otherwise the boost goes to every city.
     final myCity = city == null || city == City.other ? null : city;
+    final number = NumberFormat.decimalPattern('en_IN');
     final rupees = NumberFormat.simpleCurrency(locale: 'en_IN', name: 'INR', decimalDigits: 0);
-    final views = NumberFormat.decimalPattern('en_IN').format(_budgetPaise ~/ boostViewPricePaise);
+    int views(int paise) => paise ~/ boostViewPricePaise;
+    int perDay(int days) => (views(_budgetPaise) / days).ceil();
+    var step = 0;
 
-    Widget choices<T>(String label, List<T> values, T selected, String Function(T) name, void Function(T) pick) =>
-        Padding(
-          padding: const EdgeInsets.only(bottom: Spacing.x4),
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.boostPost)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(Spacing.x4, Spacing.x2, Spacing.x4, Spacing.x6),
+        children: [
+          BoostEstimate(
+            views: views(_budgetPaise),
+            perDayLine: l10n.boostPerDay(number.format(perDay(_days)), _days),
+            post: widget.post,
+          ),
+          if (myCity != null)
+            BoostQuestion(
+              step: ++step,
+              title: l10n.boostWhoSees,
+              hint: l10n.boostWhoSeesHint,
+              choices: [
+                BoostChoice(icon: Icons.location_on_outlined, title: myCity.label(l10n), subtitle: l10n.boostMyCityHint, selected: _myCityOnly, onTap: () => setState(() => _myCityOnly = true)),
+                BoostChoice(icon: Icons.public, title: l10n.boostAllCities, subtitle: l10n.boostAllCitiesHint, selected: !_myCityOnly, onTap: () => setState(() => _myCityOnly = false)),
+              ],
+            ),
+          BoostQuestion(
+            step: ++step,
+            title: l10n.boostHowLong,
+            hint: l10n.boostHowLongHint,
+            choices: [
+              for (final days in boostDayChoices)
+                BoostChoice(title: l10n.boostDays(days), subtitle: l10n.boostPerDayShort(number.format(perDay(days))), selected: days == _days, onTap: () => setState(() => _days = days)),
+            ],
+          ),
+          BoostQuestion(
+            step: ++step,
+            title: l10n.boostBudget,
+            hint: l10n.boostBudgetHint,
+            choices: [
+              for (final paise in boostBudgetChoices)
+                BoostChoice(title: rupees.format(paise / 100), subtitle: l10n.boostTimes(number.format(views(paise))), selected: paise == _budgetPaise, onTap: () => setState(() => _budgetPaise = paise)),
+            ],
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Spacing.x4, Spacing.x2, Spacing.x4, Spacing.x3),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(label, style: text.titleSmall),
+              if (_error case final error?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Spacing.x2),
+                  child: Text(error, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.error)),
+                ),
+              Text(l10n.boostReviewNote, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
               const SizedBox(height: Spacing.x2),
-              Wrap(
-                spacing: Spacing.x2,
-                runSpacing: Spacing.x2,
-                children: [
-                  for (final value in values)
-                    ChoiceChip(label: Text(name(value)), selected: value == selected, onSelected: (_) => setState(() => pick(value))),
-                ],
+              FilledButton.icon(
+                onPressed: _sending ? null : () => _send(myCity),
+                icon: const Icon(Icons.campaign_outlined),
+                label: Text(l10n.boostSend),
               ),
             ],
           ),
-        );
-
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Spacing.x6, 0, Spacing.x6, Spacing.x6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.boostPost, style: text.titleLarge),
-            const SizedBox(height: Spacing.x4),
-            if (myCity != null)
-              choices<bool>(l10n.boostWhoSees, const [true, false], _myCityOnly,
-                  (mine) => mine ? myCity.label(l10n) : l10n.boostAllCities, (mine) => _myCityOnly = mine),
-            choices<int>(l10n.boostHowLong, boostDayChoices, _days, l10n.boostDays, (days) => _days = days),
-            choices<int>(l10n.boostBudget, boostBudgetChoices, _budgetPaise, (paise) => rupees.format(paise / 100),
-                (paise) => _budgetPaise = paise),
-            Text(l10n.boostAboutViews(views), style: text.bodyMedium),
-            const SizedBox(height: Spacing.x1),
-            Text(l10n.boostReviewNote, style: text.bodySmall),
-            if (_error case final error?) ...[
-              const SizedBox(height: Spacing.x3),
-              Text(error, style: text.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error)),
-            ],
-            const SizedBox(height: Spacing.x4),
-            FilledButton.icon(
-              onPressed: _sending ? null : () => _send(myCity?.name),
-              icon: const Icon(Icons.campaign_outlined),
-              label: Text(l10n.boostSend),
-            ),
-          ],
         ),
       ),
     );

@@ -2226,12 +2226,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boostBudget => 'Budget';
 
   @override
-  String boostAboutViews(String views) {
-    return 'About $views views';
-  }
-
-  @override
-  String get boostReviewNote => 'BrickBytes checks every boost before it runs.';
+  String get boostReviewNote =>
+      'BrickBytes checks every boost before it runs. No payment needed now.';
 
   @override
   String get boostSend => 'Send for review';
@@ -2280,4 +2276,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boostStopped => 'Boost stopped';
+
+  @override
+  String get boostWhoSeesHint => 'Pick the people who will see your post.';
+
+  @override
+  String get boostMyCityHint => 'People in your city';
+
+  @override
+  String get boostAllCitiesHint => 'Everyone on ProCap';
+
+  @override
+  String get boostHowLongHint =>
+      'It shows a little every day. Same money, more days.';
+
+  @override
+  String boostPerDayShort(String perDay) {
+    return '$perDay a day';
+  }
+
+  @override
+  String get boostBudgetHint => 'More money, more people see it.';
+
+  @override
+  String boostTimes(String views) {
+    return '$views times';
+  }
+
+  @override
+  String get boostYourPost => 'Your post';
+
+  @override
+  String get boostShownAbout => 'Shown about';
+
+  @override
+  String get boostHeroCaption => 'times in people\'s feeds';
+
+  @override
+  String boostPerDay(String perDay, int days) {
+    return 'About $perDay a day for $days days';
+  }
 }

@@ -3697,16 +3697,10 @@ abstract class AppLocalizations {
   /// **'Budget'**
   String get boostBudget;
 
-  /// No description provided for @boostAboutViews.
-  ///
-  /// In en, this message translates to:
-  /// **'About {views} views'**
-  String boostAboutViews(String views);
-
   /// No description provided for @boostReviewNote.
   ///
   /// In en, this message translates to:
-  /// **'BrickBytes checks every boost before it runs.'**
+  /// **'BrickBytes checks every boost before it runs. No payment needed now.'**
   String get boostReviewNote;
 
   /// No description provided for @boostSend.
@@ -3798,6 +3792,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Boost stopped'**
   String get boostStopped;
+
+  /// No description provided for @boostWhoSeesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the people who will see your post.'**
+  String get boostWhoSeesHint;
+
+  /// No description provided for @boostMyCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'People in your city'**
+  String get boostMyCityHint;
+
+  /// No description provided for @boostAllCitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on ProCap'**
+  String get boostAllCitiesHint;
+
+  /// No description provided for @boostHowLongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows a little every day. Same money, more days.'**
+  String get boostHowLongHint;
+
+  /// No description provided for @boostPerDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{perDay} a day'**
+  String boostPerDayShort(String perDay);
+
+  /// No description provided for @boostBudgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'More money, more people see it.'**
+  String get boostBudgetHint;
+
+  /// No description provided for @boostTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{views} times'**
+  String boostTimes(String views);
+
+  /// No description provided for @boostYourPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post'**
+  String get boostYourPost;
+
+  /// No description provided for @boostShownAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown about'**
+  String get boostShownAbout;
+
+  /// No description provided for @boostHeroCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'times in people\'s feeds'**
+  String get boostHeroCaption;
+
+  /// No description provided for @boostPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'About {perDay} a day for {days} days'**
+  String boostPerDay(String perDay, int days);
 }
 
 class _AppLocalizationsDelegate

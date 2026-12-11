@@ -34,3 +34,4 @@ ProCap work report
 2026-12-11: Ads manager: company posts, boost a post with city/rank/interest targeting, admin approval, one sponsored post per 10 in the feed, results and interested people on the company web page.
 2026-12-11: Gold members can boost their own posts from the post menu (my city or all cities, days, budget), see them in My boosts, and moderators approve them with company boosts.
 2026-12-11: Boost post is now a button right under your own posts (feed, photo viewer, Thoughts) instead of hidden in the ⋯ menu.
+2026-12-11: The app font is now Poppins (English and Hindi). Boost post opens a full screen that explains each choice with a live estimate, and boosts are spread evenly over their days.

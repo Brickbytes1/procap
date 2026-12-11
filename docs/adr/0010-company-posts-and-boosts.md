@@ -45,6 +45,16 @@ The PRD's rank table unlocks "Boost own posts" at Gold (level 4). A personal boo
   interest targeting stay on the company dashboard. My boosts (Settings) shows status, views, people, taps and spend,
   with Stop and Undo.
 
+## Views spread over the days (added 2026-12-11)
+
+Without pacing, a boost was shown as fast as people opened the feed, so Rs 100 over 14 days could use all its views
+on the first afternoon and the days meant nothing. Now `private.refresh_boost_counts()` (every 5 minutes) works out
+today's share, the views the budget still buys divided by the days left including today, and sets
+`boosts.paused_on` to today once it is reached; `sponsored_post()` skips a boost paused today. A slow day is made up
+on later days. It can run a few views over in those 5 minutes, as the budget can. Money now decides how many people
+see a boost, and days how long it keeps showing; the app's Boost screen says both (the big number, and "about N a day
+for D days"). Company boosts are paced the same way.
+
 ## Why not
 
 - Boosted rows inside `ranked_feed()`: mixes paid and organic scoring and makes the frequency limit depend on scores.

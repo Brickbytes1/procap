@@ -2198,12 +2198,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get boostBudget => 'बजट';
 
   @override
-  String boostAboutViews(String views) {
-    return 'लगभग $views व्यू';
-  }
-
-  @override
-  String get boostReviewNote => 'हर बूस्ट चलने से पहले BrickBytes जाँचता है।';
+  String get boostReviewNote =>
+      'हर बूस्ट चलने से पहले BrickBytes जाँचता है। अभी कोई भुगतान नहीं।';
 
   @override
   String get boostSend => 'जाँच के लिए भेजें';
@@ -2252,4 +2248,44 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get boostStopped => 'बूस्ट रोका गया';
+
+  @override
+  String get boostWhoSeesHint => 'चुनें कि आपकी पोस्ट कौन देखेगा।';
+
+  @override
+  String get boostMyCityHint => 'आपके शहर के लोग';
+
+  @override
+  String get boostAllCitiesHint => 'ProCap पर सभी';
+
+  @override
+  String get boostHowLongHint =>
+      'हर दिन थोड़ा-थोड़ा दिखेगी। पैसे वही, दिन ज़्यादा।';
+
+  @override
+  String boostPerDayShort(String perDay) {
+    return 'रोज़ $perDay';
+  }
+
+  @override
+  String get boostBudgetHint => 'ज़्यादा पैसे, ज़्यादा लोग देखेंगे।';
+
+  @override
+  String boostTimes(String views) {
+    return '$views बार';
+  }
+
+  @override
+  String get boostYourPost => 'आपकी पोस्ट';
+
+  @override
+  String get boostShownAbout => 'लगभग';
+
+  @override
+  String get boostHeroCaption => 'बार लोगों की फ़ीड में दिखेगी';
+
+  @override
+  String boostPerDay(String perDay, int days) {
+    return '$days दिन तक रोज़ लगभग $perDay';
+  }
 }

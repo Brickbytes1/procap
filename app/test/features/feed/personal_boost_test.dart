@@ -43,12 +43,18 @@ void main() {
   testWidgets('a Gold member boosts their post: choices, one button, sent for review', (tester) async {
     final boosts = await tapBoostOnOwnPost(tester, gold);
 
-    expect(find.text('About 5,000 views'), findsOneWidget, reason: '₹500 is picked first');
-    await tester.tap(find.text('All cities'));
-    await tester.tap(find.text('14 days'));
-    await tester.tap(find.text('₹1,000'));
-    await tester.pump();
-    expect(find.text('About 10,000 views'), findsOneWidget);
+    expect(find.text('About 715 a day for 7 days'), findsOneWidget, reason: '₹500 (5,000 views) over 7 days is picked first');
+    for (final choice in ['All cities', '14 days', '₹1,000']) {
+      await tester.scrollUntilVisible(find.text(choice), 200, scrollable: find.byType(Scrollable).last);
+      // Centred, so the button bar at the bottom does not cover it.
+      await Scrollable.ensureVisible(tester.element(find.text(choice)), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(choice));
+    }
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('10,000'), -200, scrollable: find.byType(Scrollable).last);
+    expect(find.text('10,000'), findsOneWidget, reason: 'the big number counts up to the new total');
+    expect(find.text('About 715 a day for 14 days'), findsOneWidget);
     await tester.tap(find.text('Send for review'));
     await tester.pumpAndSettle();
 

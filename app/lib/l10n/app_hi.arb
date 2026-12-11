@@ -606,8 +606,7 @@
   "boostHowLong": "कितने दिन",
   "boostDays": "{days} दिन",
   "boostBudget": "बजट",
-  "boostAboutViews": "लगभग {views} व्यू",
-  "boostReviewNote": "हर बूस्ट चलने से पहले BrickBytes जाँचता है।",
+  "boostReviewNote": "हर बूस्ट चलने से पहले BrickBytes जाँचता है। अभी कोई भुगतान नहीं।",
   "boostSend": "जाँच के लिए भेजें",
   "boostSent": "जाँच के लिए भेजा गया",
   "myBoosts": "मेरे बूस्ट",
@@ -622,5 +621,16 @@
   "boostClicks": "टैप",
   "boostSpentOf": "{budget} में से {spent} खर्च",
   "boostStop": "रोकें",
-  "boostStopped": "बूस्ट रोका गया"
+  "boostStopped": "बूस्ट रोका गया",
+  "boostWhoSeesHint": "चुनें कि आपकी पोस्ट कौन देखेगा।",
+  "boostMyCityHint": "आपके शहर के लोग",
+  "boostAllCitiesHint": "ProCap पर सभी",
+  "boostHowLongHint": "हर दिन थोड़ा-थोड़ा दिखेगी। पैसे वही, दिन ज़्यादा।",
+  "boostPerDayShort": "रोज़ {perDay}",
+  "boostBudgetHint": "ज़्यादा पैसे, ज़्यादा लोग देखेंगे।",
+  "boostTimes": "{views} बार",
+  "boostYourPost": "आपकी पोस्ट",
+  "boostShownAbout": "लगभग",
+  "boostHeroCaption": "बार लोगों की फ़ीड में दिखेगी",
+  "boostPerDay": "{days} दिन तक रोज़ लगभग {perDay}"
 }
