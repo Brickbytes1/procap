@@ -644,6 +644,7 @@
   "insightsSame": "पिछले {days} दिनों जितना",
   "insightsReachSoon": "एक घंटे में तैयार",
   "insightsPerDay": "रोज़ का",
+  "insightsBestDay": "सबसे अच्छा दिन: {count}",
   "insightsViewsPerDay": "रोज़ पोस्ट व्यू",
   "insightsTopPosts": "आपकी सबसे अच्छी पोस्ट",
   "insightsTopPostsEmpty": "इस समय में कोई पोस्ट नहीं। कुछ पोस्ट करें और देखें कैसा चलता है।",

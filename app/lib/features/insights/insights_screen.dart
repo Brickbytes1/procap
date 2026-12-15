@@ -6,6 +6,7 @@ import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
+import 'insights_charts.dart';
 import 'insights_repository.dart';
 import 'insights_sections.dart';
 
@@ -44,6 +45,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final summary = ref.watch(insightsSummaryProvider(_days));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.insights)),
       body: RefreshIndicator(
@@ -51,15 +53,9 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         child: ListView(
           padding: const EdgeInsets.all(Spacing.x4),
           children: [
-            Wrap(
-              spacing: Spacing.x2,
-              children: [
-                for (final days in insightPeriods)
-                  ChoiceChip(label: Text(l10n.insightsDays(days)), selected: days == _days, onSelected: (_) => setState(() => _days = days)),
-              ],
-            ),
+            _Header(days: _days, views: summary.value?.postViews, onDays: (days) => setState(() => _days = days)),
             const SizedBox(height: Spacing.x4),
-            switch (ref.watch(insightsSummaryProvider(_days))) {
+            switch (summary) {
               AsyncValue(:final value?) => _Summary(
                   summary: value,
                   days: _days,
@@ -76,6 +72,83 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
             },
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The navy banner on top: the period to look at and the post views in it, in big type.
+class _Header extends StatelessWidget {
+  const _Header({required this.days, required this.views, required this.onDays});
+
+  final int days;
+  final int? views;
+  final ValueChanged<int> onDays;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.all(Spacing.x4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Radii.card),
+        gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [procapNavyGlow, procapNavy]),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              for (final period in insightPeriods)
+                Expanded(
+                  child: Padding(
+                  padding: EdgeInsets.only(right: period == insightPeriods.last ? 0 : Spacing.x2),
+                  child: Semantics(
+                    selected: period == days,
+                    button: true,
+                    child: Material(
+                      color: period == days ? procapIce : Colors.transparent,
+                      shape: StadiumBorder(side: BorderSide(color: period == days ? procapIce : procapCardLabel)),
+                      child: InkWell(
+                        customBorder: const StadiumBorder(),
+                        onTap: () => onDays(period),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          padding: const EdgeInsets.symmetric(horizontal: Spacing.x1),
+                          alignment: Alignment.center,
+                          child: Text(
+                            l10n.insightsDays(period),
+                            style: text.labelLarge?.copyWith(color: period == days ? procapNavy : procapCardHeadline),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                ),
+            ],
+          ),
+          const SizedBox(height: Spacing.x4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      views == null ? '–' : NumberFormat.decimalPattern('en_IN').format(views),
+                      style: text.displaySmall?.copyWith(color: procapCardHeadline, fontWeight: FontWeight.w700),
+                    ),
+                    Text(l10n.insightsViews, style: text.titleSmall?.copyWith(color: procapCardLabel)),
+                  ],
+                ),
+              ),
+              const ExcludeSemantics(child: Icon(Icons.auto_graph, size: 56, color: procapAmber)),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -101,37 +174,44 @@ class _Summary extends ConsumerWidget {
       return now > before ? l10n.insightsUp(percent, days) : l10n.insightsDown(percent, days);
     }
 
-    Widget tileCard(InsightsTile which, String label, String value, String note) => Expanded(
-          child: Card(
-            margin: const EdgeInsets.all(Spacing.x1),
-            shape: which == tile
-                ? RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Radii.card),
-                    side: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2),
-                  )
-                : null,
-            child: InkWell(
+    Widget tileCard(InsightsTile which, IconData icon, String label, String value, String note, int direction) {
+      final color = insightColors[which.index];
+      final selected = which == tile;
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.x1),
+          child: Material(
+            color: color.withValues(alpha: selected ? 0.28 : 0.12),
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(Radii.card),
+              side: BorderSide(color: selected ? color : Colors.transparent, width: 2),
+            ),
+            child: InkWell(
+              customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card)),
               onTap: () => onTile(which),
               child: Semantics(
-                selected: which == tile,
+                selected: selected,
                 button: true,
                 child: Padding(
                   padding: const EdgeInsets.all(Spacing.x3),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(value, style: text.headlineSmall),
+                      CircleAvatar(radius: 18, backgroundColor: color, child: Icon(icon, size: 20, color: procapNavy)),
+                      const SizedBox(height: Spacing.x2),
+                      Text(value, style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                       Text(label, style: text.bodyMedium),
-                      const SizedBox(height: Spacing.x1),
-                      Text(note, style: text.bodySmall),
+                      const SizedBox(height: Spacing.x2),
+                      ChangePill(text: note, direction: direction),
                     ],
                   ),
                 ),
               ),
             ),
           ),
-        );
+        ),
+      );
+    }
 
     final trend = ref.watch(insightsTrendProvider(days)).value ?? const [];
     int dayValue(InsightsDay day) => switch (tile) {
@@ -140,30 +220,59 @@ class _Summary extends ConsumerWidget {
           InsightsTile.engagement => day.engagement,
           InsightsTile.followers => day.followersNet,
         };
+    final values = [for (final day in trend) dayValue(day)];
+    final bestDay = values.isEmpty ? 0 : values.reduce((a, b) => a > b ? a : b);
+    final perDay = tile == InsightsTile.reached ? l10n.insightsViewsPerDay : l10n.insightsPerDay;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            tileCard(InsightsTile.visits, l10n.insightsProfileVisits, number.format(summary.profileVisits),
-                change(summary.profileVisits, summary.previousProfileVisits)),
-            tileCard(InsightsTile.reached, l10n.insightsReached,
+            tileCard(InsightsTile.visits, Icons.person_search_outlined, l10n.insightsProfileVisits,
+                number.format(summary.profileVisits), change(summary.profileVisits, summary.previousProfileVisits),
+                summary.profileVisits.compareTo(summary.previousProfileVisits)),
+            tileCard(InsightsTile.reached, Icons.campaign_outlined, l10n.insightsReached,
                 summary.reached == null ? '–' : number.format(summary.reached),
-                summary.reached == null ? l10n.insightsReachSoon : change(summary.postViews, summary.previousPostViews)),
+                summary.reached == null ? l10n.insightsReachSoon : change(summary.postViews, summary.previousPostViews),
+                summary.reached == null ? 0 : summary.postViews.compareTo(summary.previousPostViews)),
           ],
         ),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            tileCard(InsightsTile.engagement, l10n.insightsEngagement, number.format(summary.engagement),
-                change(summary.engagement, summary.previousEngagement)),
-            tileCard(InsightsTile.followers, l10n.insightsFollowers, number.format(summary.followersNet),
-                change(summary.followersNet, summary.previousFollowersNet)),
+            tileCard(InsightsTile.engagement, Icons.favorite_outline, l10n.insightsEngagement,
+                number.format(summary.engagement), change(summary.engagement, summary.previousEngagement),
+                summary.engagement.compareTo(summary.previousEngagement)),
+            tileCard(InsightsTile.followers, Icons.group_add_outlined, l10n.insightsFollowers,
+                number.format(summary.followersNet), change(summary.followersNet, summary.previousFollowersNet),
+                summary.followersNet.compareTo(summary.previousFollowersNet)),
           ],
         ),
         const SizedBox(height: Spacing.x4),
-        Text(tile == InsightsTile.reached ? l10n.insightsViewsPerDay : l10n.insightsPerDay, style: text.titleSmall),
-        const SizedBox(height: Spacing.x2),
-        TrendBars(values: [for (final day in trend) dayValue(day)]),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(Spacing.x4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text(perDay, style: text.titleMedium)),
+                    if (values.isNotEmpty) ChangePill(text: l10n.insightsBestDay(number.format(bestDay)), direction: 0),
+                  ],
+                ),
+                const SizedBox(height: Spacing.x3),
+                TrendChart(
+                  values: values,
+                  color: insightColors[tile.index],
+                  label: '$perDay. ${l10n.insightsBestDay(number.format(bestDay))}',
+                ),
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: Spacing.x6),
         TopPostsSection(days: days),
         const SizedBox(height: Spacing.x6),
@@ -171,45 +280,6 @@ class _Summary extends ConsumerWidget {
         const SizedBox(height: Spacing.x6),
         VisitorsSection(summary: summary),
       ],
-    );
-  }
-}
-
-/// One bar per day, as tall as that day's number compared with the highest day. Days below zero (more followers lost
-/// than gained) show no bar.
-class TrendBars extends StatelessWidget {
-  const TrendBars({super.key, required this.values});
-
-  final List<int> values;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final highest = values.fold(1, (a, b) => b > a ? b : a);
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: 72,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            for (final value in values)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 1),
-                  child: FractionallySizedBox(
-                    heightFactor: value <= 0 ? 0.02 : value / highest,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: value <= 0 ? colors.outlineVariant : colors.primary,
-                        borderRadius: BorderRadius.circular(Radii.inner / 2),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

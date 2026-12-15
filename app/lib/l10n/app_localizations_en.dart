@@ -2354,6 +2354,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insightsPerDay => 'Per day';
 
   @override
+  String insightsBestDay(String count) {
+    return 'Best day: $count';
+  }
+
+  @override
   String get insightsViewsPerDay => 'Post views per day';
 
   @override

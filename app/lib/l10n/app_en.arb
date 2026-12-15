@@ -1005,6 +1005,8 @@
   "@insightsSame": {"placeholders": {"days": {"type": "int"}}},
   "insightsReachSoon": "Ready within an hour",
   "insightsPerDay": "Per day",
+  "insightsBestDay": "Best day: {count}",
+  "@insightsBestDay": {"description": "Over the daily chart: the highest day's number.", "placeholders": {"count": {"type": "String"}}},
   "insightsViewsPerDay": "Post views per day",
   "insightsTopPosts": "Your best posts",
   "insightsTopPostsEmpty": "No posts in this time. Post something to see how it does.",

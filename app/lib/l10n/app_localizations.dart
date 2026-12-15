@@ -3923,6 +3923,12 @@ abstract class AppLocalizations {
   /// **'Per day'**
   String get insightsPerDay;
 
+  /// Over the daily chart: the highest day's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day: {count}'**
+  String insightsBestDay(String count);
+
   /// No description provided for @insightsViewsPerDay.
   ///
   /// In en, this message translates to:

@@ -9,9 +9,12 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/load_more_footer.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
+import '../levels/level_path.dart';
 import '../levels/person_level.dart';
 import '../profile/city.dart';
+import 'insights_charts.dart';
 import 'insights_repository.dart';
+import 'post_insights_sheet.dart';
 
 final topPostsProvider = FutureProvider.autoDispose.family<List<TopPost>, int>(
   (ref, days) => ref.read(insightsRepositoryProvider).topPosts(days),
@@ -20,9 +23,6 @@ final audienceProvider = FutureProvider.autoDispose.family<List<AudienceGroup>, 
   (ref, days) => ref.read(insightsRepositoryProvider).audience(days),
 );
 final visitorsProvider = AsyncNotifierProvider.autoDispose<VisitorsController, PagedList<ProfileVisitor>>(VisitorsController.new);
-final postInsightsProvider = FutureProvider.autoDispose.family<PostInsights, String>(
-  (ref, postId) => ref.read(insightsRepositoryProvider).postInsights(postId),
-);
 
 class VisitorsController extends PagedListController<ProfileVisitor> {
   @override
@@ -35,17 +35,23 @@ class VisitorsController extends PagedListController<ProfileVisitor> {
 /// A section heading and its body, or a short line while it loads or fails.
 Widget _section<T>(BuildContext context, String title, AsyncValue<T> value, Widget Function(T value) body) {
   final l10n = AppLocalizations.of(context);
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title, style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: Spacing.x2),
-      switch (value) {
-        AsyncValue(:final value?) => body(value),
-        AsyncValue(:final error?) => Text(friendlyErrorMessage(error, l10n)),
-        _ => const SkeletonList(rows: 3),
-      },
-    ],
+  return Card(
+    margin: EdgeInsets.zero,
+    child: Padding(
+      padding: const EdgeInsets.all(Spacing.x4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: Spacing.x3),
+          switch (value) {
+            AsyncValue(:final value?) => body(value),
+            AsyncValue(:final error?) => Text(friendlyErrorMessage(error, l10n)),
+            _ => const SkeletonList(rows: 3),
+          },
+        ],
+      ),
+    ),
   );
 }
 
@@ -57,24 +63,65 @@ class TopPostsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
     return _section(context, l10n.insightsTopPosts, ref.watch(topPostsProvider(days)), (posts) {
       if (posts.isEmpty) return Text(l10n.insightsTopPostsEmpty);
+      final most = posts.fold(1, (best, post) => post.reached > best ? post.reached : best);
       return Column(
         children: [
-          for (final post in posts)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              minTileHeight: 64,
-              leading: post.photoUrl == null
-                  ? const Icon(Icons.notes_outlined)
-                  : ClipRRect(
-                      borderRadius: BorderRadius.circular(Radii.inner),
-                      child: Image.network(post.photoUrl!, width: 48, height: 48, fit: BoxFit.cover, cacheWidth: 144),
-                    ),
-              title: Text(post.body?.isNotEmpty == true ? post.body! : l10n.insightsPhotoPost, maxLines: 2, overflow: TextOverflow.ellipsis),
-              subtitle: Text(l10n.insightsTopPostLine(post.reached, post.likes, post.comments, post.shares)),
-              trailing: const Icon(Icons.chevron_right),
+          for (final (rank, post) in posts.indexed)
+            InkWell(
+              borderRadius: BorderRadius.circular(Radii.container),
               onTap: () => showPostInsights(context, post.id),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Spacing.x2),
+                child: Row(
+                  children: [
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        post.photoUrl == null
+                            ? Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  color: insightColors[rank % insightColors.length].withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(Radii.container),
+                                ),
+                                child: const Icon(Icons.notes_outlined),
+                              )
+                            : ClipRRect(
+                                borderRadius: BorderRadius.circular(Radii.container),
+                                child: Image.network(post.photoUrl!, width: 52, height: 52, fit: BoxFit.cover, cacheWidth: 156),
+                              ),
+                        Positioned(
+                          left: -6,
+                          top: -6,
+                          child: CircleAvatar(
+                            radius: 11,
+                            backgroundColor: insightColors[rank % insightColors.length],
+                            child: Text('${rank + 1}', style: text.labelSmall?.copyWith(color: procapNavy, fontWeight: FontWeight.w700)),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: Spacing.x3),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(post.body?.isNotEmpty == true ? post.body! : l10n.insightsPhotoPost, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          const SizedBox(height: Spacing.x1),
+                          ColourBar(fraction: post.reached / most, color: insightColors[rank % insightColors.length], height: 8),
+                          const SizedBox(height: Spacing.x1),
+                          Text(l10n.insightsTopPostLine(post.reached, post.likes, post.comments, post.shares), style: text.bodySmall),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+              ),
             ),
         ],
       );
@@ -93,39 +140,64 @@ class AudienceSection extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     return _section(context, l10n.insightsAudience, ref.watch(audienceProvider(days)), (groups) {
       if (groups.isEmpty) return Text(l10n.insightsAudienceEmpty);
-      Widget part(String title, Iterable<AudienceGroup> rows) {
-        final list = rows.toList();
-        if (list.isEmpty) return const SizedBox.shrink();
-        final total = list.fold(0, (sum, group) => sum + group.people);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: text.titleSmall),
-            for (final group in list)
+      final cities = groups.where((g) => g.isCity).toList();
+      final levels = groups.where((g) => !g.isCity).toList();
+      final levelTotal = levels.fold(0, (sum, group) => sum + group.people);
+      String cityName(AudienceGroup group) => cityLabel(group.label, l10n) ?? l10n.cityOther;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (cities.isNotEmpty) ...[
+            Text(l10n.insightsCities, style: text.titleSmall),
+            const SizedBox(height: Spacing.x2),
+            Row(
+              children: [
+                DonutChart(
+                  values: [for (final city in cities) city.people],
+                  colors: insightColors,
+                  centre: ExcludeSemantics(child: Icon(Icons.location_city, size: 32, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                ),
+                const SizedBox(width: Spacing.x4),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (index, city) in cities.indexed)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Spacing.x1),
+                          child: Row(
+                            children: [
+                              CircleAvatar(radius: 6, backgroundColor: insightColors[index % insightColors.length]),
+                              const SizedBox(width: Spacing.x2),
+                              Expanded(child: Text('${cityName(city)} · ${l10n.insightsPeople(city.people)}')),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Spacing.x4),
+          ],
+          if (levels.isNotEmpty) ...[
+            Text(l10n.insightsLevels, style: text.titleSmall),
+            for (final group in levels)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Spacing.x1),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${group.isCity ? (cityLabel(group.label, l10n) ?? l10n.cityOther) : l10n.levelName(group.label)} · '
-                      '${l10n.insightsPeople(group.people)}',
-                    ),
+                    Text('${l10n.levelName(group.label)} · ${l10n.insightsPeople(group.people)}'),
                     const SizedBox(height: Spacing.x1),
-                    ExcludeSemantics(child: LinearProgressIndicator(value: group.people / total, minHeight: 8)),
+                    ColourBar(
+                      fraction: group.people / levelTotal,
+                      color: levelColors[((int.tryParse(group.label) ?? 1) - 1).clamp(0, levelColors.length - 1)],
+                    ),
                   ],
                 ),
               ),
-            const SizedBox(height: Spacing.x3),
           ],
-        );
-      }
-
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          part(l10n.insightsCities, groups.where((g) => g.isCity)),
-          part(l10n.insightsLevels, groups.where((g) => !g.isCity)),
         ],
       );
     });
@@ -179,66 +251,5 @@ class VisitorsSection extends ConsumerWidget {
         ],
       );
     });
-  }
-}
-
-/// The numbers for one of the person's own posts, in a sheet over the post.
-Future<void> showPostInsights(BuildContext context, String postId) => showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => _PostInsightsSheet(postId: postId),
-    );
-
-class _PostInsightsSheet extends ConsumerWidget {
-  const _PostInsightsSheet({required this.postId});
-
-  final String postId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final number = NumberFormat.decimalPattern('en_IN');
-    Widget figure(String label, int value) => SizedBox(
-          width: 96,
-          child: Column(children: [Text(number.format(value), style: text.headlineSmall), Text(label, style: text.bodySmall)]),
-        );
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Spacing.x4, 0, Spacing.x4, Spacing.x6),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.postInsights, style: text.titleLarge),
-            const SizedBox(height: Spacing.x4),
-            switch (ref.watch(postInsightsProvider(postId))) {
-              AsyncValue(:final value?) => Column(
-                  children: [
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: Spacing.x2,
-                      runSpacing: Spacing.x4,
-                      children: [
-                        figure(l10n.insightsViews, value.views),
-                        figure(l10n.insightsReached, value.reached),
-                        figure(l10n.insightsLikes, value.likes),
-                        figure(l10n.insightsComments, value.comments),
-                        figure(l10n.insightsShares, value.shares),
-                        figure(l10n.insightsSaves, value.saves),
-                      ],
-                    ),
-                    if (value.boostViews > 0) ...[
-                      const SizedBox(height: Spacing.x4),
-                      Text(l10n.insightsFromBoost(value.boostViews, value.boostReached), style: text.bodyMedium),
-                    ],
-                  ],
-                ),
-              AsyncValue(:final error?) => Text(friendlyErrorMessage(error, l10n)),
-              _ => const SkeletonList(rows: 2),
-            },
-          ],
-        ),
-      ),
-    );
   }
 }

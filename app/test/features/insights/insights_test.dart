@@ -5,6 +5,7 @@ import 'package:procap/core/home_shell.dart';
 import 'package:procap/core/view_tracker.dart';
 import 'package:procap/features/consent/privacy_choices_screen.dart';
 import 'package:procap/features/feed/post_card.dart';
+import 'package:procap/features/insights/insights_charts.dart';
 import 'package:procap/features/insights/insights_repository.dart';
 
 import '../../support/fake_auth_service.dart';
@@ -47,6 +48,34 @@ void main() {
     expect(find.text('210'), findsOneWidget);
     expect(find.text('▼ 20% vs the 7 days before'), findsOneWidget, reason: 'post views fell from 500 to 400');
     expect(find.text('Same as the 7 days before'), findsOneWidget, reason: 'likes, comments, shares held at 12');
+  });
+
+  testWidgets('the daily chart follows the chosen tile and names its best day; cities show as a ring', (tester) async {
+    InsightsDay day(int visits, int views) =>
+        InsightsDay(day: DateTime(2026, 12, 1), profileVisits: visits, postViews: views, engagement: 0, followersNet: 0);
+    await openInsights(
+      tester,
+      FakeInsightsRepository(
+        summary: busyWeek,
+        trendDays: [day(2, 90), day(9, 40), day(5, 60)],
+        groups: const [
+          AudienceGroup(isCity: true, label: 'jaipur', people: 12),
+          AudienceGroup(isCity: true, label: 'kota', people: 6),
+          AudienceGroup(isCity: false, label: '2', people: 8),
+        ],
+      ),
+    );
+
+    expect(find.byType(TrendChart), findsOneWidget);
+    expect(find.text('Best day: 9'), findsOneWidget, reason: 'profile visits is the first tile');
+
+    await tester.tap(find.text('People reached'));
+    await tester.pumpAndSettle();
+    expect(find.text('Best day: 90'), findsOneWidget, reason: 'the reach tile follows post views per day');
+
+    await tester.scrollUntilVisible(find.byType(DonutChart), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Jaipur · 12 people'), findsOneWidget);
+    expect(find.text('Kota · 6 people'), findsOneWidget);
   });
 
   testWidgets('choosing 30 days asks for 30 days', (tester) async {

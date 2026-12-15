@@ -2326,6 +2326,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get insightsPerDay => 'रोज़ का';
 
   @override
+  String insightsBestDay(String count) {
+    return 'सबसे अच्छा दिन: $count';
+  }
+
+  @override
   String get insightsViewsPerDay => 'रोज़ पोस्ट व्यू';
 
   @override

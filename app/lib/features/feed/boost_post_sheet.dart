@@ -8,7 +8,7 @@ import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
-import '../insights/insights_sections.dart';
+import '../insights/post_insights_sheet.dart';
 import '../profile/city.dart';
 import '../profile/profile_providers.dart';
 import 'boost_choice.dart';
