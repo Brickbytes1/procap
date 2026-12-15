@@ -412,6 +412,10 @@ $$;
 revoke execute on function public.city_groups (text, uuid) from public, anon;
 grant execute on function public.city_groups (text, uuid) to authenticated;
 
+-- Using a vector loads pgvector, which the feeds' hnsw.iterative_scan setting needs; the hosted database refuses
+-- that setting from a session where pgvector is not loaded yet.
+select '[1]'::extensions.vector;
+
 -------------------------------------------------------------------------------
 -- The feeds: ranked_feed and ranked_tours as in 20261210113422_similar_content.sql, plus visibility levels
 -------------------------------------------------------------------------------
