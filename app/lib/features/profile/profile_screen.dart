@@ -136,6 +136,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: Spacing.x2),
+                OutlinedButton.icon(
+                  style: outlined,
+                  onPressed: () => context.push('/profile/insights'),
+                  icon: const Icon(Icons.insights_outlined, size: 21),
+                  label: Text(l10n.insights),
+                ),
               ],
             ),
           ),

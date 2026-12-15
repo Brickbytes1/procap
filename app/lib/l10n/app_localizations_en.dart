@@ -2304,4 +2304,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String boostPerDay(String perDay, int days) {
     return 'About $perDay a day for $days days';
   }
+
+  @override
+  String get consentVisitNamesTitle => 'Show my name when I visit profiles';
+
+  @override
+  String get consentVisitNamesDetail =>
+      'People see you visited their profile, and you see who visited yours. Off: you visit without your name and see only how many visited.';
+
+  @override
+  String get insights => 'Insights';
+
+  @override
+  String insightsDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get insightsProfileVisits => 'Profile visits';
+
+  @override
+  String get insightsReached => 'People reached';
+
+  @override
+  String get insightsEngagement => 'Likes, comments, shares';
+
+  @override
+  String get insightsFollowers => 'New followers';
+
+  @override
+  String insightsUp(int percent, int days) {
+    return '▲ $percent% vs the $days days before';
+  }
+
+  @override
+  String insightsDown(int percent, int days) {
+    return '▼ $percent% vs the $days days before';
+  }
+
+  @override
+  String insightsSame(int days) {
+    return 'Same as the $days days before';
+  }
+
+  @override
+  String get insightsReachSoon => 'Ready within an hour';
+
+  @override
+  String get insightsPerDay => 'Per day';
+
+  @override
+  String get insightsViewsPerDay => 'Post views per day';
+
+  @override
+  String get insightsTopPosts => 'Your best posts';
+
+  @override
+  String get insightsTopPostsEmpty =>
+      'No posts in this time. Post something to see how it does.';
+
+  @override
+  String insightsTopPostLine(int reached, int likes, int comments, int shares) {
+    return '$reached reached · $likes likes · $comments comments · $shares shares';
+  }
+
+  @override
+  String get insightsPhotoPost => 'Photo post';
+
+  @override
+  String get insightsAudience => 'Who sees your posts';
+
+  @override
+  String get insightsAudienceEmpty =>
+      'Shown once 5 or more people from one city or level see your posts.';
+
+  @override
+  String get insightsCities => 'Cities';
+
+  @override
+  String get insightsLevels => 'Levels';
+
+  @override
+  String insightsPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsVisitors => 'Profile visitors';
+
+  @override
+  String get insightsVisitorsEmpty => 'No visitors in this time.';
+
+  @override
+  String insightsPrivateVisitors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more people visited without showing their name',
+      one: '1 more person visited without showing their name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsVisitorsHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count people visited your profile. Show your name when you visit to see who.',
+      one: '1 person visited your profile. Show your name when you visit to see who.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsShowMyName => 'Show my name';
+
+  @override
+  String get postInsights => 'Post insights';
+
+  @override
+  String get insightsViews => 'Views';
+
+  @override
+  String get insightsLikes => 'Likes';
+
+  @override
+  String get insightsComments => 'Comments';
+
+  @override
+  String get insightsShares => 'Shares';
+
+  @override
+  String get insightsSaves => 'Saves';
+
+  @override
+  String insightsFromBoost(int views, int people) {
+    return 'From your boost: $views views, $people people';
+  }
 }

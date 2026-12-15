@@ -8,6 +8,7 @@ import '../../core/widgets/button_spinner.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../chat/chat_repository.dart';
+import '../insights/insights_repository.dart';
 import '../levels/person_level.dart';
 import '../network/connect_button.dart';
 import '../network/network_providers.dart';
@@ -28,6 +29,7 @@ class PersonScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final profile = ref.watch(personProfileProvider(userId));
     final isMe = userId == ref.watch(authServiceProvider).currentUserId;
+    if (!isMe) ref.watch(profileVisitProvider(userId));
     // The server already hides a private account's content; the lock only says why it is missing.
     final locked = !isMe && ref.watch(canSeeContentProvider(userId)).value == false;
     return Scaffold(

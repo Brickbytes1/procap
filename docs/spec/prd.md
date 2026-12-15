@@ -243,6 +243,8 @@ BrickBytes holds all platform data, and each use of it is covered by a named con
 | Location | Friends map for connections | Separate switch, with the phone's own permission | Off, or hide from chosen people |
 | Chat content | Delivery, report handling, automated topic signals | Separate switch, stated in plain words | Off keeps chats for delivery and reports only |
 | Profile data shown to companies | Recruiting search, city insights | Separate switch | Hide from recruiters |
+| Profile visits, post views and shares (counted for everyone, as totals) | The owner's insights: how many saw them, from which cities and levels (groups under 5 hidden) | Required to use the app | None; nobody sees who viewed a post |
+| A visitor's name on a profile they visit | "Who visited my profile" | Separate switch, off by default | On shows your name to people you visit, and theirs to you; off hides both |
 | Phone number | Login only | Required | Never shown without the user's choice |
 
 **Compliance points**

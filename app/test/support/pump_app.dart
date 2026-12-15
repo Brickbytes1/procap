@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:procap/features/insights/insights_repository.dart';
 import 'package:procap/features/profile/demographics_repository.dart';
 import 'package:procap/features/profile/settings_screen.dart';
 import 'package:procap/core/event_logger.dart';
@@ -44,6 +45,7 @@ import 'fake_demographics_repository.dart';
 import 'fake_auth_service.dart';
 import 'fake_boosts_repository.dart';
 import 'fake_bytes_repository.dart';
+import 'fake_insights_repository.dart';
 import 'fake_stories_repository.dart';
 import 'fake_nearby_repository.dart';
 import 'fake_questions_repository.dart';
@@ -169,6 +171,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
   FakeDemographicsRepository? demographics,
   FakeTeamRepository? team,
   FakeBoostsRepository? boosts,
+  FakeInsightsRepository? insights,
 }) async {
   // Report post visibility every frame instead of on a timer the test would have to wait for.
   VisibilityDetectorController.instance.updateInterval = Duration.zero;
@@ -177,6 +180,7 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
   final authService = auth ?? FakeAuthService(isSignedIn: true);
   final consentRepository = consents ?? FakeConsentRepository(current: {ConsentKind.core: true});
   final profileRepository = profiles ?? FakeProfileRepository(profileExists: true);
+  final insightsRepository = insights ?? FakeInsightsRepository();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -213,6 +217,10 @@ Future<({FakeAuthService auth, FakeConsentRepository consents, FakeProfileReposi
         toursRepositoryProvider.overrideWithValue(tours ?? FakeToursRepository()),
         teamRepositoryProvider.overrideWithValue(team ?? FakeTeamRepository()),
         boostsRepositoryProvider.overrideWithValue(boosts ?? FakeBoostsRepository()),
+        insightsRepositoryProvider.overrideWithValue(insightsRepository),
+        viewCounterProvider.overrideWithValue(
+          EventLogger(batchSize: 1, isAllowed: () async => true, send: (rows) => insightsRepository.countPostViews([for (final row in rows) row['post_id']! as String])),
+        ),
         // Native views cannot run in widget tests.
         tourVideoProvider.overrideWithValue((url) => Semantics(container: true, label: 'video $url', child: const SizedBox.expand())),
         mapViewProvider.overrideWithValue(({required initialCamera, required onMapCreated, required onStyleLoaded}) => const SizedBox.expand()),

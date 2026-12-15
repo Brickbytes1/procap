@@ -12,6 +12,7 @@ import '../../core/widgets/undo_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
 import '../companies/company_screen.dart';
+import '../insights/insights_repository.dart';
 import '../levels/person_level.dart';
 import '../moderation/report_repository.dart';
 import '../moderation/report_sheet.dart';
@@ -91,7 +92,7 @@ class PostCard extends StatelessWidget {
               ],
               _PostActions(post: post, feedTag: feedTag, list: list),
               if (post.boostId != null && post.companyId != null) _InterestButton(post: post),
-              BoostPostButton(post: post),
+              OwnPostButtons(post: post),
             ],
           ),
         ),
@@ -466,6 +467,8 @@ class _PostActions extends ConsumerWidget {
     // Instagram's share sheet: send it to people in Messages or people you follow, or share to other apps.
     Future<void> share() {
       ref.read(eventLoggerProvider).log('share', subjectType: 'post', subjectId: post.id);
+      // The owner's share count takes everyone's shares; the event (feed ranking) only those who allow it.
+      ref.read(insightsRepositoryProvider).countPostShare(post.id).ignore();
       final link = switch (ref.read(myProfileProvider).value?.shareCode) {
         final code? => profileLink(code),
         null => publicWebUrl,

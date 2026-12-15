@@ -8,6 +8,7 @@ import '../../core/friendly_error_message.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import '../insights/insights_sections.dart';
 import '../profile/city.dart';
 import '../profile/profile_providers.dart';
 import 'boost_choice.dart';
@@ -38,23 +39,40 @@ Future<void> boostOwnPost(BuildContext context, WidgetRef ref, Post post) async 
     ));
 }
 
-/// "Boost post" right under the person's own post, as Instagram has it, so nobody hunts for it in a menu. Nothing
-/// for someone else's post, a company post (boosted from the web dashboard) or a post already shown as an ad.
-class BoostPostButton extends ConsumerWidget {
-  const BoostPostButton({super.key, required this.post});
+/// "Insights" and "Boost post" right under the person's own post, as Instagram has them, so nobody hunts in a menu.
+/// Nothing for someone else's post or a company post (boosted from the web dashboard); no Boost for a post already
+/// shown as an ad.
+class OwnPostButtons extends ConsumerWidget {
+  const OwnPostButtons({super.key, required this.post});
 
   final Post post;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mine = post.authorId == ref.watch(authServiceProvider).currentUserId;
-    if (!mine || post.companyId != null || post.boostId != null) return const SizedBox.shrink();
+    if (!mine || post.companyId != null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.x2),
-      child: FilledButton.tonalIcon(
-        onPressed: () => boostOwnPost(context, ref, post),
-        icon: const Icon(Icons.campaign_outlined),
-        label: Text(AppLocalizations.of(context).boostPost),
+      child: Row(
+        spacing: Spacing.x2,
+        children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => showPostInsights(context, post.id),
+              icon: const Icon(Icons.insights_outlined),
+              label: Text(l10n.insights),
+            ),
+          ),
+          if (post.boostId == null)
+            Expanded(
+              child: FilledButton.tonalIcon(
+                onPressed: () => boostOwnPost(context, ref, post),
+                icon: const Icon(Icons.campaign_outlined),
+                label: Text(l10n.boostPost),
+              ),
+            ),
+        ],
       ),
     );
   }

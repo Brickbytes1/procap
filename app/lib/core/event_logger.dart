@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../features/auth/auth_service.dart';
 import '../features/consent/consent_kind.dart';
 import '../features/consent/consent_repository.dart';
+import '../features/insights/insights_repository.dart';
 
 /// Events waiting while offline; older ones are dropped beyond this, so the queue cannot grow without end.
 const maxQueuedEvents = 200;
@@ -17,7 +18,7 @@ const maxQueuedEvents = 200;
 final eventLoggerProvider = Provider<EventLogger>(
   (ref) => _batchedLogger(
     ref,
-    'events',
+    send: (rows) => Supabase.instance.client.from('events').insert(rows),
     batchSize: 20,
     isAllowed: () async =>
         (await ref.read(consentRepositoryProvider).currentChoices())[ConsentKind.personalisedFeed] ?? false,
@@ -41,19 +42,35 @@ final tapLoggerProvider = Provider<EventLogger?>((ref) {
   if (!ref.watch(tapsSampledProvider)) return null;
   return _batchedLogger(
     ref,
-    'screen_taps',
+    send: (rows) => Supabase.instance.client.from('screen_taps').insert(rows),
     batchSize: 50,
     isAllowed: () => ref.read(consentRepositoryProvider).allowsSince(ConsentKind.personalisedFeed, tapsNoticeVersion),
   );
 });
 
-/// A logger into [table] for the signed-in person that sends every 30 seconds and when the app goes to the
-/// background. [isAllowed] is asked before every batch so turning the switch off stops logging at once; the server
-/// checks it too.
-EventLogger _batchedLogger(Ref ref, String table, {required int batchSize, required Future<bool> Function() isAllowed}) {
+/// Counts the posts people see, for their owners' insights. Unlike [eventLoggerProvider] it counts everyone, whatever
+/// their personalised-feed choice: owners see only totals, never who (docs/plans/profile-insights-plan.md).
+/// Rows are {'post_id': id}.
+final viewCounterProvider = Provider<EventLogger>(
+  (ref) => _batchedLogger(
+    ref,
+    send: (rows) => ref.read(insightsRepositoryProvider).countPostViews([for (final row in rows) row['post_id']! as String]),
+    batchSize: 20,
+    isAllowed: () async => true,
+  ),
+);
+
+/// A logger for the signed-in person that [send]s every 30 seconds and when the app goes to the background.
+/// [isAllowed] is asked before every batch so turning the switch off stops logging at once; the server checks it too.
+EventLogger _batchedLogger(
+  Ref ref, {
+  required Future<void> Function(List<Map<String, Object?>> rows) send,
+  required int batchSize,
+  required Future<bool> Function() isAllowed,
+}) {
   ref.watch(authChangesProvider);
   final logger = EventLogger(
-    send: (rows) => Supabase.instance.client.from(table).insert(rows),
+    send: send,
     batchSize: batchSize,
     isAllowed: isAllowed,
   );

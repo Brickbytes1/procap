@@ -86,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3846,6 +3844,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About {perDay} a day for {days} days'**
   String boostPerDay(String perDay, int days);
+
+  /// No description provided for @consentVisitNamesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my name when I visit profiles'**
+  String get consentVisitNamesTitle;
+
+  /// No description provided for @consentVisitNamesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'People see you visited their profile, and you see who visited yours. Off: you visit without your name and see only how many visited.'**
+  String get consentVisitNamesDetail;
+
+  /// No description provided for @insights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insights;
+
+  /// No description provided for @insightsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String insightsDays(int days);
+
+  /// No description provided for @insightsProfileVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile visits'**
+  String get insightsProfileVisits;
+
+  /// No description provided for @insightsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'People reached'**
+  String get insightsReached;
+
+  /// No description provided for @insightsEngagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes, comments, shares'**
+  String get insightsEngagement;
+
+  /// No description provided for @insightsFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get insightsFollowers;
+
+  /// No description provided for @insightsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'▲ {percent}% vs the {days} days before'**
+  String insightsUp(int percent, int days);
+
+  /// No description provided for @insightsDown.
+  ///
+  /// In en, this message translates to:
+  /// **'▼ {percent}% vs the {days} days before'**
+  String insightsDown(int percent, int days);
+
+  /// No description provided for @insightsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the {days} days before'**
+  String insightsSame(int days);
+
+  /// No description provided for @insightsReachSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready within an hour'**
+  String get insightsReachSoon;
+
+  /// No description provided for @insightsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Per day'**
+  String get insightsPerDay;
+
+  /// No description provided for @insightsViewsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Post views per day'**
+  String get insightsViewsPerDay;
+
+  /// No description provided for @insightsTopPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best posts'**
+  String get insightsTopPosts;
+
+  /// No description provided for @insightsTopPostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts in this time. Post something to see how it does.'**
+  String get insightsTopPostsEmpty;
+
+  /// No description provided for @insightsTopPostLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{reached} reached · {likes} likes · {comments} comments · {shares} shares'**
+  String insightsTopPostLine(int reached, int likes, int comments, int shares);
+
+  /// No description provided for @insightsPhotoPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo post'**
+  String get insightsPhotoPost;
+
+  /// No description provided for @insightsAudience.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees your posts'**
+  String get insightsAudience;
+
+  /// No description provided for @insightsAudienceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown once 5 or more people from one city or level see your posts.'**
+  String get insightsAudienceEmpty;
+
+  /// No description provided for @insightsCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get insightsCities;
+
+  /// No description provided for @insightsLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get insightsLevels;
+
+  /// No description provided for @insightsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String insightsPeople(int count);
+
+  /// No description provided for @insightsVisitors.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile visitors'**
+  String get insightsVisitors;
+
+  /// No description provided for @insightsVisitorsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No visitors in this time.'**
+  String get insightsVisitorsEmpty;
+
+  /// No description provided for @insightsPrivateVisitors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more person visited without showing their name} other{{count} more people visited without showing their name}}'**
+  String insightsPrivateVisitors(int count);
+
+  /// No description provided for @insightsVisitorsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person visited your profile. Show your name when you visit to see who.} other{{count} people visited your profile. Show your name when you visit to see who.}}'**
+  String insightsVisitorsHidden(int count);
+
+  /// No description provided for @insightsShowMyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my name'**
+  String get insightsShowMyName;
+
+  /// No description provided for @postInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Post insights'**
+  String get postInsights;
+
+  /// No description provided for @insightsViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get insightsViews;
+
+  /// No description provided for @insightsLikes.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes'**
+  String get insightsLikes;
+
+  /// No description provided for @insightsComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get insightsComments;
+
+  /// No description provided for @insightsShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get insightsShares;
+
+  /// No description provided for @insightsSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves'**
+  String get insightsSaves;
+
+  /// No description provided for @insightsFromBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'From your boost: {views} views, {people} people'**
+  String insightsFromBoost(int views, int people);
 }
 
 class _AppLocalizationsDelegate

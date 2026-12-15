@@ -13,7 +13,8 @@ enum ConsentKind {
   location('location', Icons.place_outlined),
   chatAnalysis('chat_analysis', Icons.forum_outlined),
   recruiterVisibility('recruiter_visibility', Icons.work_outline),
-  publicWebProfile('public_web_profile', Icons.public);
+  publicWebProfile('public_web_profile', Icons.public),
+  visitNames('visit_names', Icons.visibility_outlined);
 
   const ConsentKind(this.code, this.icon);
 
@@ -31,6 +32,7 @@ enum ConsentKind {
         ConsentKind.chatAnalysis => l10n.consentChatAnalysisTitle,
         ConsentKind.recruiterVisibility => l10n.consentRecruiterVisibilityTitle,
         ConsentKind.publicWebProfile => l10n.showOnWebTitle,
+        ConsentKind.visitNames => l10n.consentVisitNamesTitle,
       };
 
   String detail(AppLocalizations l10n) => switch (this) {
@@ -41,5 +43,6 @@ enum ConsentKind {
         ConsentKind.chatAnalysis => l10n.consentChatAnalysisDetail,
         ConsentKind.recruiterVisibility => l10n.consentRecruiterVisibilityDetail,
         ConsentKind.publicWebProfile => l10n.showOnWebDetail,
+        ConsentKind.visitNames => l10n.consentVisitNamesDetail,
       };
 }

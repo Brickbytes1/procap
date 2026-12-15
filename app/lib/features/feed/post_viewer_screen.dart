@@ -146,7 +146,7 @@ class _PostPage extends ConsumerWidget {
                               style: theme.textTheme.bodyMedium,
                             ),
                           ],
-                          BoostPostButton(post: post),
+                          OwnPostButtons(post: post),
                         ],
                       ),
                     ),

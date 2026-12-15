@@ -36,6 +36,7 @@ class ViewTracker extends ConsumerStatefulWidget {
 class _ViewTrackerState extends ConsumerState<ViewTracker> {
   // Read up front: visibility is also reported after the child leaves the screen, when ref can no longer be used.
   late final EventLogger _events;
+  late final EventLogger _viewCounter;
 
   /// When at least half of the child came on screen, on the frame clock (real time on a phone, the test clock in tests).
   Duration? _visibleSince;
@@ -44,6 +45,7 @@ class _ViewTrackerState extends ConsumerState<ViewTracker> {
   void initState() {
     super.initState();
     _events = ref.read(eventLoggerProvider);
+    _viewCounter = ref.read(viewCounterProvider);
   }
 
   void _visibilityChanged(VisibilityInfo info) {
@@ -57,6 +59,8 @@ class _ViewTrackerState extends ConsumerState<ViewTracker> {
     if (since == null) return;
     _visibleSince = null;
     final dwell = now - since;
+    // The owner's view count takes everyone's views; the event (feed ranking) only those who allow it.
+    if (dwell >= widget.dwell && widget.subjectType == 'post') _viewCounter.add({'post_id': widget.subjectId});
     _events.log(
       dwell >= widget.dwell ? 'view' : 'skip',
       subjectType: widget.subjectType,

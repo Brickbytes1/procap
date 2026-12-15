@@ -329,7 +329,7 @@ class _ThoughtCard extends StatelessWidget {
                 const SizedBox(height: Spacing.x2),
                 Text(rest, style: TextStyle(fontSize: 16.5, height: 1.5, color: colors.onTileMuted)),
               ],
-              if (onEdit != null) BoostPostButton(post: post),
+              if (onEdit != null) OwnPostButtons(post: post),
             ],
           ),
         ),

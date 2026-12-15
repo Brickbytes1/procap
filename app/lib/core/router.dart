@@ -21,6 +21,7 @@ import '../features/chat/group_info_screen.dart';
 import '../features/chat/new_group_screen.dart';
 import '../features/feed/comments_screen.dart';
 import '../features/games/games_screen.dart';
+import '../features/insights/insights_screen.dart';
 import '../features/tours/tours_screen.dart';
 import '../features/groups/group_forms.dart';
 import '../features/groups/group_members_screen.dart';
@@ -215,6 +216,7 @@ final List<RouteBase> _profileRoutes = [
       ),
       GoRoute(path: 'appearance', builder: (context, state) => const AppearanceScreen()),
       GoRoute(path: 'privacy', builder: (context, state) => const PrivacyChoicesScreen()),
+      GoRoute(path: 'insights', builder: (context, state) => const InsightsScreen()),
       GoRoute(path: 'verify', builder: (context, state) => const VerificationScreen()),
       GoRoute(path: 'network', builder: (context, state) => const NetworkScreen()),
       GoRoute(path: 'explore', builder: (context, state) => const ExploreCityScreen()),
