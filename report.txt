@@ -50,3 +50,4 @@ ProCap work report
 2026-12-15: Admin panel redesign: side menu by kind of work, Overview home with waiting queues, page descriptions.
 2026-12-15: Profile insights built: visits, reach, engagement, followers, best posts, audience, reciprocal visitor names, post insights.
 2026-12-15: Profile insights deployed live (database change and app).
+2026-12-15: Sample insights data for the demo login (supabase/demo/demo_insights.sql), loaded live.
