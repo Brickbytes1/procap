@@ -43,3 +43,6 @@ ProCap work report
 2026-12-11: Level-coloured rings on photos in the feed, the chat list and the chat header; levels fetched one call per screenful.
 2026-12-11: Level rings on stories, story viewers and search; Levels shows the latest 5 points with See all opening the full list.
 2026-12-11: Stopped every timed deletion (events archive, taps, vectors, expired stories, unposted photos, limit logs); user-requested deletions stay.
+2026-12-11: Wrote docs/spec/storage-cost-speed.md (where data lives, costs, storage savings, app speed).
+2026-12-11: Storage and cost doc rechecked against live provider prices; PDF saved to ~/Downloads/ProCap-storage-and-cost.pdf.
+2026-12-15: Visibility control: staff set Level 1-5 for people, companies, teams and groups; feeds, Tours and the Groups page follow.

@@ -158,6 +158,43 @@ test("an admin signs in, decides reports, approves a RERA check, adds a moderato
   expect(problems).toEqual([]);
 });
 
+test("staff raise two people's visibility, undo it, save again, read the history and reset one", async ({ page }) => {
+  await makePerson("Visible Meera");
+  await makePerson("Visible Mohit");
+  const meeraRow = () => page.getByRole("listitem").filter({ hasText: "Visible Meera" });
+
+  // Admin Asha from the first test.
+  const problems = await signIn(page, staffPhone);
+  await page.getByRole("link", { name: "Visibility" }).click();
+  await expect(page).toHaveURL(/\/admin\/visibility$/);
+  await page.getByLabel("Name or profile code").fill("Visible M");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("checkbox", { name: "Visible Meera" }).check();
+  await page.getByRole("checkbox", { name: "Visible Mohit" }).check();
+  await page.getByRole("combobox", { name: "New level" }).click();
+  await page.getByRole("option", { name: "5 · most reach" }).click();
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Write a short reason (3 to 300 letters).")).toBeVisible();
+  await page.getByLabel("Reason, kept in the log").fill("Top sellers this month");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved for 2.")).toBeVisible();
+  await expect(page.getByText(/^Level 5 · set by Admin Asha/)).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByText("Undone.")).toBeVisible();
+  await expect(page.getByText(/^Level 5 · set by Admin Asha/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved for 2.")).toBeVisible();
+
+  await meeraRow().getByRole("link", { name: "History" }).click();
+  await expect(page.getByText("3 → 5: Top sellers this month")).toHaveCount(2);
+  await expect(page.getByText("5 → 3: Undo")).toBeVisible();
+  await meeraRow().getByRole("button", { name: "Reset to 3" }).click();
+  await expect(meeraRow()).toHaveCount(0);
+  await expect(page.getByText(/^Level 5 · set by Admin Asha/)).toHaveCount(1);
+  expect(problems).toEqual([]);
+});
+
 test("a signed-in person who is not staff sees nothing from the queues", async ({ page }) => {
   await makePerson("Regular Rita", {}, { phone: notStaffPhone });
 
