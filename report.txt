@@ -46,3 +46,5 @@ ProCap work report
 2026-12-11: Wrote docs/spec/storage-cost-speed.md (where data lives, costs, storage savings, app speed).
 2026-12-11: Storage and cost doc rechecked against live provider prices; PDF saved to ~/Downloads/ProCap-storage-and-cost.pdf.
 2026-12-15: Visibility control: staff set Level 1-5 for people, companies, teams and groups; feeds, Tours and the Groups page follow.
+2026-12-15: Visibility control deployed live (database, app, admin panel).
+2026-12-15: Admin panel redesign: side menu by kind of work, Overview home with waiting queues, page descriptions.

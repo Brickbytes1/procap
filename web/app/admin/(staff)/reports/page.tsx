@@ -52,6 +52,7 @@ export default async function ReportsPage() {
   return (
     <VStack gap={4}>
       <Heading level={1}>{m.reports}</Heading>
+      <Text color="secondary">{m.reportsHint}</Text>
       {items.length === 0 ? <Text>{m.reportsEmpty}</Text> : null}
       <List hasDividers>
         {items.map((item) => (
