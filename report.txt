@@ -52,3 +52,4 @@ ProCap work report
 2026-12-15: Profile insights deployed live (database change and app).
 2026-12-15: Sample insights data for the demo login (supabase/demo/demo_insights.sql), loaded live.
 2026-12-15: Sample boost visitors for the demo login; Insights redesigned with colours, a daily area chart, city ring and coloured bars.
+2026-12-15: Insights redesign deployed live (Vercel, Brick's account).
