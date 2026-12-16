@@ -60,6 +60,9 @@ class FirebasePushMessaging implements PushMessaging {
       'messagingSenderId': _senderId,
       'appId': _webAppId,
     }).query}';
+    // Firebase's newer register() hands out an installation id that needs direct-send by id, which is off by default
+    // on Android and not what send-push sends to; the classic token works on Android and the web alike.
+    // ignore: deprecated_member_use
     return _messaging.getToken(vapidKey: kIsWeb ? _vapidKey : null, serviceWorkerScriptPath: kIsWeb ? worker : null);
   }
 
@@ -72,6 +75,8 @@ class FirebasePushMessaging implements PushMessaging {
 
   @override
   Future<void> forget() async {
+    // The classic token's pair to getToken() above.
+    // ignore: deprecated_member_use
     if (_enabled) await _messaging.deleteToken();
     _enabled = false;
   }
